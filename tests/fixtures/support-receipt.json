@@ -1,0 +1,6 @@
+{
+  "format": "crucible-test-support-fixture-v1",
+  "status": "not-executed",
+  "purpose": "Opaque byte-retention fixture. No cryptographic check or measurement occurred.",
+  "example": [1, 2, 3]
+}

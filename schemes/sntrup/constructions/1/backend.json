@@ -1,0 +1,8 @@
+{
+  "adapter": "implementations/oqs_adapter.c",
+  "algorithm": "sntrup761",
+  "dependency": "liboqs 0.16.0 source and single KAT pinned; distinct implementation from legacy libntruprime",
+  "kind": "oqs",
+  "label": "Complete serialized sntrup761 via pinned liboqs 0.16.0",
+  "status": "native-adapter"
+}

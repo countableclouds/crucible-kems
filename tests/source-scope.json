@@ -1,0 +1,24 @@
+{
+  "format": "crucible-source-test-scope-v1",
+  "exclude_modules": {
+    "tests/test_research.py": "Private research and participant attack archive; deliberately not distributed with source-only checkouts."
+  },
+  "exclude_tests": {
+    "test_evidence.EvidenceAuditTests.test_later_audits_reject_changed_implementation_and_construction": "Requires saved Linux reference receipts and materialized package.",
+    "test_evidence.EvidenceAuditTests.test_later_audits_reject_changed_receipts": "Requires saved Linux reference receipts and materialized package.",
+    "test_evidence.EvidenceAuditTests.test_one_receipt_read_and_one_implementation_validation_per_audit": "Requires saved Linux reference receipts and materialized package.",
+    "test_implementations.ImplementationTests.test_legacy_audit_does_not_read_current_default": "Requires a saved Linux reference package from the private archive.",
+    "test_memory.MemoryReceiptTests.test_caller_capacities_and_instrument_scope_are_verified": "Requires saved Linux native and Massif receipts and packages.",
+    "test_memory.MemoryReceiptTests.test_compiled_parameter_table_must_match_archived_package": "Requires saved Linux native and Massif receipts and packages.",
+    "test_memory.MemoryReceiptTests.test_decapsulation_must_check_agreement": "Requires saved Linux native and Massif receipts and packages.",
+    "test_memory.MemoryReceiptTests.test_fixture_outcomes_and_skip_statuses_are_verified": "Requires saved Linux native and Massif receipts and packages.",
+    "test_memory.MemoryReceiptTests.test_operation_inputs_and_outputs_must_match_declared_encodings": "Requires saved Linux native and Massif receipts and packages.",
+    "test_memory.MemoryReceiptTests.test_original_archived_trace_and_explicit_package_location_remain_auditable": "Requires saved Linux native and Massif receipts and packages.",
+    "test_memory.MemoryReceiptTests.test_original_v1_runner_trace_remains_auditable": "Requires saved v1 memory-pilot receipts and packages.",
+    "test_memory.MemoryReceiptTests.test_platform_and_execution_environment_are_verified": "Requires saved Linux native and Massif receipts and packages.",
+    "test_memory.MemoryReceiptTests.test_v3_archive_keeps_its_rss_method_binding": "Requires the saved reference-worker tarball.",
+    "test_protocol.PracticalBaselineTests.test_another_schemes_warm_receipt_is_rejected": "Requires saved Apple M5 KEM and protocol baseline receipts.",
+    "test_protocol.PracticalBaselineTests.test_published_baseline_and_first_call_keep_distinct_evidence": "Requires saved Apple M5 KEM and protocol baseline receipts.",
+    "test_reference.ExecutionEnvironmentTests.test_legacy_reference_archive_still_renders_without_requalification_or_execution": "Requires the saved reference-worker tarball."
+  }
+}

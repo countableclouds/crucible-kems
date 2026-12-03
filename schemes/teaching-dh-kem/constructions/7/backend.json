@@ -1,0 +1,7 @@
+{
+  "adapter": "implementations/dh_research_adapter.c",
+  "dependency": "Pinned OpenSSL 3.6.3 static libcrypto; fixed-group certificates checked by reference admission",
+  "kind": "dh-research",
+  "label": "Native DH v7 with exact transcript KDF and uniform interval; research implementation",
+  "status": "native-adapter"
+}

@@ -1,0 +1,37 @@
+{
+  "extraction": "cases.json projects stage and modulus bits from manifests, plus p,q,d from the corresponding public_test_keys. RFC fixture and license copied byte for byte. No research prose or attack is included.",
+  "format": "crucible-fixture-extraction-v1",
+  "inputs": [
+    {
+      "path": "research/proposals/rsa-kem-v5/manifests.json",
+      "sha256": "33a5a88af11d3952bec75b8c5f39fcc31060645ffde7f1c375a1daa753c5f618"
+    },
+    {
+      "path": "research/proposals/rsa-kem-v5/evidence/conformance.json",
+      "sha256": "495a3aa4f50b704420fdf969138b2c78527c392b339f39aeeca09273def4e8fa"
+    },
+    {
+      "path": "research/proposals/rsa-kem-v5/source/tests/fixtures/rfc9690-rsa-kem.json",
+      "sha256": "95a32a29eb74ddf9e3a8cdeafc4f2b4d311dcba7ea8f9beb09e808e96b22bfb8"
+    },
+    {
+      "path": "research/proposals/rsa-kem-v5/source/tests/fixtures/rfc9690-LICENSE.txt",
+      "sha256": "20fabbf6b3c829ee93acf8247d462dda2282d4b5e718f26068c44c3471db3c5f"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "cases.json",
+      "sha256": "b01e13846db376eee293c639f0cd01f715bb4d8e94b36ff0bd938b78c5f3fcb3"
+    },
+    {
+      "path": "rfc9690-LICENSE.txt",
+      "sha256": "20fabbf6b3c829ee93acf8247d462dda2282d4b5e718f26068c44c3471db3c5f"
+    },
+    {
+      "path": "rfc9690-rsa-kem.json",
+      "sha256": "95a32a29eb74ddf9e3a8cdeafc4f2b4d311dcba7ea8f9beb09e808e96b22bfb8"
+    }
+  ],
+  "source_commit": "ea45f8c53d9f00e58ba32169293596483282fbf4"
+}
