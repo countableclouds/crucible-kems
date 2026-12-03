@@ -87,6 +87,72 @@ class LifecycleTests(unittest.TestCase):
              'publication_id': 'd'*64} for row in receipt['bindings']]
         return receipt
 
+    def attempted_receipt(self):
+        receipt = self.measured_receipt()
+        receipt['terminal_attempts'] = [
+            {**{field: row[field] for field in ('scheme_id', 'version', 'activation_id')},
+             'evidence_id': row['publication_id'], 'outcome': 'complete'}
+            for row in receipt['measurements']]
+        return receipt
+
+    def test_unchanged_failures_are_retained_without_retrying_until_success(self):
+        selected = p.jobs()
+        for outcome in ('incomplete', 'failed', 'cancelled', 'timed_out'):
+            receipt = self.attempted_receipt()
+            receipt['measurements'][0]['publication_id'] = None
+            receipt['terminal_attempts'][0].update(evidence_id='e'*64, outcome=outcome)
+            saved = deepcopy(receipt)
+            with self.subTest(outcome=outcome):
+                self.assertEqual(p.activated_jobs(selected, self.snapshot, receipt, skip_attempted=True), [])
+                # The explicit force path does not pass either skip option.
+                self.assertEqual(len(p.activated_jobs(selected, self.snapshot, receipt)), len(selected))
+                self.assertEqual(receipt, saved)
+        env = {'GITHUB_SHA':'a'*40, 'GITHUB_RUN_ID':'123', 'GITHUB_RUN_ATTEMPT':'2'}
+        with patch.dict(os.environ, env), patch.object(cli,'github_json',return_value={'object':{'sha':'a'*40}}), \
+                patch.object(cli,'upload_json',return_value=receipt) as send:
+            self.assertEqual(cli.plan_jobs(None,'all','https://crucible.invalid',skip_attempted=True), [])
+        send.assert_called_once_with(self.snapshot, 'https://crucible.invalid')
+
+    def test_new_activation_without_terminal_evidence_is_measured_once(self):
+        selected = p.jobs(); receipt = self.attempted_receipt()
+        receipt['measurements'][0]['publication_id'] = None
+        receipt['terminal_attempts'][0].update(evidence_id=None, outcome=None)
+        result = p.activated_jobs(selected,self.snapshot,receipt,skip_attempted=True)
+        self.assertEqual([job['key'] for job in result], [selected[0]['key']])
+        # A later failed refresh leaves an earlier completed report eligible.
+        receipt = self.attempted_receipt()
+        receipt['terminal_attempts'][0].update(evidence_id='e'*64,outcome='failed')
+        self.assertEqual(p.activated_jobs(selected,self.snapshot,receipt,skip_attempted=True), [])
+
+    def test_terminal_inventory_is_complete_bound_and_consistent(self):
+        for change in ('absent','missing','duplicate','unknown','activation','invalid_id',
+                       'queued','no_outcome','unhashable_outcome','no_id','wrong_complete','contradicts_complete'):
+            receipt = self.attempted_receipt()
+            item = receipt['terminal_attempts'][0]
+            if change=='absent': del receipt['terminal_attempts']
+            elif change=='missing': receipt['terminal_attempts'].pop()
+            elif change=='duplicate': receipt['terminal_attempts'].append(item)
+            elif change=='unknown': item['scheme_id']='unknown'
+            elif change=='activation': item['activation_id']='e'*64
+            elif change=='invalid_id': item['evidence_id']=True
+            elif change=='queued': item['outcome']='queued'
+            elif change=='no_outcome': item['outcome']=None
+            elif change=='unhashable_outcome': item['outcome']=[]
+            elif change=='no_id': item['evidence_id']=None
+            elif change=='wrong_complete': item['evidence_id']='e'*64
+            else: item.update(evidence_id=None,outcome=None)
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                p.activated_jobs(p.jobs(),self.snapshot,receipt,skip_attempted=True)
+        with patch.object(cli,'upload_json') as send, self.assertRaisesRegex(ValueError,'authenticated'):
+            cli.plan_jobs(None,'all',skip_attempted=True)
+        send.assert_not_called()
+
+    def test_empty_terminal_inventory_for_empty_catalogue_is_valid(self):
+        snapshot = {**self.snapshot, 'bindings': []}
+        receipt = {'snapshot_id':'c'*64, 'current':True, 'bindings':[],
+                   'measurements':[], 'terminal_attempts':[]}
+        self.assertEqual(p.activated_jobs([],snapshot,receipt,skip_attempted=True), [])
+
     def test_daily_check_skips_completed_work_without_queuing_or_relabelling(self):
         env={'GITHUB_SHA':'a'*40,'GITHUB_RUN_ID':'123','GITHUB_RUN_ATTEMPT':'2'}
         receipt = self.measured_receipt()
@@ -363,7 +429,7 @@ class LifecycleTests(unittest.TestCase):
         self.assertIn('default: dhkem-x25519@1',triggers)
         self.assertIn("github.event_name == 'schedule' && 'all'",text)
         self.assertEqual(text.count("PUBLISH: ${{ github.event_name == 'schedule' || inputs.publish }}"),2)
-        self.assertIn('extra+=(--skip-complete)',text)
+        self.assertIn('extra+=(--skip-attempted)',text)
         self.assertIn('timeout-minutes: 10',text)
 
 

@@ -15,7 +15,7 @@ on:
         type: boolean
         default: false
       force:
-        description: Remeasure selected bindings even when compatible evidence exists
+        description: Deliberately remeasure unchanged bindings, including known failed attempts
         type: boolean
         default: false
 permissions:
@@ -50,7 +50,7 @@ jobs:
         run: |
           if [ "$PUBLISH" = "true" ]; then
             extra=()
-            if [ "$FORCE" != "true" ]; then extra+=(--skip-complete); fi
+            if [ "$FORCE" != "true" ]; then extra+=(--skip-attempted); fi
             python3 scripts/publish_resources.py plan --only "$ONLY" --origin "$ORIGIN" "${extra[@]}"
           else
             python3 scripts/publish_resources.py plan --only "$ONLY"
