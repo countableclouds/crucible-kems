@@ -87,24 +87,104 @@ class SharedDependencyTests(unittest.TestCase):
                     for i, (info, raw) in enumerate(items):
                         if info.name == "tree/" + name:items[i] = info, bytes([raw[0] ^ 1]) + raw[1:]
                 self.rewrite(edit)
-                # Even when supplied this modified archive's digest, the complete
-                # original inventory detects altered bytes after extraction.
-                with self.assertRaisesRegex(ValueError, "inventory differs"):
-                    self.restore(expected_sha256=workflow.sha(self.archive))
-                shutil.rmtree(self.root)
+                # Even with this modified archive's digest, altered bytes are
+                # rejected before extraction or a compatibility rebuild.
+                for abi in (self.abi, {**self.abi, "headers": "different"}):
+                    with self.assertRaisesRegex(ValueError, "inventory differs") as caught:
+                        self.restore(expected_sha256=workflow.sha(self.archive), abi=abi)
+                    self.assertNotIsInstance(caught.exception, shared.IncompatibleDependency)
+                self.assertFalse(self.root.exists())
 
     def test_wrong_source_run_attempt_and_producer_rejected_before_extraction(self):
         for field in ("repository", "repository_id", "commit", "run_id", "run_attempt", "producer_sha256"):
-            with self.subTest(field=field), self.assertRaisesRegex(ValueError, "source/run/ABI"):
-                self.restore(source={**self.source, field: "wrong"})
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, "source/run/recipe"):
+                self.restore(source={**self.source, field: "wrong"}, abi={**self.abi, "headers": "different"})
         self.assertFalse(self.root.exists())
 
-    def test_wrong_compiler_target_headers_or_absolute_path_rejected(self):
+    def test_intact_abi_mismatch_is_distinct_and_never_extracted(self):
         for field in self.abi:
-            with self.subTest(field=field), self.assertRaisesRegex(ValueError, "source/run/ABI"):
+            with self.subTest(field=field), self.assertRaises(shared.IncompatibleDependency) as caught:
                 self.restore(abi={**self.abi, field: "wrong"})
+            self.assertEqual(caught.exception.differing_fields, [field])
+            self.assertEqual(caught.exception.prepared, self.abi)
+            self.assertFalse(self.root.exists())
         with self.assertRaisesRegex(ValueError, "absolute path"):
             self.restore(base=self.base / "relocated")
+
+    def test_integrity_and_identity_failures_take_precedence_over_abi_mismatch(self):
+        wrong_abi = {**self.abi, "headers": "different runner"}
+        for changes in ({"source": {**self.source, "run_attempt": "2"}},
+                        {"expected_sha256": "0" * 64}, {"base": self.base / "wrong-root"}):
+            with self.subTest(changes=changes), self.assertRaises(ValueError) as caught:
+                self.restore(abi=wrong_abi, **changes)
+            self.assertNotIsInstance(caught.exception, shared.IncompatibleDependency)
+        def corrupt(items):
+            for i, (info, raw) in enumerate(items):
+                if info.name == "tree/build/lib/liboqs.a":items[i] = info, b"changed"
+        self.rewrite(corrupt)
+        with self.assertRaises(ValueError) as caught:
+            self.restore(abi=wrong_abi, expected_sha256=workflow.sha(self.archive))
+        self.assertNotIsInstance(caught.exception, shared.IncompatibleDependency)
+        self.assertFalse(self.root.exists())
+
+    def test_inconsistent_receipt_is_fatal_even_with_a_different_abi(self):
+        original = self.archive.read_bytes()
+        for field, value in (("source_archive_sha256", "0" * 64), ("builder_sha256", "0" * 64),
+                             ("library_sha256", "0" * 64), ("library", "/elsewhere/lib.a"),
+                             ("include", "/elsewhere/include")):
+            with self.subTest(field=field):
+                self.archive.write_bytes(original)
+                def edit(items):
+                    manifest = json.loads(items[0][1])
+                    for i, (info, raw) in enumerate(items):
+                        if info.name != "tree/artifact.json":continue
+                        record = json.loads(raw);record[field] = value
+                        raw = json.dumps(record).encode();items[i] = info, raw
+                        import hashlib
+                        digest = hashlib.sha256(raw).hexdigest()
+                        manifest["artifact_sha256"] = digest
+                        row = next(r for r in manifest["inventory"] if r["path"] == "artifact.json")
+                        row.update(sha256=digest, size=len(raw))
+                    items[0] = items[0][0], json.dumps(manifest).encode()
+                self.rewrite(edit)
+                with self.assertRaises(ValueError) as caught:
+                    self.restore(abi={**self.abi, "target": "different runner"}, expected_sha256=workflow.sha(self.archive))
+                self.assertNotIsInstance(caught.exception, shared.IncompatibleDependency)
+                self.assertFalse(self.root.exists())
+
+    def test_inconsistent_manifest_pins_cannot_be_rebuilt(self):
+        original = self.archive.read_bytes()
+        for field, value in (("artifact_sha256", "0" * 64), ("library_sha256", "0" * 64),
+                             ("compatibility", {}), ("recipe", {})):
+            self.archive.write_bytes(original)
+            def edit(items):
+                info, raw = items[0];manifest = json.loads(raw);manifest[field] = value
+                items[0] = info, json.dumps(manifest).encode()
+            self.rewrite(edit)
+            with self.subTest(field=field), self.assertRaises(ValueError) as caught:
+                self.restore(abi={**self.abi, "target": "different"}, expected_sha256=workflow.sha(self.archive))
+            self.assertNotIsInstance(caught.exception, shared.IncompatibleDependency)
+            self.assertFalse(self.root.exists())
+
+    def test_large_source_inventory_receipts_remain_supported(self):
+        def edit(items):
+            import hashlib
+            manifest = json.loads(items[0][1])
+            for i, (info, raw) in enumerate(items):
+                if info.name != "tree/artifact.json":continue
+                record = json.loads(raw);record["source_inventory_fixture"] = "x" * (1024**2 + 1)
+                raw = json.dumps(record).encode();items[i] = info, raw
+                digest = hashlib.sha256(raw).hexdigest();manifest["artifact_sha256"] = digest
+                row = next(r for r in manifest["inventory"] if r["path"] == "artifact.json")
+                row.update(sha256=digest, size=len(raw))
+            items[0] = items[0][0], json.dumps(manifest).encode()
+        self.rewrite(edit)
+        digest = workflow.sha(self.archive)
+        with self.assertRaises(shared.IncompatibleDependency):
+            self.restore(expected_sha256=digest, abi={**self.abi,"headers":"different"})
+        self.assertFalse(self.root.exists())
+        root, _ = self.restore(expected_sha256=digest)
+        self.assertGreater((root / "artifact.json").stat().st_size, 1024**2)
 
     def test_missing_archive_and_missing_digest_fail(self):
         with self.assertRaises(FileNotFoundError):self.restore(archive_path=self.base / "absent")
@@ -125,7 +205,9 @@ class SharedDependencyTests(unittest.TestCase):
                 else:
                     info = tarfile.TarInfo("tree/extra");items.append((info, b"unexpected"))
             self.rewrite(edit)
-            with self.assertRaises(ValueError):self.restore(expected_sha256=workflow.sha(self.archive))
+            with self.assertRaises(ValueError) as caught:
+                self.restore(expected_sha256=workflow.sha(self.archive), abi={**self.abi, "headers": "different"})
+            self.assertNotIsInstance(caught.exception, shared.IncompatibleDependency)
             self.assertFalse(self.root.exists())
 
     def test_duplicate_manifest_path_rejected(self):
@@ -150,7 +232,9 @@ class SharedDependencyTests(unittest.TestCase):
                 manifest["inventory"].append({"path": member.name[5:], "mode": member.mode, **row})
                 items[0] = info, json.dumps(manifest).encode();items.append((member, b"x" if attack == "traversal" else None))
             self.rewrite(edit)
-            with self.assertRaises(ValueError):self.restore(expected_sha256=workflow.sha(self.archive))
+            with self.assertRaises(ValueError) as caught:
+                self.restore(expected_sha256=workflow.sha(self.archive), abi={**self.abi, "headers": "different"})
+            self.assertNotIsInstance(caught.exception, shared.IncompatibleDependency)
             self.assertFalse(self.root.exists())
 
     def test_recipe_or_builder_change_rejected(self):
@@ -211,8 +295,34 @@ class SharedDependencyTests(unittest.TestCase):
         timings=json.loads((consumer / ".local/dispatch-dependencies/preparation-timings.json").read_text())
         self.assertEqual(timings["phases"][-1]["status"], "failed")
 
+    def test_only_intact_compatibility_mismatch_rebuilds_locally_with_evidence(self):
+        consumer = self.base / "rebuilding-consumer"
+        mismatch = shared.IncompatibleDependency(self.abi, {**self.abi, "headers": "other image"})
+        with patch.object(evaluate, "ROOT", consumer),\
+                patch.object(evaluate.shared_dependencies, "identity", return_value=self.source),\
+                patch.object(evaluate.shared_dependencies, "compatibility", return_value=mismatch.consumer),\
+                patch.object(evaluate.shared_dependencies, "destination", return_value=self.destination),\
+                patch.object(evaluate.shared_dependencies, "restore", side_effect=mismatch),\
+                patch.object(evaluate.urllib.request, "urlopen", return_value=io.BytesIO(b"pinned source archive")) as download,\
+                patch.object(evaluate.subprocess, "run") as build,\
+                patch.object(evaluate.workflow, "evaluate", return_value={"status":"complete"}) as collect,\
+                patch.dict(os.environ, {"SHARED_OPENSSL_SHA256":self.digest}),\
+                patch.object(sys, "argv", ["evaluate", "--scheme", "dhkem-x25519", "--release", "1", "--configurations", "", "--shared-dependencies", str(self.base)]),\
+                patch("builtins.print"):
+            evaluate.main()
+        self.assertEqual(download.call_args.args[0], shared.RECIPES["openssl"]["url"])
+        self.assertEqual(Path(build.call_args.args[0][1]).name, "build_openssl.py")
+        support = collect.call_args.kwargs["supporting_evidence"]
+        self.assertNotIn("shared-dependency.json", support)
+        evidence = json.loads(support["shared-dependency-rebuild.json"].read_text())
+        self.assertEqual(evidence["differing_fields"], ["headers"])
+        self.assertEqual(evidence["source"], self.source)
+        self.assertEqual(evidence["consumer_compatibility"], mismatch.consumer)
+        self.assertEqual(collect.call_args.kwargs["memory_mode"], "full")
+        self.assertFalse(self.root.exists())
+
     def test_each_consumer_runs_fresh_kats_and_derived_builds(self):
-        for index, fail_kat in enumerate((False, False, True)):
+        for index, (rebuild, fail_kat) in enumerate(((False,False),(False,False),(False,True),(True,False),(True,True))):
             consumer = self.base / ("consumer" + str(index));commands = []
             def run(args, **kwargs):
                 commands.append(args)
@@ -223,7 +333,9 @@ class SharedDependencyTests(unittest.TestCase):
                     patch.object(evaluate.shared_dependencies, "identity", return_value=self.source),\
                     patch.object(evaluate.shared_dependencies, "compatibility", return_value=self.abi),\
                     patch.object(evaluate.shared_dependencies, "destination", return_value=self.destination),\
-                    patch.object(evaluate.shared_dependencies, "restore", return_value=(self.root, {"test": "manifest"})),\
+                    patch.object(evaluate.shared_dependencies, "restore", return_value=(self.root, {"test": "manifest"}),
+                        side_effect=shared.IncompatibleDependency(self.abi, {**self.abi,"headers":"different"}) if rebuild else None),\
+                    patch.object(evaluate.urllib.request, "urlopen", return_value=io.BytesIO(b"pinned source archive")),\
                     patch.object(evaluate.subprocess, "run", side_effect=run),\
                     patch.object(evaluate.workflow, "evaluate", return_value={"status": "complete"}) as collect,\
                     patch.dict(os.environ, {"SHARED_LIBOQS_SHA256": self.digest}),\
@@ -236,12 +348,13 @@ class SharedDependencyTests(unittest.TestCase):
                     evaluate.main()
                     self.assertEqual(collect.call_args.kwargs["memory_mode"], "full")
                     support = collect.call_args.kwargs["supporting_evidence"]
-                    self.assertEqual(set(support), {"library-kats.json", "shared-dependency.json", "preparation-timings.json"})
+                    self.assertEqual(set(support), {"library-kats.json", "shared-dependency-rebuild.json" if rebuild else "shared-dependency.json", "preparation-timings.json"})
                     derived = [args for args in commands if Path(args[1]).name == "build_frodo_research.py"]
                     self.assertGreater(len(derived), 1)
                     self.assertEqual(len(derived), len(set(args[args.index("--configuration") + 1] for args in derived)))
             self.assertEqual(sum(Path(args[1]).name == "check_liboqs.py" for args in commands), 1)
-            self.assertFalse(any(Path(args[1]).name in ("build_liboqs.py", "build_openssl.py") for args in commands))
+            self.assertEqual(sum(Path(args[1]).name == "build_liboqs.py" for args in commands), int(rebuild))
+            self.assertFalse(any(Path(args[1]).name == "build_openssl.py" for args in commands))
 
 
 class SharedIdentityTests(unittest.TestCase):
