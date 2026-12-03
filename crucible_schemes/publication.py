@@ -114,7 +114,7 @@ def desired(source):
          "fingerprint": c.digest({"binding": binding, "producer": producer})} for binding in bindings]}
 
 
-def activated_jobs(selected, snapshot, receipt, *, skip_complete=False):
+def activated_jobs(selected, snapshot, receipt, *, skip_complete=False, skip_attempted=False):
     """Only the matching current server snapshot can authorize selected work."""
     if receipt.get("current") is not True or not implementations.SHA.fullmatch(receipt.get("snapshot_id", "")):
         raise ValueError("Desired snapshot was superseded; no jobs were queued")
@@ -132,7 +132,8 @@ def activated_jobs(selected, snapshot, receipt, *, skip_complete=False):
     if set(actual) != set(expected):
         raise ValueError("Desired receipt omits approved bindings")
     completed = set()
-    if skip_complete:
+    completion_ids = {}
+    if skip_complete or skip_attempted:
         # An absent/partial inventory is not proof that evidence exists. This
         # deliberately refuses an older receiver until it supports the check.
         measured = receipt.get("measurements")
@@ -150,9 +151,39 @@ def activated_jobs(selected, snapshot, receipt, *, skip_complete=False):
                 if not isinstance(row["publication_id"], str) or not implementations.SHA.fullmatch(row["publication_id"]):
                     raise ValueError("Invalid completed publication identity")
                 completed.add(key)
+                completion_ids[key] = row["publication_id"]
         if seen != set(actual):
             raise ValueError("Measurement inventory omits approved bindings")
-    return [{**job, "expected": actual[job["key"]]} for job in selected if job["key"] not in completed]
+    retained = set(completed)
+    if skip_attempted:
+        # A known failure is evidence too. Never automatically sample the same
+        # activation repeatedly until a lucky complete schedule occurs.
+        attempts = receipt.get("terminal_attempts")
+        if not isinstance(attempts, list):
+            raise ValueError("Receiver does not supply the terminal-attempt inventory")
+        seen = set()
+        for row in attempts:
+            if not isinstance(row, dict) or set(row) != {"scheme_id", "version", "activation_id", "evidence_id", "outcome"}:
+                raise ValueError("Invalid terminal-attempt inventory")
+            key = row["scheme_id"] + "@" + row["version"]
+            if key in seen or key not in actual or row["activation_id"] != actual[key]["activation_id"]:
+                raise ValueError("Terminal-attempt inventory differs from the current activation")
+            seen.add(key)
+            evidence, outcome = row["evidence_id"], row["outcome"]
+            if evidence is None:
+                if outcome is not None or key in completed:
+                    raise ValueError("Terminal-attempt inventory contradicts completed evidence")
+            elif (not isinstance(evidence, str) or not implementations.SHA.fullmatch(evidence)
+                    or not isinstance(outcome, str)
+                    or outcome not in {"complete", "incomplete", "failed", "cancelled", "timed_out"}):
+                raise ValueError("Invalid terminal evidence identity or outcome")
+            else:
+                if outcome == "complete" and completion_ids.get(key) != evidence:
+                    raise ValueError("Terminal completion differs from the measurement inventory")
+                retained.add(key)
+        if seen != set(actual):
+            raise ValueError("Terminal-attempt inventory omits approved bindings")
+    return [{**job, "expected": actual[job["key"]]} for job in selected if job["key"] not in retained]
 
 
 def checked_expected(binding, expected):

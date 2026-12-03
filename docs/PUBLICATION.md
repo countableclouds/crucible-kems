@@ -25,11 +25,12 @@ existing admission, security and correctness processes remain authoritative.
    construction also needs an admitted website release and exact profile mapping.
 3. Review and merge. Once enabled, **Measure and publish approved website resources**
    checks `main` daily at 03:17 UTC. It announces the full approved catalogue,
-   compares the website's completed evidence with each exact desired activation,
-   and measures only changed or missing bindings. An unchanged day queues no
+   compares the website's completed and terminal-attempt evidence with each exact
+   desired activation, and measures only new or unattempted bindings. An unchanged day queues no
    measurements and uploads no replacement report. For an urgent update, dispatch
    it manually with `publish=true`; choose a binding, scheme or `all`. Select
-   `force=true` only for a deliberate fresh measurement of unchanged inputs.
+   `force=true` only for a deliberate fresh measurement of unchanged inputs,
+   including a retry of a known failure.
 4. The workflow builds pinned dependencies, measures the whole declared route
    with full memory instruments, and uploads the evidence. A separate clean job
    downloads and numerically audits it without executing adapter code, then sends
@@ -48,8 +49,13 @@ profiles and its decision. Integrity or identity failures still stop the job.
 
 A changed construction or selected implementation is picked up at the next daily
 check. Changes to shared measurement/build inputs require new evidence for all
-bindings. Documentation-only edits do not. A failed or missing measurement is
-retried at most once per scheduled daily run, with no immediate retry loop.
+bindings. Documentation-only edits do not. A retained incomplete, failed,
+cancelled or timed-out attempt is not automatically retried with identical
+inputs. Investigate it, then change the implementation or explicitly request a
+fresh measurement. This prevents daily repeat-until-success selection. A missing
+terminal receipt remains unattempted; absence alone does not establish an outcome.
+Bounded transport retries of the same immutable archive are separate from fresh
+measurement, and remain idempotent.
 Until a check announces new inputs, the site describes the last announced
 binding, not every Git commit. Bindings are processed separately,
 so one failed family does not invalidate another family's completed run. Workflows
@@ -70,11 +76,14 @@ Before treating a run as a full catalogue run, check the planner matrix contains
 all 14 approved release bindings (currently 395 configurations).
 The manual default remains a collection-only DHKEM(X25519) run. Collection-only
 runs measure the requested route without website access. Publishing runs skip
-compatible completed reports by default; `force=true` overrides that choice.
+compatible completed reports and known terminal attempts by default;
+`force=true` overrides that choice without deleting previous outcomes.
 The scheduled run selects `all`, publishes after audit, and never forces a rerun.
 Manual and scheduled runs share a concurrency group and do not cancel an active
 measurement. A failed plan cannot start measurements. The summary distinguishes
-selected bindings, work to measure and retained reports.
+selected bindings, work to measure and retained outcomes. A zero-work check can
+include failed attempts: it proves that no unchanged work was queued, not that
+every binding has complete measurements.
 
 These are GitHub-hosted Linux observations, not a fixed physical reference worker.
 Hardware, OS image and toolchain can change; every new report records its actual
@@ -152,8 +161,8 @@ object storage without changing the projection or binding contract. GitHub's
 ## Activation and operation
 
 The website already has the resource tables (migrations 0026/0027). Deploy the
-receiver update that trusts this public repository and returns the measurement
-inventory before enabling this producer. This switch needs no new database schema
+receiver update that trusts this public repository and returns both the measurement
+and terminal-attempt inventories before enabling this producer. This switch needs no new database schema
 or website secret. It removes the private archive's authority to publish new
 reports while preserving its historical evidence and exact source attribution.
 Keep `CRUCIBLE_RESOURCE_PUBLISHING=true` in the existing hosted configuration.
@@ -165,9 +174,10 @@ Keep `CRUCIBLE_RESOURCE_PUBLISHING=true` in the existing hosted configuration.
 3. Dispatch `all` with `publish=true` for the initial public-producer refresh.
    Shared producer inputs changed, so a one-binding live pilot would leave the
    other activations without current evidence. Check complete reports, website
-   receipts and source identities for the full registered catalogue.
+   receipts and source identities for the full registered catalogue. Retain and
+   investigate failures; do not keep rerunning until every result is green.
 4. Repeat `all` without force on unchanged producer inputs. The planner should
-   report zero jobs. New workflow/measurement edits legitimately invalidate this
+   report zero jobs, explicitly retaining any terminal failures. New workflow/measurement edits legitimately invalidate this
    expectation; documentation-only edits do not.
 5. Set `CRUCIBLE_RESOURCE_DAILY_ENABLED=true`. To pause scheduled checks, set it
    to `false`; manual dispatch remains available. No DigitalOcean edits are needed

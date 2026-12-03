@@ -169,8 +169,8 @@ def workflow_source():
                                        os.environ.get('GITHUB_RUN_ATTEMPT'))
 
 
-def plan_jobs(base, only, origin=None, *, skip_complete=False):
-    if skip_complete and origin is None:
+def plan_jobs(base, only, origin=None, *, skip_complete=False, skip_attempted=False):
+    if (skip_complete or skip_attempted) and origin is None:
         raise ValueError('Skipping measurements requires the authenticated website inventory')
     result = publication.changed_jobs(base, only)
     selected = len(result)
@@ -182,12 +182,15 @@ def plan_jobs(base, only, origin=None, *, skip_complete=False):
             raise ValueError('This workflow no longer describes current main; it cannot change desired resources')
         snapshot = publication.desired(source)
         receipt = upload_json(snapshot, origin)
-        result = publication.activated_jobs(result, snapshot, receipt, skip_complete=skip_complete)
+        result = publication.activated_jobs(result, snapshot, receipt,
+            skip_complete=skip_complete, skip_attempted=skip_attempted)
         if os.getenv('GITHUB_STEP_SUMMARY'):
             with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as out:
                 out.write(f'### Resource plan\n\nSelected: {selected}; to measure: {len(result)}; '
-                          f'existing reports retained: {selected - len(result)}.\n\n'
-                          'Retained reports keep their original measurement dates and machine profiles.\n')
+                          f'unchanged completed or terminal outcomes retained: {selected - len(result)}.\n\n'
+                          'Retained reports keep their original measurement dates, machine profiles and failures. '
+                          'A known failed attempt needs changed inputs or an explicit forced measurement; '
+                          'retaining it does not make its measurements complete.\n')
         for job in result:
             upload_json(publication.event(job['key'], job['expected'], source, 'queued', 'scheduled'), origin)
     return shared_dependencies.selections(result)
@@ -262,8 +265,11 @@ def main():
     plan = commands.add_parser("plan")
     plan.add_argument("--base"); plan.add_argument("--only", help="Approved scheme, scheme@release, or all for every approved binding")
     plan.add_argument('--origin')
-    plan.add_argument('--skip-complete', action='store_true',
+    skip = plan.add_mutually_exclusive_group()
+    skip.add_argument('--skip-complete', action='store_true',
                       help='Only measure bindings without compatible completed evidence on the website')
+    skip.add_argument('--skip-attempted', action='store_true',
+                      help='Retain unchanged completed and terminal failed attempts; never retry until success')
     pack = commands.add_parser("package")
     pack.add_argument("bundle", type=Path); pack.add_argument("--key", required=True)
     pack.add_argument("--output", type=Path, required=True)
@@ -280,7 +286,8 @@ def main():
     send.add_argument("archive", type=Path); send.add_argument("--origin", required=True)
     args = parser.parse_args()
     if args.command == "plan":
-        result = plan_jobs(args.base, args.only, args.origin, skip_complete=args.skip_complete)
+        result = plan_jobs(args.base, args.only, args.origin,
+            skip_complete=args.skip_complete, skip_attempted=args.skip_attempted)
         if os.getenv("GITHUB_OUTPUT"):
             with open(os.environ["GITHUB_OUTPUT"], "a") as out:
                 out.write("matrix=" + json.dumps({"include": result}, separators=(",", ":")) + "\n")

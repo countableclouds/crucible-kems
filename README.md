@@ -28,17 +28,23 @@ sampling, arithmetic, validation and encoding. Python orchestration is outside t
 timed intervals. Public-key, ciphertext and setup costs use the complete primitive
 encodings. Memory instruments report separate process, stack and heap quantities.
 
-| Reference setting | Scope |
+| Automated website collection | Scope |
 |---|---|
-| Platform | Apple M5 host; Debian 13 ARM64 VM, 2 virtual CPUs, 4 GiB RAM |
-| Execution | One worker at a time, pinned to one guest CPU |
+| Platform | GitHub-hosted Ubuntu 24.04, x86-64; actual CPU, OS, toolchain and affinity retained per report |
+| Execution | Single-threaded native operations; separate runners may measure different construction releases concurrently |
 | Timing | Five workers × twenty measured exchanges, with first calls and warmups recorded separately |
 | Comparison | Exact construction, implementation, parameters, machine and workload |
 
-The VM shares its host's scheduling and frequency control. This is a reproducible
-measurement procedure with a declared platform, not a universal hardware ranking. Historical
-profiles are included as context; fresh official collection needs a newly qualified
-profile. You can measure on your own machine immediately, with its identity recorded.
+GitHub's runner hardware can change. This is a reproducible measurement procedure,
+not a fixed physical reference machine or a universal hardware ranking. Small
+performance claims need a matched-machine comparison; unchanged reports keep
+their original machine identities and collection dates.
+
+Historical local measurements used an Apple M5 host with a Debian 13 ARM64 VM
+(2 virtual CPUs, 4 GiB RAM), pinned to one guest CPU. Those remain separately
+identified and are not relabeled as hosted measurements. A future controlled
+reference worker needs its own qualification. You can measure on your own machine
+immediately, with its identity recorded.
 See [measurement boundaries](docs/MEASUREMENT-PROFILES.md) and
 [resource decisions](docs/RESOURCE-DECISIONS.md).
 
