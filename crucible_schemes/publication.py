@@ -16,8 +16,9 @@ from . import catalogue as c, implementations, workflow
 FORMAT = "crucible-website-publication-v1"
 REGISTRY = "crucible-website-bindings-v1"
 PROFILE_FIELDS = ("parameters", "parameter_bits", "distribution", "algorithms", "encoding", "kdf")
-REPOSITORY = "countableclouds/crucible-schemes"
-REPOSITORY_ID = "1435154180"
+REPOSITORY = "countableclouds/crucible-kems"
+REPOSITORY_ID = "1481562442"
+OWNER_ID = "24554788"
 MAX_UPLOAD = 128 * 1024 * 1024
 MAX_EXPANDED = 192 * 1024 * 1024
 SHARED_PREFIXES = ("crucible_schemes/", "evaluation/kemkit/", "evaluation/protocolkit/", "instruments/", "profiles/", "website/")
@@ -113,7 +114,7 @@ def desired(source):
          "fingerprint": c.digest({"binding": binding, "producer": producer})} for binding in bindings]}
 
 
-def activated_jobs(selected, snapshot, receipt):
+def activated_jobs(selected, snapshot, receipt, *, skip_complete=False):
     """Only the matching current server snapshot can authorize selected work."""
     if receipt.get("current") is not True or not implementations.SHA.fullmatch(receipt.get("snapshot_id", "")):
         raise ValueError("Desired snapshot was superseded; no jobs were queued")
@@ -130,7 +131,28 @@ def activated_jobs(selected, snapshot, receipt):
         actual[key] = {field: row[field] for field in ("activation_id", "fingerprint", "producer_sha256")}
     if set(actual) != set(expected):
         raise ValueError("Desired receipt omits approved bindings")
-    return [{**job, "expected": actual[job["key"]]} for job in selected]
+    completed = set()
+    if skip_complete:
+        # An absent/partial inventory is not proof that evidence exists. This
+        # deliberately refuses an older receiver until it supports the check.
+        measured = receipt.get("measurements")
+        if not isinstance(measured, list):
+            raise ValueError("Receiver does not supply a complete measurement inventory")
+        seen = set()
+        for row in measured:
+            if not isinstance(row, dict) or set(row) != {"scheme_id", "version", "activation_id", "publication_id"}:
+                raise ValueError("Invalid measurement inventory")
+            key = row["scheme_id"] + "@" + row["version"]
+            if key in seen or key not in actual or row["activation_id"] != actual[key]["activation_id"]:
+                raise ValueError("Measurement inventory differs from the current activation")
+            seen.add(key)
+            if row["publication_id"] is not None:
+                if not isinstance(row["publication_id"], str) or not implementations.SHA.fullmatch(row["publication_id"]):
+                    raise ValueError("Invalid completed publication identity")
+                completed.add(key)
+        if seen != set(actual):
+            raise ValueError("Measurement inventory omits approved bindings")
+    return [{**job, "expected": actual[job["key"]]} for job in selected if job["key"] not in completed]
 
 
 def checked_expected(binding, expected):

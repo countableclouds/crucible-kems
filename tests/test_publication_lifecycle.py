@@ -80,6 +80,53 @@ class LifecycleTests(unittest.TestCase):
             cli.plan_jobs(None,self.key,'https://crucible.invalid')
         send.assert_not_called()
 
+    def measured_receipt(self):
+        receipt = self.receipt()
+        receipt['measurements'] = [
+            {**{field: row[field] for field in ('scheme_id', 'version', 'activation_id')},
+             'publication_id': 'd'*64} for row in receipt['bindings']]
+        return receipt
+
+    def test_daily_check_skips_completed_work_without_queuing_or_relabelling(self):
+        env={'GITHUB_SHA':'a'*40,'GITHUB_RUN_ID':'123','GITHUB_RUN_ATTEMPT':'2'}
+        receipt = self.measured_receipt()
+        saved = deepcopy(receipt)
+        with patch.dict(os.environ,env),patch.object(cli,'github_json',return_value={'object':{'sha':'a'*40}}),\
+                patch.object(cli,'upload_json',return_value=receipt) as send:
+            result=cli.plan_jobs(None,'all','https://crucible.invalid',skip_complete=True)
+        self.assertEqual(result,[])
+        send.assert_called_once_with(self.snapshot,'https://crucible.invalid')
+        self.assertEqual(receipt,saved)
+
+    def test_daily_check_retries_missing_evidence_and_manual_can_force_refresh(self):
+        selected=p.jobs(); receipt=self.measured_receipt()
+        receipt['measurements'][0]['publication_id']=None
+        result=p.activated_jobs(selected,self.snapshot,receipt,skip_complete=True)
+        self.assertEqual([job['key'] for job in result],[selected[0]['key']])
+        self.assertEqual(len(p.activated_jobs(selected,self.snapshot,receipt)),len(selected))
+        env={'GITHUB_SHA':'a'*40,'GITHUB_RUN_ID':'123','GITHUB_RUN_ATTEMPT':'2'}
+        with patch.dict(os.environ,env),patch.object(cli,'github_json',return_value={'object':{'sha':'a'*40}}),\
+                patch.object(cli,'upload_json',side_effect=[receipt,{}]) as send:
+            result=cli.plan_jobs(None,'all','https://crucible.invalid',skip_complete=True)
+        self.assertEqual(len(result),1)
+        self.assertEqual(len(send.call_args_list),2)
+        self.assertEqual(send.call_args_list[1].args[0]['phase'],'queued')
+
+    def test_incomplete_or_wrong_inventory_cannot_silently_skip_measurements(self):
+        for change in ('absent','missing','duplicate','unknown','activation','invalid_id'):
+            receipt=self.measured_receipt()
+            if change=='absent':del receipt['measurements']
+            elif change=='missing':receipt['measurements'].pop()
+            elif change=='duplicate':receipt['measurements'].append(receipt['measurements'][0])
+            elif change=='unknown':receipt['measurements'][0]['scheme_id']='unknown'
+            elif change=='activation':receipt['measurements'][0]['activation_id']='e'*64
+            else:receipt['measurements'][0]['publication_id']=True
+            with self.subTest(change=change),self.assertRaises(ValueError):
+                p.activated_jobs(p.jobs(),self.snapshot,receipt,skip_complete=True)
+        with patch.object(cli,'upload_json') as send,self.assertRaisesRegex(ValueError,'authenticated'):
+            cli.plan_jobs(None,'all',skip_complete=True)
+        send.assert_not_called()
+
     def test_no_remaining_bindings_still_publishes_removal_snapshot(self):
         empty={'format':'crucible-resource-desired-v1','source':self.source,'bindings':[]}
         env={'GITHUB_SHA':'a'*40,'GITHUB_RUN_ID':'123','GITHUB_RUN_ATTEMPT':'2'}
@@ -299,21 +346,25 @@ class LifecycleTests(unittest.TestCase):
             self.assertIn("if: matrix.shared_dependency != ''",consumer)
             self.assertIn("matrix.shared_dependency && '.local/shared-dependency-download' || ''",consumer)
 
-    def test_benchmark_publication_requires_an_explicit_main_branch_dispatch(self):
+    def test_daily_and_manual_publishing_require_approved_main(self):
         text=(p.c.ROOT/'.github/workflows/publish-resources.yml').read_text()
         triggers=text.split('on:',1)[1].split('\npermissions:',1)[0]
         self.assertIn('\n  workflow_dispatch:',triggers)
-        for trigger in ('push:', 'schedule:', 'pull_request:', 'workflow_run:'):
+        self.assertIn("- cron: '17 3 * * *'",triggers)
+        for trigger in ('push:', 'pull_request:', 'pull_request_target:', 'workflow_run:'):
             self.assertNotIn('\n  '+trigger,triggers)
-        self.assertIn("if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch'",text)
-        plan_guard = text.split('  plan:',1)[1].split('\n    runs-on:',1)[0]
-        self.assertIn("&& github.repository == '"+p.REPOSITORY+"'",plan_guard)
-        self.assertIn("&& github.repository_id == '"+p.REPOSITORY_ID+"'",plan_guard)
+        plan_guard=text.split('  plan:',1)[1].split('\n    runs-on:',1)[0]
+        for guard in ("github.ref == 'refs/heads/main'", "github.event_name == 'workflow_dispatch'",
+                      "github.event_name == 'schedule'", "vars.CRUCIBLE_RESOURCE_DAILY_ENABLED == 'true'",
+                      "github.repository == '"+p.REPOSITORY+"'", "github.repository_id == '"+p.REPOSITORY_ID+"'"):
+            self.assertIn(guard,plan_guard)
+        self.assertIn('cancel-in-progress: false',text)
         self.assertIn('default: false',triggers.split('      publish:',1)[1])
-        self.assertIn('default: dhkem-x25519@1',triggers.split('      binding:',1)[1].split('      publish:',1)[0])
-        self.assertIn('enter all for every approved release',triggers)
-        self.assertEqual(text.count('PUBLISH: ${{ inputs.publish }}'),2)
-        self.assertNotIn("github.event_name == 'push'",text)
+        self.assertIn('default: dhkem-x25519@1',triggers)
+        self.assertIn("github.event_name == 'schedule' && 'all'",text)
+        self.assertEqual(text.count("PUBLISH: ${{ github.event_name == 'schedule' || inputs.publish }}"),2)
+        self.assertIn('extra+=(--skip-complete)',text)
+        self.assertIn('timeout-minutes: 10',text)
 
 
 if __name__=='__main__':unittest.main()
