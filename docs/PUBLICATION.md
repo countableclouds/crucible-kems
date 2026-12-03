@@ -157,12 +157,24 @@ Keep `CRUCIBLE_RESOURCE_PUBLISHING=true` in the existing hosted configuration.
 
 1. Set this repository's Actions variable `CRUCIBLE_RESOURCE_ORIGIN` to
    `https://crucible.fail` (no trailing slash). It is a public destination, not a secret.
-2. Enable the workflow and dispatch one approved binding with `publish=true`.
-   Check its complete evidence, website receipt and original source identity.
-3. Repeat the same dispatch without force. The planner should report zero jobs.
-4. Set `CRUCIBLE_RESOURCE_DAILY_ENABLED=true`. The next daily run checks all
-   approved bindings. To pause scheduled checks, set it to `false`; manual
-   dispatch remains available. No DigitalOcean edits are needed for later runs.
+2. Drain any old private-repository publication jobs. Enable the public workflow;
+   optionally run a collection-only pilot without changing the website.
+3. Dispatch `all` with `publish=true` for the initial public-producer refresh.
+   Shared producer inputs changed, so a one-binding live pilot would leave the
+   other activations without current evidence. Check complete reports, website
+   receipts and source identities for the full registered catalogue.
+4. Repeat `all` without force on unchanged producer inputs. The planner should
+   report zero jobs. New workflow/measurement edits legitimately invalidate this
+   expectation; documentation-only edits do not.
+5. Set `CRUCIBLE_RESOURCE_DAILY_ENABLED=true`. To pause scheduled checks, set it
+   to `false`; manual dispatch remains available. No DigitalOcean edits are needed
+   for later runs.
+
+The receiver automatically verifies the actual maximum retained old-repository
+run order before the first new-publisher snapshot. GitHub does not promise ordering
+between repositories. The durable cutover receipt records that checked maximum;
+if it would outrank the new run, the transition is refused and needs an explicit
+ordering migration. Historical reports are never deleted to make this check pass.
 
 The first run after changed measurement inputs may measure the whole catalogue.
 Reports are retained permanently by the website; unchanged days create only a
