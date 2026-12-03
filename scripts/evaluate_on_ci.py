@@ -24,7 +24,7 @@ def main():
     parser.add_argument("--configurations",default=os.environ.get("CONFIGURATIONS","dh-v7-tier-1"))
     parser.add_argument("--output",type=Path,default=ROOT/".local/resource-evaluation")
     parser.add_argument("--shared-dependencies",type=Path,default=os.environ.get("SHARED_DEPENDENCIES") or None,
-        help="Run-scoped archives; never fall back to rebuilding on a failed handoff")
+        help="Run-scoped archives; rebuild pinned sources only for an intact runner-compatibility mismatch")
     args=parser.parse_args()
     definition=c.construction(args.scheme,args.release)
     selected=[x.strip() for x in args.configurations.split(",") if x.strip()]
@@ -79,6 +79,18 @@ def main():
                     "consumer_job":os.environ.get("GITHUB_JOB"),"scheme":args.scheme,"release":args.release,
                     "scope":"Dependency preparation reused within this run/attempt. KATs, measurements and derived libraries are fresh."})
                 supporting_evidence[receipt.name]=receipt
+        except shared_dependencies.IncompatibleDependency as mismatch:
+            # Hosted jobs may use different image revisions or system packages.
+            # Keep the strict reuse contract and build on this consumer instead.
+            receipt=cache/"shared-dependency-rebuild.json"
+            workflow.write(receipt,{"format":"crucible-shared-dependency-rebuild-v1",
+                "dependency":required,"source":source,
+                "archive_sha256":os.environ["SHARED_"+required.upper()+"_SHA256"],
+                "reason":"runner_compatibility_mismatch","differing_fields":mismatch.differing_fields,
+                "prepared_compatibility":mismatch.prepared,"consumer_compatibility":mismatch.consumer,
+                "scope":"Verified archive was not extracted or executed. Rebuild from the pinned source on this consumer; measurements remain fresh."})
+            supporting_evidence[receipt.name]=receipt
+            print(str(mismatch)+"; rebuilding from pinned source on this runner.",flush=True)
         finally:save_timings()
     if kind in ("dhkem-x25519","ec-research","module-research","rsa-research","dh-research") or native_sntrup:
         if restored:openssl=restored/"artifact.json"

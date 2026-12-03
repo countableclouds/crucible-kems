@@ -42,6 +42,9 @@ and compiler/system compatibility. Every consumer performs its own liboqs KATs
 and exact configuration-specific builds. A preparation failure produces failed
 measurement jobs without starting measurements; the finalizer can retain their
 terminal failure and cannot turn missing observations into a complete report.
+An intact shared archive with incompatible runner metadata is not executed; that
+consumer rebuilds the pinned source locally and retains both compatibility
+profiles and its decision. Integrity or identity failures still stop the job.
 
 A changed construction or selected implementation is picked up at the next daily
 check. Changes to shared measurement/build inputs require new evidence for all

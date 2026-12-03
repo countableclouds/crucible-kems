@@ -5,7 +5,6 @@ outputs. The manifest alone does not authenticate an artifact. Receipts retain
 their original absolute paths; consumers must restore at precisely that root.
 """
 import hashlib
-import json
 import os
 from pathlib import Path, PurePosixPath
 import platform
@@ -28,6 +27,16 @@ RECIPES = {
         "url": "https://codeload.github.com/open-quantum-safe/liboqs/tar.gz/5a1a854b0dc9f2141bdc771c555ee60c37950183",
         "archive_sha256": "83c6e6cff490638312e1e20ed5de593fb5d7bfab162235f6238f519d6a1feafb"},
 }
+
+
+class IncompatibleDependency(ValueError):
+    """An intact, correctly bound archive cannot be reused on this runner."""
+
+    def __init__(self, prepared, consumer):
+        self.prepared = prepared
+        self.consumer = consumer
+        self.differing_fields = sorted(key for key in prepared if prepared[key] != consumer[key])
+        super().__init__("Shared dependency runner compatibility differs: " + ", ".join(self.differing_fields))
 
 
 def sha(path):
@@ -145,17 +154,24 @@ def compatibility():
         "build_environment": {key: os.environ.get(key) for key in BUILD_ENVIRONMENT}}
 
 
-def validate_record(root, name):
+def validate_recipe(record, name):
     recipe = RECIPES[name]
-    record = c.read(root / "artifact.json")
     if record.get("format") != "crucible-dependency-build-v1" or record.get("source_archive_sha256") != recipe["archive_sha256"] or record.get("source_url") != recipe["url"] or record.get("builder_sha256") != sha(c.ROOT / "scripts" / recipe["builder"]):
         raise ValueError("Dependency source or builder differs from its reviewed recipe")
+
+
+def validate_generic_target(record, name, cache=None):
     if name == "liboqs":
-        cache = (root / "build/CMakeCache.txt").read_text()
         if not all(re.search(r"^" + key + r":[A-Z_]+=" + value + r"$", cache, re.M) for key, value in (("OQS_OPT_TARGET", "generic"), ("OQS_DIST_BUILD", "OFF"))):
             raise ValueError("Shared liboqs must use the reviewed generic CPU target")
     elif record.get("commands", [[]])[0][2:3] != ["linux-x86_64"]:
         raise ValueError("Shared OpenSSL must use the reviewed Linux x86_64 target")
+
+
+def validate_record(root, name):
+    record = c.read(root / "artifact.json")
+    validate_recipe(record, name)
+    validate_generic_target(record, name, (root / "build/CMakeCache.txt").read_text() if name == "liboqs" else None)
     library = Path(record["library"])
     if not library.is_absolute() or not library.resolve().is_relative_to(root.resolve()) or sha(library) != record["library_sha256"]:
         raise ValueError("Dependency library differs from its receipt")
@@ -164,6 +180,42 @@ def validate_record(root, name):
         if not path.is_absolute() or not path.is_dir() or not path.resolve().is_relative_to(root.resolve()):
             raise ValueError("Dependency include root differs from its receipt")
     return record
+
+
+def validate_archived_record(archive, manifest, expected, target, name):
+    """Check receipt bindings without extracting even an incompatible archive."""
+    def read(path, limit=1024**2):
+        row = expected.get("tree/" + path)
+        if not row or row["kind"] != "file" or row["size"] > limit:
+            raise ValueError("Invalid archived dependency receipt or build configuration")
+        with archive.extractfile("tree/" + path) as stream:
+            return stream.read()
+
+    # liboqs receipts include the full pinned source inventory (>1 MiB).
+    # Match the dependency reader's existing bound; keep build config smaller.
+    record = c.loads(read("artifact.json", 16_000_000))
+    if manifest.get("artifact_sha256") != expected["tree/artifact.json"]["sha256"]:
+        raise ValueError("Archived dependency receipt digest differs")
+    validate_recipe(record, name)
+    validate_generic_target(record, name, read("build/CMakeCache.txt").decode() if name == "liboqs" else None)
+
+    def reference(value, kind):
+        path = Path(value)
+        if str(PurePosixPath(value)) != value or not path.is_absolute() or ".." in path.parts:
+            raise ValueError("Archived dependency receipt path escapes its root")
+        path = path.resolve()
+        if not path.is_relative_to(target):
+            raise ValueError("Archived dependency receipt path escapes its root")
+        row = expected.get("tree/" + path.relative_to(target).as_posix())
+        if not row or row["kind"] != kind:
+            raise ValueError("Archived dependency receipt path differs from inventory")
+        return row
+
+    library = reference(record["library"], "file")
+    if record["library_sha256"] != library["sha256"] or manifest.get("library_sha256") != library["sha256"]:
+        raise ValueError("Archived dependency library digest differs")
+    for include in record.get("includes", [record["include"]]):
+        reference(include, "directory")
 
 
 def pack(root, output, name, source, abi, timings):
@@ -184,7 +236,12 @@ def pack(root, output, name, source, abi, timings):
 
 
 def restore(archive_path, expected_sha256, name, source, abi, base):
-    """Verify before extraction/execution; refuse fallback or overwritten roots."""
+    """Verify before extraction/execution; distinguish only an intact ABI mismatch.
+
+    IncompatibleDependency permits a caller to rebuild from pinned source, never
+    to execute the incompatible archive. All integrity/identity failures remain
+    ordinary fatal exceptions, including when the ABI also differs.
+    """
     if not re.fullmatch(r"[0-9a-f]{64}", expected_sha256 or "") or sha(archive_path) != expected_sha256:
         raise ValueError("Shared dependency archive differs from the preparation job digest")
     target = Path(base) / RECIPES[name]["directory"]
@@ -195,14 +252,20 @@ def restore(archive_path, expected_sha256, name, source, abi, base):
         names = [row.name for row in members]
         if len(names) != len(set(names)) or names.count("manifest.json") != 1 or len(members) > 100_000 or sum(row.size for row in members) > 4 * 1024**3:
             raise ValueError("Invalid shared dependency archive inventory")
+        if any(not name or name == "." or str(PurePosixPath(name)) != name for name in names):
+            raise ValueError("Noncanonical shared dependency archive path")
         manifest_info = archive.getmember("manifest.json")
         if not manifest_info.isfile() or manifest_info.size > 32 * 1024**2:
             raise ValueError("Invalid shared dependency manifest")
-        manifest = json.load(archive.extractfile(manifest_info))
+        with archive.extractfile(manifest_info) as stream:
+            manifest = c.loads(stream.read())
         if (manifest.get("format") != FORMAT or manifest.get("dependency") != name or manifest.get("source") != source
-                or manifest.get("compatibility") != abi or manifest.get("recipe") != RECIPES[name]
+                or manifest.get("recipe") != RECIPES[name]
                 or manifest.get("absolute_root") != str(target.resolve())):
-            raise ValueError("Shared dependency source/run/ABI/absolute path mismatch")
+            raise ValueError("Shared dependency source/run/recipe/absolute path mismatch")
+        prepared_abi = manifest.get("compatibility")
+        if not isinstance(prepared_abi, dict) or set(prepared_abi) != set(abi):
+            raise ValueError("Invalid shared dependency compatibility inventory")
         expected = {"tree/" + row["path"]: row for row in manifest["inventory"]}
         if len(expected) != len(manifest["inventory"]) or set(names) != {"manifest.json", *expected}:
             raise ValueError("Shared dependency manifest and archive disagree")
@@ -219,9 +282,28 @@ def restore(archive_path, expected_sha256, name, source, abi, base):
             if kind != row["kind"] or info.mode != row["mode"] or (kind == "file" and info.size != row["size"]):
                 raise ValueError("Dependency archive metadata differs")
             if kind == "symlink":
-                resolved = target / str(PurePosixPath(*path.parts[1:]))
-                if info.linkname != row["target"] or Path(info.linkname).is_absolute() or not (resolved.parent / info.linkname).resolve().is_relative_to(target.resolve()):
+                if info.linkname != row["target"] or PurePosixPath(info.linkname).is_absolute():
                     raise ValueError("Unsafe dependency archive link")
+                # Resolve against archive metadata, never the not-yet-extracted
+                # filesystem. Support direct aliases; reject intermediate/final
+                # link chains before '..' could conceal an escaping target.
+                parts = list(path.parent.parts)
+                for part in PurePosixPath(info.linkname).parts:
+                    if part == "..":
+                        if len(parts) <= 1:raise ValueError("Unsafe dependency archive link")
+                        parts.pop()
+                    elif part != ".":parts.append(part)
+                    if "/".join(parts) in links:
+                        raise ValueError("Chained dependency archive links are unsupported")
+            elif kind == "file":
+                with archive.extractfile(info) as stream:
+                    if hashlib.file_digest(stream, "sha256").hexdigest() != row["sha256"]:
+                        raise ValueError("Shared dependency archive content inventory differs")
+        # Never turn a corrupt archive or wrong source into a routine rebuild.
+        # Nothing from an incompatible archive has been extracted or executed.
+        validate_archived_record(archive, manifest, expected, target.resolve(), name)
+        if prepared_abi != abi:
+            raise IncompatibleDependency(prepared_abi, abi)
         target.mkdir(parents=True)
         for info in members:
             if info.name == "manifest.json":continue

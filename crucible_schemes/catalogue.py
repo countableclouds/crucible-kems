@@ -25,10 +25,8 @@ def digest(value):
     return hashlib.sha256(canonical(value)).hexdigest()
 
 
-def read(path, limit=16_000_000):
-    path = Path(path)
-    if path.stat().st_size > limit:
-        raise ValueError("Document exceeds inspection limit")
+def loads(raw):
+    """Use the same strict JSON semantics for files and archived documents."""
     def pairs(items):
         result = {}
         for key, value in items:
@@ -36,8 +34,15 @@ def read(path, limit=16_000_000):
                 raise ValueError("Duplicate JSON key")
             result[key] = value
         return result
-    return json.loads(path.read_bytes(), object_pairs_hook=pairs,
+    return json.loads(raw, object_pairs_hook=pairs,
                       parse_constant=lambda _: (_ for _ in ()).throw(ValueError("Nonfinite JSON")))
+
+
+def read(path, limit=16_000_000):
+    path = Path(path)
+    if path.stat().st_size > limit:
+        raise ValueError("Document exceeds inspection limit")
+    return loads(path.read_bytes())
 
 
 def slug(value):
