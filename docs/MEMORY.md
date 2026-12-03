@@ -27,6 +27,19 @@ and configuration while retaining separate build identities. A single exact
 working-RAM requirement remains unspecified; each measured quantity is named by
 its actual scope even when all configurations have observations.
 
+A wall-clock limit inside an implementation still applies under instrumentation.
+For example, RSA research release 4 bounds key generation by five seconds. In
+[public collection 47037374587](https://github.com/countableclouds/crucible-kems/actions/runs/47037374587),
+all 50 stages completed native timing, RSS and stack collection, but the first
+Massif key-generation trial at stages 49 and 50 returned an operation error after
+about 5.35 seconds. Their second trials succeeded. This is consistent with the
+internal deadline being reached under instrumentation; the adapter's generic
+error code does not independently identify the cause. The full failed schedule
+is retained as incomplete evidence. Neither a failed operation's memory peak nor
+instrumented elapsed time is substituted for a successful-operation result.
+Changing or disabling a construction's deadline merely to obtain a graph would
+measure a different execution policy and must not happen silently.
+
 The implemented `linux-massif-worker-v1` profile now measures heap and stack in
 the same execution. It reports the largest sum within a recorded snapshot, not
 the sum of independent component maxima. It includes the entire single-operation
