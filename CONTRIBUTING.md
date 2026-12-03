@@ -17,6 +17,8 @@ not require proposing it again as a new scheme.
 The website remains the place for beta publication requests, review decisions and
 numerical attack submissions. Repository access is separate from beta membership.
 This repository does not automatically import or publicly share those records.
+Bring cleared changes through a new public branch or PR. Do not merge a private
+archive branch into this repository: its earlier history would become public too.
 
 ## Make the implementation handoff precise
 

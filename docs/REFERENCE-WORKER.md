@@ -70,6 +70,10 @@ Valgrind is resolved from the operator's path, as its collector does, and then
 executed by that explicit path. Compiler resource headers come from the selected
 `cc`. A shell-only compiler cannot supply the identity of a different compiler
 used by the native build.
+The executable hash follows symlinks, while the version probe preserves the
+collector's invocation (for example `cc`). A compiler driver can report different
+installation paths when invoked through a resolved path instead of that alias.
+Valgrind retains its collector's resolved-path invocation. Both are recorded.
 This initial implementation expects a Debian-family Linux worker with `cc`,
 Clang and `dpkg-query`; full memory collection also needs Valgrind.
 

@@ -10,15 +10,17 @@ from crucible_schemes import catalogue as c, ntru_oracle as ref
 class NTRUOracleTests(unittest.TestCase):
     def test_extracted_arithmetic_matches_the_pinned_original_functions(self):
         # Fingerprint computed from the unchanged original source before extraction.
-        # Ignore locations, formatting and the new module-level provenance note.
-        tree = ast.parse(Path(ref.__file__).read_text())
+        # Hash the original function text, excluding the module provenance note.
+        # ast.dump formatting/empty fields differ between supported Python versions.
+        source = Path(ref.__file__).read_text()
+        tree = ast.parse(source)
         functions = [node for node in tree.body if isinstance(node, ast.FunctionDef)]
         self.assertEqual([node.name for node in functions], [
             "center", "multiply", "encode", "encoded_length", "decode", "small_encode",
             "small_decode", "hash_prefix", "hide", "decapsulate"])
-        fingerprint = "\n".join(ast.dump(node, include_attributes=False) for node in functions)
+        fingerprint = "\n".join(ast.get_source_segment(source, node) for node in functions)
         self.assertEqual(hashlib.sha256(fingerprint.encode()).hexdigest(),
-                         "e1299ed666672747c40a0e2bcda72fdea2185bfbe69571bc41d396880697c2fb")
+                         "006e39b8192ef9edca7a3f3a3ee37493f5803d266810478f28fefc7355616c77")
         self.assertFalse(hasattr(ref, "recover_low_tier"))
 
     def test_encoding_vectors_preserve_the_original_bytes(self):

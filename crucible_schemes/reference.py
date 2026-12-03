@@ -117,7 +117,13 @@ def tool_identity(name):
     if path is None:
         return None
     path = Path(path).resolve()
-    return {"path": str(path), "sha256": sha(path), "version": command(str(path), "--version")}
+    # Drivers can change their search paths/version output according to argv[0]
+    # and the symlink used to invoke them. Hash the resolved executable, but
+    # probe through the same invocation as the collector. Valgrind is the one
+    # collector that deliberately invokes the resolved absolute path.
+    invocation = str(path) if name == "valgrind" else name
+    return {"path": str(path), "sha256": sha(path), "invocation": invocation,
+            "version": command(invocation, "--version")}
 
 
 def header_digest(root):

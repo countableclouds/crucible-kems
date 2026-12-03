@@ -12,6 +12,10 @@ collections, private research and participant attacks are not included. Neither
 The included `upstream/` subset supplies specific implementation/reference inputs;
 the directory name is not a separate license grant.
 
+`SOURCE-PROVENANCE.json` identifies the initial public import. Later public Git
+commits record subsequent changes; that initial receipt is not rewritten to
+pretend the imported bytes were different.
+
 Use `python3 scripts/check_source.py` for this distribution's validation scope.
 Native conformance checks and measurements are explicit additional commands in
 [REPRODUCING.md](REPRODUCING.md). A source check is not a claim that all historical

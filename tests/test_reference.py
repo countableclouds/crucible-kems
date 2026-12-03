@@ -272,6 +272,28 @@ class DurableLocationTests(unittest.TestCase):
 
 
 class ExecutionEnvironmentTests(unittest.TestCase):
+    def test_symlinked_driver_is_probed_using_the_collectors_invocation(self):
+        from crucible_schemes.native_v3 import native
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory)
+            tool=root/"driver"
+            tool.write_text('#!/bin/sh\nprintf "%s\\n" "$0"\n')
+            tool.chmod(0o755)
+            aliases=root/"aliases";aliases.mkdir()
+            for name in ("cc","valgrind"):
+                (aliases/name).symlink_to(tool)
+            with patch.dict(native.ENV,{"PATH":str(aliases)+os.pathsep+native.ENV["PATH"]}), \
+                    patch.dict(os.environ,{"PATH":str(aliases)+os.pathsep+os.environ["PATH"]}):
+                compiler=r.tool_identity("cc")
+                self.assertEqual(compiler["path"],str(tool.resolve()))
+                self.assertEqual(compiler["sha256"],r.sha(tool))
+                self.assertEqual(compiler["invocation"],"cc")
+                self.assertEqual(compiler["version"],native.run_command(["cc","--version"],root).decode().strip())
+                self.assertNotEqual(compiler["version"],r.command(str(tool.resolve()),"--version"))
+                profiler=r.tool_identity("valgrind")
+                self.assertEqual(profiler["invocation"],str(tool.resolve()))
+                self.assertEqual(profiler["version"],r.command(str(tool.resolve()),"--version"))
+
     def test_native_compiler_identity_matches_actual_runner_under_shadowed_shell_path(self):
         from crucible_schemes.native_v3 import native
         with tempfile.TemporaryDirectory() as directory:
