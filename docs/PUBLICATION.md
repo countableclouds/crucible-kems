@@ -1,7 +1,7 @@
-# Deliberate resource measurements for Crucible
+# Daily resource checks for Crucible
 
-Hosted publication is restricted to the configured repository name and numeric
-ID. Forks and public source copies can run local measurements and ordinary CI;
+Hosted publication is restricted to `countableclouds/crucible-kems` (repository
+ID `1481562442`). Forks and public source copies can run local measurements and ordinary CI;
 they acquire no authority to update Crucible's live charts.
 
 A reviewed entry in `publication/registry.json` connects one construction release
@@ -23,11 +23,13 @@ existing admission, security and correctness processes remain authoritative.
    authoring guide. Source changes require a new revision and fresh source hashes.
 2. Change the binding's `implementation` to the revision chosen as main. A new
    construction also needs an admitted website release and exact profile mapping.
-3. Review and merge, then deliberately run **Measure and publish approved website
-   resources** from `main`. Choose one approved release, a scheme, or enter `all` in the
-   binding input for all releases. Its clean planner announces the complete
-   desired catalogue, then queues the selected measurements. Pushes and schedules
-   do not run this workflow.
+3. Review and merge. Once enabled, **Measure and publish approved website resources**
+   checks `main` daily at 03:17 UTC. It announces the full approved catalogue,
+   compares the website's completed evidence with each exact desired activation,
+   and measures only changed or missing bindings. An unchanged day queues no
+   measurements and uploads no replacement report. For an urgent update, dispatch
+   it manually with `publish=true`; choose a binding, scheme or `all`. Select
+   `force=true` only for a deliberate fresh measurement of unchanged inputs.
 4. The workflow builds pinned dependencies, measures the whole declared route
    with full memory instruments, and uploads the evidence. A separate clean job
    downloads and numerically audits it without executing adapter code, then sends
@@ -41,11 +43,12 @@ and exact configuration-specific builds. A preparation failure produces failed
 measurement jobs without starting measurements; the finalizer can retain their
 terminal failure and cannot turn missing observations into a complete report.
 
-After changing a construction, deliberately select its release for a new run.
-After changing shared measurement/build code, select all bindings. Until a new
-run announces the desired inputs, the site has no evidence of that change; its
-current report describes the last announced binding. It is not a live comparison
-to every Git commit. Bindings are processed separately,
+A changed construction or selected implementation is picked up at the next daily
+check. Changes to shared measurement/build inputs require new evidence for all
+bindings. Documentation-only edits do not. A failed or missing measurement is
+retried at most once per scheduled daily run, with no immediate retry loop.
+Until a check announces new inputs, the site describes the last announced
+binding, not every Git commit. Bindings are processed separately,
 so one failed family does not invalidate another family's completed run. Workflows
 use at most three concurrent measurement runners and a 120-minute limit per
 binding. Hosted-runner conditions remain visible; matching methods do not make
@@ -62,9 +65,21 @@ reserved selector `all` for all approved bindings. Do not leave the input blank
 to request everything: GitHub can substitute the safe default for a blank input.
 Before treating a run as a full catalogue run, check the planner matrix contains
 all 14 approved release bindings (currently 395 configurations).
-Its default is a collection-only DHKEM(X25519) run. The `publish` input explicitly
-requests transfer for that run. Configuring a destination and enabling the receiver
-permit authenticated transfer; neither starts or schedules measurement jobs.
+The manual default remains a collection-only DHKEM(X25519) run. Collection-only
+runs measure the requested route without website access. Publishing runs skip
+compatible completed reports by default; `force=true` overrides that choice.
+The scheduled run selects `all`, publishes after audit, and never forces a rerun.
+Manual and scheduled runs share a concurrency group and do not cancel an active
+measurement. A failed plan cannot start measurements. The summary distinguishes
+selected bindings, work to measure and retained reports.
+
+These are GitHub-hosted Linux observations, not a fixed physical reference worker.
+Hardware, OS image and toolchain can change; every new report records its actual
+comparison profiles. Existing reports keep their original machine and dates.
+The daily check does not prove that an unchanged implementation was remeasured
+on today's runner, normalize different CPUs, or upgrade the controlled local
+reference-worker evidence. Use a deliberate matched-machine comparison for small
+performance claims.
 
 ## Publication and retention
 
@@ -79,8 +94,8 @@ download the ZIP from the website and rebuild `bundle/` with `report-evaluation`
 using its source checkout.
 
 The website authenticates GitHub's signed short-lived OIDC credential, restricted
-to repository ID `1435154180`, owner ID `24554788`, `refs/heads/main`, and the exact
-`publish-resources.yml` workflow. Its audience is the destination site's exact
+to repository ID `1481562442`, owner ID `24554788`, `refs/heads/main`, and the exact
+`publish-resources.yml` workflow, from a manual or scheduled main run. Its audience is the destination site's exact
 `/api/resource-publications` URL. PRs, forks, other workflows, other branches and
 expired credentials cannot publish. The measurement job has no OIDC publishing
 permission; only the clean planner and publication jobs do. There is no long-lived website
@@ -131,26 +146,42 @@ and backup growth; large evidence archives can later move to content-addressed
 object storage without changing the projection or binding contract. GitHub's
 30-day artifact retention is supplemental, not the website's evidence store.
 
-## One-time activation
+## Activation and operation
 
-The website integration adds migration `0026` for reports and `0027` for desired
-bindings/lifecycle evidence, the data endpoint, the bounded OIDC
-upload endpoint and the chart client. Deploy that application build and migrate
-its database using the existing deployment procedure first. Set
-`CRUCIBLE_RESOURCE_PUBLISHING=true` on that application. Read access uses the
-existing private-beta membership boundary.
+The website already has the resource tables (migrations 0026/0027). Deploy the
+receiver update that trusts this public repository and returns the measurement
+inventory before enabling this producer. This switch needs no new database schema
+or website secret. It removes the private archive's authority to publish new
+reports while preserving its historical evidence and exact source attribution.
+Keep `CRUCIBLE_RESOURCE_PUBLISHING=true` in the existing hosted configuration.
 
-Set the measurement repository's Actions variable `CRUCIBLE_RESOURCE_ORIGIN` to
-its canonical HTTPS origin, with no trailing slash. This is a public destination,
-not a secret. The website must use the same canonical origin. An empty variable
-allows collection-only runs but cannot publish. With the variable configured,
-publication still requires an explicit main-branch dispatch with `publish=true`.
-Do not configure an endpoint before the receiving application is ready.
+1. Set this repository's Actions variable `CRUCIBLE_RESOURCE_ORIGIN` to
+   `https://crucible.fail` (no trailing slash). It is a public destination, not a secret.
+2. Enable the workflow and dispatch one approved binding with `publish=true`.
+   Check its complete evidence, website receipt and original source identity.
+3. Repeat the same dispatch without force. The planner should report zero jobs.
+4. Set `CRUCIBLE_RESOURCE_DAILY_ENABLED=true`. The next daily run checks all
+   approved bindings. To pause scheduled checks, set it to `false`; manual
+   dispatch remains available. No DigitalOcean edits are needed for later runs.
 
-Dispatch one approved binding with `publish=true`, verify its desired activation,
-chart and evidence
-download, then dispatch the remaining bindings to initialize their reports.
-Later measurements require another explicit dispatch. New schemes with a new external build
-dependency still need a reviewed builder; self-contained standard adapters use
-the generic path. Explicit variable-length/setup protocols remain on their
-separate evaluation path and are not silently coerced into this baseline.
+The first run after changed measurement inputs may measure the whole catalogue.
+Reports are retained permanently by the website; unchanged days create only a
+small desired-state receipt. Scheduled runs can be delayed or dropped by GitHub,
+and schedules in public repositories are disabled after 60 days without repository
+activity. Check the Actions run history if the daily check stops; enable the
+workflow again or use a manual dispatch. This is a freshness convenience, not a
+clock-accurate SLA. Failures are visible in Actions and retained lifecycle evidence.
+https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule
+
+Standard GitHub-hosted runner compute in a public repository is free under the
+current Actions policy; artifact storage and website evidence storage still need
+monitoring. The old private-repository full run took 44m18s elapsed and 108.45
+runner-minutes before per-job rounding (125 rounded). That is historical evidence,
+not a timing guarantee for this public repository or a bill. Unchanged checks do
+not build dependencies or run benchmarks. Full benchmark uploads remain bounded;
+30-day Actions artifacts supplement, rather than replace, the website archive.
+https://docs.github.com/en/actions/concepts/billing-and-usage
+
+New schemes still require normal admission, a reviewed builder if needed, and an
+explicit registry mapping. Merging a performance improvement updates measurement
+selection only; it cannot change challenge algorithms, security claims or correctness.

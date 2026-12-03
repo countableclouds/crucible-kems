@@ -33,11 +33,11 @@ class IdentityDiagnosticsTests(unittest.TestCase):
 
     def test_actual_expected_fields_and_time_are_checked_without_authentication(self):
         now = int(time.time())
-        workflow = 'countableclouds/crucible-schemes/.github/workflows/publish-resources.yml@refs/heads/main'
+        workflow = 'countableclouds/crucible-kems/.github/workflows/publish-resources.yml@refs/heads/main'
         claims = dict(iss='https://token.actions.githubusercontent.com', aud='https://crucible.invalid/api/resource-publications',
-            repository='countableclouds/crucible-schemes',repository_id='1435154180',repository_owner_id='24554788',
+            repository='countableclouds/crucible-kems',repository_id='1481562442',repository_owner_id='24554788',
             ref='refs/heads/main',ref_type='branch',workflow_ref=workflow,sha='a'*40,workflow_sha='a'*40,
-            run_id='123',run_attempt='1',sub='repo:countableclouds/crucible-schemes:ref:refs/heads/main',
+            run_id='123',run_attempt='1',sub='repo:countableclouds/crucible-kems:ref:refs/heads/main',
             event_name='workflow_dispatch',iat=now,nbf=now-1,exp=now+300)
         with patch.dict(os.environ, {'GITHUB_SHA':'a'*40,'GITHUB_RUN_ID':'123','GITHUB_RUN_ATTEMPT':'1'}):
             result = cli.identity_diagnostics(token(claims), claims['aud'])
@@ -96,7 +96,7 @@ class IdentityDiagnosticsTests(unittest.TestCase):
                     with self.assertRaisesRegex(ValueError, 'publisher repository name and ID'): operation()
                 opener.assert_not_called()
 
-    def test_original_publisher_retains_its_exact_source_identity(self):
+    def test_public_publisher_retains_its_exact_source_identity(self):
         env = {'GITHUB_REPOSITORY':cli.publication.REPOSITORY, 'GITHUB_REPOSITORY_ID':cli.publication.REPOSITORY_ID,
                'GITHUB_SHA':'a'*40, 'GITHUB_RUN_ID':'123', 'GITHUB_RUN_ATTEMPT':'2'}
         with patch.dict(os.environ, env, clear=True):

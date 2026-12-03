@@ -54,8 +54,8 @@ def identity_diagnostics(token, endpoint):
         workflow = publication.REPOSITORY + '/.github/workflows/publish-resources.yml@refs/heads/main'
         expected = {
             'iss': 'https://token.actions.githubusercontent.com', 'aud': endpoint,
-            'repository': publication.REPOSITORY, 'repository_id': '1435154180',
-            'repository_owner_id': '24554788', 'ref': 'refs/heads/main',
+            'repository': publication.REPOSITORY, 'repository_id': publication.REPOSITORY_ID,
+            'repository_owner_id': publication.OWNER_ID, 'ref': 'refs/heads/main',
             'ref_type': 'branch', 'workflow_ref': workflow,
             'sha': os.environ.get('GITHUB_SHA'), 'workflow_sha': os.environ.get('GITHUB_SHA'),
             'run_id': os.environ.get('GITHUB_RUN_ID'), 'run_attempt': os.environ.get('GITHUB_RUN_ATTEMPT'),
@@ -65,8 +65,8 @@ def identity_diagnostics(token, endpoint):
             type_matches=header.get('typ') == 'JWT',
             subject_matches=claims.get('sub') in {
                 'repo:' + publication.REPOSITORY + ':ref:refs/heads/main',
-                'repo:countableclouds@24554788/crucible-schemes@1435154180:ref:refs/heads/main'},
-            event_matches=claims.get('event_name') == 'workflow_dispatch',
+                f'repo:countableclouds@{publication.OWNER_ID}/crucible-kems@{publication.REPOSITORY_ID}:ref:refs/heads/main'},
+            event_matches=claims.get('event_name') in {'workflow_dispatch', 'schedule'},
             reusable_workflow_present=bool(claims.get('job_workflow_ref')),
             reusable_workflow_matches=claims.get('job_workflow_ref') == workflow,
             job_source_present=bool(claims.get('job_workflow_sha')),
@@ -169,8 +169,11 @@ def workflow_source():
                                        os.environ.get('GITHUB_RUN_ATTEMPT'))
 
 
-def plan_jobs(base, only, origin=None):
+def plan_jobs(base, only, origin=None, *, skip_complete=False):
+    if skip_complete and origin is None:
+        raise ValueError('Skipping measurements requires the authenticated website inventory')
     result = publication.changed_jobs(base, only)
+    selected = len(result)
     if origin is not None:
         endpoint_for(origin)
         source = workflow_source()
@@ -179,7 +182,12 @@ def plan_jobs(base, only, origin=None):
             raise ValueError('This workflow no longer describes current main; it cannot change desired resources')
         snapshot = publication.desired(source)
         receipt = upload_json(snapshot, origin)
-        result = publication.activated_jobs(result, snapshot, receipt)
+        result = publication.activated_jobs(result, snapshot, receipt, skip_complete=skip_complete)
+        if os.getenv('GITHUB_STEP_SUMMARY'):
+            with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as out:
+                out.write(f'### Resource plan\n\nSelected: {selected}; to measure: {len(result)}; '
+                          f'existing reports retained: {selected - len(result)}.\n\n'
+                          'Retained reports keep their original measurement dates and machine profiles.\n')
         for job in result:
             upload_json(publication.event(job['key'], job['expected'], source, 'queued', 'scheduled'), origin)
     return shared_dependencies.selections(result)
@@ -254,6 +262,8 @@ def main():
     plan = commands.add_parser("plan")
     plan.add_argument("--base"); plan.add_argument("--only", help="Approved scheme, scheme@release, or all for every approved binding")
     plan.add_argument('--origin')
+    plan.add_argument('--skip-complete', action='store_true',
+                      help='Only measure bindings without compatible completed evidence on the website')
     pack = commands.add_parser("package")
     pack.add_argument("bundle", type=Path); pack.add_argument("--key", required=True)
     pack.add_argument("--output", type=Path, required=True)
@@ -270,7 +280,7 @@ def main():
     send.add_argument("archive", type=Path); send.add_argument("--origin", required=True)
     args = parser.parse_args()
     if args.command == "plan":
-        result = plan_jobs(args.base, args.only, args.origin)
+        result = plan_jobs(args.base, args.only, args.origin, skip_complete=args.skip_complete)
         if os.getenv("GITHUB_OUTPUT"):
             with open(os.environ["GITHUB_OUTPUT"], "a") as out:
                 out.write("matrix=" + json.dumps({"include": result}, separators=(",", ":")) + "\n")

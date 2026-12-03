@@ -87,6 +87,11 @@ node scripts/check_dashboard_model.js website/resource-dashboard.html
 The [source scope](docs/SOURCE-SCOPE.md) explains the explicitly separate historical
 archive checks. Ordinary pull-request CI has no website publication authority.
 
+Approved implementation changes can update Crucible's graphs through the
+[daily resource check](docs/PUBLICATION.md). Unchanged measurements are retained;
+only the trusted main-branch workflow can publish. Public viewing and pull requests
+do not grant write or publication access.
+
 | Directory | Contents |
 |---|---|
 | `schemes/` | Specifications, parameter domains, stages and implementation identities |

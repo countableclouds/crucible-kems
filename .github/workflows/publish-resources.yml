@@ -1,7 +1,9 @@
 name: Measure and publish approved website resources
 on:
-  # Measurement and transfer are deliberate operator actions during beta.
-  # Configuring the destination does not schedule work or run it after pushes.
+  # A daily check refreshes changed/missing evidence, not every measurement.
+  # Enable only after the matching receiver is deployed and a pilot succeeds.
+  schedule:
+    - cron: '17 3 * * *' # Daily 03:17 UTC; GitHub may delay scheduled runs.
   workflow_dispatch:
     inputs:
       binding:
@@ -12,12 +14,20 @@ on:
         description: Publish to the configured Crucible origin after audit
         type: boolean
         default: false
+      force:
+        description: Remeasure selected bindings even when compatible evidence exists
+        type: boolean
+        default: false
 permissions:
   contents: read
+concurrency:
+  group: approved-resource-publication
+  cancel-in-progress: false
 jobs:
   plan:
-    if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && github.repository == 'countableclouds/crucible-schemes' && github.repository_id == '1435154180'
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && vars.CRUCIBLE_RESOURCE_DAILY_ENABLED == 'true')) && github.repository == 'countableclouds/crucible-kems' && github.repository_id == '1481562442'
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
     permissions:
       contents: read
       id-token: write
@@ -32,13 +42,16 @@ jobs:
           persist-credentials: false
       - id: plan
         env:
-          ONLY: ${{ inputs.binding }}
+          ONLY: ${{ github.event_name == 'schedule' && 'all' || inputs.binding }}
           ORIGIN: ${{ vars.CRUCIBLE_RESOURCE_ORIGIN }}
-          PUBLISH: ${{ inputs.publish }}
+          PUBLISH: ${{ github.event_name == 'schedule' || inputs.publish }}
+          FORCE: ${{ inputs.force }}
           GITHUB_TOKEN: ${{ github.token }}
         run: |
           if [ "$PUBLISH" = "true" ]; then
-            python3 scripts/publish_resources.py plan --only "$ONLY" --origin "$ORIGIN"
+            extra=()
+            if [ "$FORCE" != "true" ]; then extra+=(--skip-complete); fi
+            python3 scripts/publish_resources.py plan --only "$ONLY" --origin "$ORIGIN" "${extra[@]}"
           else
             python3 scripts/publish_resources.py plan --only "$ONLY"
           fi
@@ -174,7 +187,7 @@ jobs:
           BINDING: ${{ matrix.key }}
           EXPECTED: ${{ matrix.expected && toJSON(matrix.expected) || '' }}
           ORIGIN: ${{ vars.CRUCIBLE_RESOURCE_ORIGIN }}
-          PUBLISH: ${{ inputs.publish }}
+          PUBLISH: ${{ github.event_name == 'schedule' || inputs.publish }}
           GITHUB_TOKEN: ${{ github.token }}
         run: |
           if [ "$PUBLISH" = "true" ]; then
