@@ -5,7 +5,6 @@ outputs. The manifest alone does not authenticate an artifact. Receipts retain
 their original absolute paths; consumers must restore at precisely that root.
 """
 import hashlib
-import json
 import os
 from pathlib import Path, PurePosixPath
 import platform
@@ -194,7 +193,7 @@ def validate_archived_record(archive, manifest, expected, target, name):
 
     # liboqs receipts include the full pinned source inventory (>1 MiB).
     # Match the dependency reader's existing bound; keep build config smaller.
-    record = json.loads(read("artifact.json", 16_000_000))
+    record = c.loads(read("artifact.json", 16_000_000))
     if manifest.get("artifact_sha256") != expected["tree/artifact.json"]["sha256"]:
         raise ValueError("Archived dependency receipt digest differs")
     validate_recipe(record, name)
@@ -202,7 +201,7 @@ def validate_archived_record(archive, manifest, expected, target, name):
 
     def reference(value, kind):
         path = Path(value)
-        if not path.is_absolute() or ".." in path.parts:
+        if str(PurePosixPath(value)) != value or not path.is_absolute() or ".." in path.parts:
             raise ValueError("Archived dependency receipt path escapes its root")
         path = path.resolve()
         if not path.is_relative_to(target):
@@ -253,10 +252,13 @@ def restore(archive_path, expected_sha256, name, source, abi, base):
         names = [row.name for row in members]
         if len(names) != len(set(names)) or names.count("manifest.json") != 1 or len(members) > 100_000 or sum(row.size for row in members) > 4 * 1024**3:
             raise ValueError("Invalid shared dependency archive inventory")
+        if any(not name or name == "." or str(PurePosixPath(name)) != name for name in names):
+            raise ValueError("Noncanonical shared dependency archive path")
         manifest_info = archive.getmember("manifest.json")
         if not manifest_info.isfile() or manifest_info.size > 32 * 1024**2:
             raise ValueError("Invalid shared dependency manifest")
-        manifest = json.load(archive.extractfile(manifest_info))
+        with archive.extractfile(manifest_info) as stream:
+            manifest = c.loads(stream.read())
         if (manifest.get("format") != FORMAT or manifest.get("dependency") != name or manifest.get("source") != source
                 or manifest.get("recipe") != RECIPES[name]
                 or manifest.get("absolute_root") != str(target.resolve())):
@@ -280,9 +282,19 @@ def restore(archive_path, expected_sha256, name, source, abi, base):
             if kind != row["kind"] or info.mode != row["mode"] or (kind == "file" and info.size != row["size"]):
                 raise ValueError("Dependency archive metadata differs")
             if kind == "symlink":
-                resolved = target / str(PurePosixPath(*path.parts[1:]))
-                if info.linkname != row["target"] or Path(info.linkname).is_absolute() or not (resolved.parent / info.linkname).resolve().is_relative_to(target.resolve()):
+                if info.linkname != row["target"] or PurePosixPath(info.linkname).is_absolute():
                     raise ValueError("Unsafe dependency archive link")
+                # Resolve against archive metadata, never the not-yet-extracted
+                # filesystem. Support direct aliases; reject intermediate/final
+                # link chains before '..' could conceal an escaping target.
+                parts = list(path.parent.parts)
+                for part in PurePosixPath(info.linkname).parts:
+                    if part == "..":
+                        if len(parts) <= 1:raise ValueError("Unsafe dependency archive link")
+                        parts.pop()
+                    elif part != ".":parts.append(part)
+                    if "/".join(parts) in links:
+                        raise ValueError("Chained dependency archive links are unsupported")
             elif kind == "file":
                 with archive.extractfile(info) as stream:
                     if hashlib.file_digest(stream, "sha256").hexdigest() != row["sha256"]:

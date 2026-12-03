@@ -39,8 +39,9 @@ Each tar contains the complete source/build tree and a versioned manifest bindin
 
 Archives restore under `RUNNER_TEMP/crucible-run-dependencies/RUN/ATTEMPT` on
 Linux x86_64. A different resolved path fails: receipts are never rewritten to
-pretend a relocated build is identical. Existing destinations, duplicate or
-unexpected members, traversal, escaping links, hardlinks and special files fail.
+pretend a relocated build is identical. Existing destinations, noncanonical or
+duplicate paths, unexpected members, traversal, escaping/chained links, hardlinks
+and special files fail. Direct within-root header aliases remain supported.
 Archive digest, metadata, every file's content and the artifact/library receipt
 bindings are checked before extraction or a compatibility fallback. Restored
 bytes are checked again before executing a KAT or building a consumer.

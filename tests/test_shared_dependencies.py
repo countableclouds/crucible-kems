@@ -218,6 +218,59 @@ class SharedDependencyTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "manifest and archive disagree"):
             self.restore(expected_sha256=workflow.sha(self.archive))
 
+    def test_canonical_path_aliases_cannot_trigger_a_rebuild(self):
+        original = self.archive.read_bytes()
+        for alias in ("build//lib/liboqs.a", "build/./lib/liboqs.a"):
+            self.archive.write_bytes(original)
+            def edit(items):
+                info, raw = items[0];manifest = json.loads(raw)
+                source_row = next(row for row in manifest["inventory"] if row["path"] == "build/lib/liboqs.a")
+                manifest["inventory"].append({**source_row,"path":alias})
+                original_info, data = next((member, data) for member, data in items if member.name == "tree/build/lib/liboqs.a")
+                member = copy.copy(original_info);member.name = "tree/" + alias
+                items.append((member,data));items[0] = info,json.dumps(manifest).encode()
+            self.rewrite(edit)
+            with self.subTest(alias=alias), self.assertRaisesRegex(ValueError, "Noncanonical") as caught:
+                self.restore(expected_sha256=workflow.sha(self.archive), abi={**self.abi,"headers":"different"})
+            self.assertNotIsInstance(caught.exception, shared.IncompatibleDependency)
+            self.assertFalse(self.root.exists())
+
+    def test_link_chains_are_rejected_before_compatibility_fallback(self):
+        original = self.archive.read_bytes()
+        for targets in ((".", "d/../escape"), ("s", "d")):
+            self.archive.write_bytes(original)
+            def edit(items):
+                info, raw = items[0];manifest = json.loads(raw)
+                for path, target in zip(("d","s"), targets):
+                    member = tarfile.TarInfo("tree/"+path);member.type=tarfile.SYMTYPE
+                    member.linkname=target;member.mode=0o777;items.append((member,None))
+                    manifest["inventory"].append({"path":path,"kind":"symlink","target":target,"mode":member.mode})
+                items[0] = info,json.dumps(manifest).encode()
+            self.rewrite(edit)
+            with self.assertRaisesRegex(ValueError, "Chained") as caught:
+                self.restore(expected_sha256=workflow.sha(self.archive), abi={**self.abi,"headers":"different"})
+            self.assertNotIsInstance(caught.exception, shared.IncompatibleDependency)
+            self.assertFalse(self.root.exists())
+
+    def test_archived_receipts_use_strict_json_before_compatibility(self):
+        original = self.archive.read_bytes()
+        for prefix in (b'{"repeated":0,"repeated":1,', b'{"nonfinite":NaN,'):
+            self.archive.write_bytes(original)
+            def edit(items):
+                import hashlib
+                manifest = json.loads(items[0][1])
+                for i, (info, raw) in enumerate(items):
+                    if info.name != "tree/artifact.json":continue
+                    raw=prefix+raw[1:];items[i]=info,raw;digest=hashlib.sha256(raw).hexdigest()
+                    manifest["artifact_sha256"]=digest
+                    next(row for row in manifest["inventory"] if row["path"]=="artifact.json").update(sha256=digest,size=len(raw))
+                items[0]=items[0][0],json.dumps(manifest).encode()
+            self.rewrite(edit)
+            with self.assertRaises(ValueError) as caught:
+                self.restore(expected_sha256=workflow.sha(self.archive), abi={**self.abi,"headers":"different"})
+            self.assertNotIsInstance(caught.exception, shared.IncompatibleDependency)
+            self.assertFalse(self.root.exists())
+
     def test_traversal_absolute_link_and_hardlink_rejected(self):
         original = self.archive.read_bytes()
         for attack in ("traversal", "absolute", "hardlink"):
