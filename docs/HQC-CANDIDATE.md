@@ -32,11 +32,18 @@ handling, and separately exercises the real entropy provider. The Linux
 workflow collects functional evidence only: it does not benchmark, publish
 graphs, change defaults or grant admission.
 
-The retained local checkpoint covers all 67 tuples on macOS arm64 with UBSan,
-plus portable source checks. It is not Linux evidence, an independent proof of
-the upstream implementation, or an official HQC known-answer test. Earlier
-mathematical-oracle and endpoint-vector evidence belongs to the scientific
-qualification record and must be reconciled before final adoption.
+All 67 tuples passed on macOS arm64 with UBSan and on Linux x86_64 with ASan
+and UBSan. [Linux functional run 47285892931](https://github.com/countableclouds/crucible-kems/actions/runs/47285892931)
+retains the per-configuration evidence. Its 67 build receipts, generated-source
+hashes and test identities were independently checked after download; see
+`docs/evidence/hqc-candidate-linux-20261204.json`.
+
+All algorithm and parameter bytes match the earlier scientific builds that
+passed independent Reed–Solomon/Reed–Muller encoding and binary-ring checks.
+The only nonendpoint header difference is the research display label. At the
+endpoint, that lineage retains the upstream 100 known-answer cases and the
+published numeric parameters/tables. These finite checks do not prove the
+upstream program or its failure model, and do not certify constant-time code.
 
 Correctness remains explicit: the first ten points have a deterministic bound;
 the intermediate modeled bounds depend on the stated hypotheses. The endpoint
@@ -46,5 +53,7 @@ exception. The exact specification still requires review before admission.
 
 Pinned source additions affect future producer fingerprints. They do not modify
 any immutable ongoing measurement plan or existing report. Coordinate adoption
-with the reference-worker owner after Linux qualification, and collect fresh
-data under the new exact construction and implementation identities.
+with the reference-worker owner, and collect fresh data under the new exact
+construction and implementation identities. Use an uninstrumented build for
+resources; the sanitizer binaries are functional evidence only. Correctness
+review, website/runtime admission and publication remain separate gates.
