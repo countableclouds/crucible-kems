@@ -36,7 +36,11 @@ reference, including exact seeded public bytes, three encapsulation transcripts,
 support reconstruction and implicit rejection. The common ABI and real entropy
 provider were exercised for every configuration. The final producer packages
 were checked at all field transitions and the published endpoint. Linux ASan
-and UBSan qualification remains pending until its workflow receipt is recorded.
+and UBSan qualification then passed all 63 configurations at source
+`51ab0b138ebbe9f849f94f61980594c3ae0b27d0` in workflow run `47289232320`.
+The downloaded receipts were checked against the exact specification, adapter,
+ABI, checker and all 63 generated source inventories. The sanitized summary is
+in `docs/evidence/mceliece-candidate-linux-20261204.json`.
 
 The endpoint checker separately compiles the unchanged published algorithm
 sources, using identified test SHAKE/entropy and platform shims. Three complete
