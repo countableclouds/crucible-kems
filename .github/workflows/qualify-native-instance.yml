@@ -1,0 +1,63 @@
+name: Qualify candidate website generators
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/qualify-native-instance.yml'
+      - 'implementations/native_instance.c'
+      - 'scripts/*native_instance*.py'
+      - 'tests/test_native_instance.py'
+      - 'schemes/hqc/**'
+      - 'schemes/classic-mceliece/**'
+      - 'upstream/hqc-v51/**'
+      - 'upstream/mceliece-rate/**'
+      - 'implementations/hqc*'
+      - 'implementations/mceliece*'
+      - 'scripts/build_hqc_staged.py'
+      - 'scripts/build_mceliece_rate.py'
+      - 'evaluation/kemkit/ce_kem.h'
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        scheme: [hqc, classic-mceliece]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Select Clang and check one-draw semantics
+        run: |
+          sudo update-alternatives --install /usr/bin/cc cc "$(command -v clang)" 100
+          python3 -m unittest discover -s tests -p test_native_instance.py -v
+      - name: Fetch exact reviewed source and dependency
+        env:
+          SCHEME: ${{ matrix.scheme }}
+        run: |
+          mkdir -p .local/instance-qualification
+          if [ "$SCHEME" = hqc ]; then
+            python3 scripts/prepare_hqc_source.py --output .local/instance-qualification/upstream
+          else
+            python3 scripts/prepare_mceliece_source.py --output .local/instance-qualification/upstream
+          fi
+          curl --fail --location --proto '=https' --tlsv1.2 --max-time 180 --output .local/instance-qualification/openssl.tar.gz https://github.com/openssl/openssl/releases/download/openssl-3.6.3/openssl-3.6.3.tar.gz
+          python3 scripts/build_openssl.py --archive .local/instance-qualification/openssl.tar.gz --output .local/instance-qualification/openssl
+      - name: Check uninstrumented smallest and endpoint generators
+        env:
+          SCHEME: ${{ matrix.scheme }}
+        run: python3 scripts/check_native_instances.py --scheme "$SCHEME" --source .local/instance-qualification/upstream --dependency .local/instance-qualification/openssl/artifact.json --output .local/instance-qualification/checks
+      - name: Retain functional evidence, including failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: native-instance-${{ matrix.scheme }}
+          path: |
+            .local/instance-qualification/**/*.json
+            .local/instance-qualification/**/*.log
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 30

@@ -45,7 +45,7 @@ def sha(path):
 
 
 def required(scheme, kind):
-    if kind in ("dhkem-x25519", "ec-research", "module-research", "rsa-research", "dh-research") or (scheme in ("sntrup", "hqc") and kind == "native"):
+    if kind in ("dhkem-x25519", "ec-research", "module-research", "rsa-research", "dh-research") or (scheme in ("sntrup", "hqc", "classic-mceliece") and kind == "native"):
         return "openssl"
     if kind in ("oqs", "frodo-research", "code-research"):
         return "liboqs"

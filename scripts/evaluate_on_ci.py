@@ -35,6 +35,11 @@ def main():
     # release. Only the selected native implementation uses the NTRU recipe.
     native_sntrup=definition["scheme"]=="sntrup" and kind=="native"
     native_hqc=definition["scheme"]=="hqc" and kind=="native"
+    native_mceliece=definition["scheme"]=="classic-mceliece" and kind=="native"
+    if native_mceliece:
+        from scripts.build_mceliece_rate import RELEASE
+        if definition["release"] != RELEASE:
+            raise ValueError("No reviewed native recipe for this McEliece release")
     if native_hqc:
         from crucible_schemes.hqc_staged import RELEASE
         if definition["release"] != RELEASE:
@@ -97,7 +102,7 @@ def main():
             supporting_evidence[receipt.name]=receipt
             print(str(mismatch)+"; rebuilding from pinned source on this runner.",flush=True)
         finally:save_timings()
-    if kind in ("dhkem-x25519","ec-research","module-research","rsa-research","dh-research") or native_sntrup or native_hqc:
+    if kind in ("dhkem-x25519","ec-research","module-research","rsa-research","dh-research") or native_sntrup or native_hqc or native_mceliece:
         if restored:openssl=restored/"artifact.json"
         else:
             archive=download("openssl","https://github.com/openssl/openssl/releases/download/openssl-3.6.3/openssl-3.6.3.tar.gz")
@@ -119,9 +124,17 @@ def main():
     if native_hqc:
         run("prepare_hqc_source.py","--output",cache/"hqc-source")
         supporting_evidence["hqc-source.json"]=cache/"hqc-source/source-receipt.json"
+    if native_mceliece:
+        run("prepare_mceliece_source.py","--output",cache/"mceliece-source")
+        supporting_evidence["mceliece-source.json"]=cache/"mceliece-source/source-receipt.json"
     for row in rows:
         dependency=shared
-        if native_hqc:
+        if native_mceliece:
+            output=cache/row["id"]
+            run("build_mceliece_rate.py","--source",cache/"mceliece-source","--configuration",row["id"],
+                "--dependency",openssl,"--output",output)
+            dependency=output/"artifact.json"
+        elif native_hqc:
             output=cache/row["id"]
             run("build_hqc_staged.py","--source",cache/"hqc-source","--configuration",row["id"],
                 "--dependency",openssl,"--output",output)

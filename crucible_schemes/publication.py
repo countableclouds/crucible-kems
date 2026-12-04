@@ -26,7 +26,11 @@ SHARED_FILES = {".github/workflows/publish-resources.yml", "scripts/evaluate_on_
                 "scripts/prepare_shared_dependencies.py",
                 "scripts/build_openssl.py", "scripts/build_liboqs.py", "scripts/check_liboqs.py",
                 "scripts/build_frodo_research.py", "scripts/build_code_research.py", "scripts/build_sntrup_research.py",
-                "scripts/build_hqc_staged.py", "scripts/prepare_hqc_source.py", "upstream/hqc-v51/sources.json"}
+                "scripts/build_hqc_staged.py", "scripts/prepare_hqc_source.py", "upstream/hqc-v51/sources.json",
+                "scripts/build_mceliece_rate.py", "scripts/prepare_mceliece_source.py",
+                "upstream/mceliece-rate/sources.json", "upstream/mceliece-rate/gf.c",
+                "upstream/mceliece-rate/benes.c", "upstream/mceliece-rate/research_kem.c",
+                "upstream/mceliece-rate/research_kem.h"}
 
 
 def registry(root=c.ROOT):
