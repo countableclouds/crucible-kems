@@ -11,6 +11,12 @@
       "id": "20221023-oqs016-v1",
       "kind": "published-reference",
       "module": "crucible.pq_mceliece"
+    },
+    {
+      "configuration_count": 63,
+      "id": "rate-research-v2",
+      "kind": "research-candidate",
+      "module": null
     }
   ],
   "current_research": "length-research-v1",

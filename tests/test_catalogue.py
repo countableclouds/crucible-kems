@@ -6,8 +6,8 @@ from crucible_schemes import catalogue as c
 class CatalogueTests(unittest.TestCase):
     def test_all_imported_constructions_validate(self):
         rows = c.validate_all()
-        self.assertEqual(len(rows), 16)
-        self.assertEqual(sum(x["configurations"] for x in rows), 512)
+        self.assertEqual(len(rows), 17)
+        self.assertEqual(sum(x["configurations"] for x in rows), 575)
 
     def test_rsa_native_candidate_preserves_published_default(self):
         self.assertEqual(c.construction("rsa-kem")["release"], "4")

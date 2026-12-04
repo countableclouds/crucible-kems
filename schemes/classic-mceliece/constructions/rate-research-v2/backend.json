@@ -1,0 +1,13 @@
+{
+  "adapter": "implementations/mceliece_rate_adapter.c",
+  "compiled_parameters": [
+    "extension_coefficients_low_first"
+  ],
+  "dependency": "Pinned liboqs component source, exact generalized core and OpenSSL3.6.3; build one exact tuple using scripts/build_mceliece_rate.py.",
+  "kind": "native",
+  "label": "Portable rate-scaled Classic McEliece with canonical expanded private encoding and fresh decoding",
+  "sources": [
+    "implementations/mceliece_openssl_randombytes.c"
+  ],
+  "status": "native-adapter"
+}
