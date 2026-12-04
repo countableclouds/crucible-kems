@@ -1,0 +1,50 @@
+{
+  "admission": false,
+  "checks": [
+    {
+      "build_receipt_sha256": "225503eeb2e2720bc74166bf232a00e6e2b25767d4bcb7e1dea872e6a826fe41",
+      "configuration": "d9f29751b9e9a0c5ca47d23b71ce50d7eefca4dd62973d6526cc2a506d186448",
+      "functional_check": {
+        "honest_draws": 1,
+        "packet_bytes": 243,
+        "reported_agreement": true
+      },
+      "scheme": "hqc"
+    },
+    {
+      "build_receipt_sha256": "01adf5e1acfd9ef2a6989d871889be87d53c1c9d4309b7c9c99fb4c1ba2e22a0",
+      "configuration": "4db915bbc204aef3b980a48ce3f48b56913ff80685f6d0a7c23d408bf72f16b5",
+      "functional_check": {
+        "honest_draws": 1,
+        "packet_bytes": 6723,
+        "reported_agreement": true
+      },
+      "scheme": "hqc"
+    },
+    {
+      "build_receipt_sha256": "a91c4f9c71e195e837795d42d5581805981cfa7e9a944f1b81fa95ebbd3a0539",
+      "configuration": "ec3f791978c8eb3ebec1af34ade98413c251e69621a7e88bd5f515e6cf32a49a",
+      "functional_check": {
+        "honest_draws": 1,
+        "packet_bytes": 123,
+        "reported_agreement": true
+      },
+      "scheme": "classic-mceliece"
+    },
+    {
+      "build_receipt_sha256": "9616ddf28d6e06fc52dda23f436ff1838a41b3dab433dd55170da8b910601346",
+      "configuration": "51603fe2b523fdafb66e1f19f85dd3e2b6dc1f4f655b98f3fe30a7e51042b2b6",
+      "functional_check": {
+        "honest_draws": 1,
+        "packet_bytes": 261265,
+        "reported_agreement": true
+      },
+      "scheme": "classic-mceliece"
+    }
+  ],
+  "format": "crucible-native-instance-linux-checkpoint-v1",
+  "measurements": null,
+  "scope": "Uninstrumented exact-core smallest/endpoint honest generation, internal packet sizes, one draw without retries. Separate all-tuple core conformance remains required.",
+  "source": "69fbf267e2b8bc7c2c5387aa534eae31529ba131",
+  "workflow_run": 47291472232
+}
