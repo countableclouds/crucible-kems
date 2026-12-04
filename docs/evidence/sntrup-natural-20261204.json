@@ -1,0 +1,493 @@
+{
+  "arithmetic_selection": {
+    "attack_estimator_used": false,
+    "considered_prime_degrees": 56,
+    "selected_configurations": 18,
+    "tool": "SageMath 10.1"
+  },
+  "conformance": [
+    {
+      "adapted_core_sha256": "40fc66dcb74cf4aedc0c096e2da6e711cc7d2d6d3da3115a9a4c3a3b5567aa16",
+      "adapter_sha256": "55b046f11106a40ad1f841793daa9d40782fe79c86b18fcebc868f759f21a84e",
+      "binary_sha256": "972d81260cc25da6e53ad4c7c2fed362fffc1ea9f9cf311ec1f34dea6f0b6141",
+      "checker_sha256": "41fbf21a7b66108ae3d11c6ad8bacebefb904d0fdc7765d27bb0c6f2e088d1d8",
+      "construction": "sntrup/4",
+      "reference_sha256": "15a2c2dc84ee35842cc798c3e5c7b8ae6e08880818ece8d68e868c2ed2e5212d",
+      "results": [
+        {
+          "capacity_cases": 3,
+          "configuration": "dc3e1ee9c00db0d3b5e33afedd4765ee242e1d6b5d431c9780e6e402cea8cf9f",
+          "fixed_encapsulation_cases": 6,
+          "fresh_keys_checked": 3,
+          "implicit_rejection_cases": 6,
+          "length_rejection_cases": 6,
+          "sampler_support_checks": 10,
+          "status": "passed"
+        },
+        {
+          "capacity_cases": 3,
+          "configuration": "d73d4d3b7b9adbd40b1a04292805acb9cba37fc3d63a775147215ecc091f846b",
+          "fixed_encapsulation_cases": 6,
+          "fresh_keys_checked": 3,
+          "implicit_rejection_cases": 6,
+          "length_rejection_cases": 6,
+          "sampler_support_checks": 10,
+          "status": "passed"
+        },
+        {
+          "capacity_cases": 3,
+          "configuration": "e11decd69e7d5366fbe17bf2f45601c8354d50c8803496a16aeb4c87a52d9ced",
+          "fixed_encapsulation_cases": 6,
+          "fresh_keys_checked": 3,
+          "implicit_rejection_cases": 6,
+          "length_rejection_cases": 6,
+          "sampler_support_checks": 10,
+          "status": "passed"
+        },
+        {
+          "capacity_cases": 3,
+          "configuration": "ee340fdf971d9220159026ae2f6e6be431762088670076bbaaf116551263cb08",
+          "fixed_encapsulation_cases": 6,
+          "fresh_keys_checked": 3,
+          "implicit_rejection_cases": 6,
+          "length_rejection_cases": 6,
+          "sampler_support_checks": 10,
+          "status": "passed"
+        },
+        {
+          "capacity_cases": 3,
+          "configuration": "27b71b5ed720f2d7c8801aca0cd184d63ca16823c7d17aa8437ddbcd1722ff72",
+          "fixed_encapsulation_cases": 6,
+          "fresh_keys_checked": 3,
+          "implicit_rejection_cases": 6,
+          "length_rejection_cases": 6,
+          "sampler_support_checks": 10,
+          "status": "passed"
+        },
+        {
+          "capacity_cases": 3,
+          "configuration": "2cb7644050386edf4b4ea16290a8a5e4992c17887c4cd193592cc123bd49969e",
+          "fixed_encapsulation_cases": 6,
+          "fresh_keys_checked": 3,
+          "implicit_rejection_cases": 6,
+          "length_rejection_cases": 6,
+          "sampler_support_checks": 10,
+          "status": "passed"
+        },
+        {
+          "capacity_cases": 3,
+          "configuration": "bda3c318fa98d18391c6babb551f1fb4a84928d8a0ebc960fd79a94e980c356a",
+          "fixed_encapsulation_cases": 6,
+          "fresh_keys_checked": 3,
+          "implicit_rejection_cases": 6,
+          "length_rejection_cases": 6,
+          "sampler_support_checks": 10,
+          "status": "passed"
+        },
+        {
+          "capacity_cases": 3,
+          "configuration": "8520b7a4c2da4c4526b513db63afb14b9d76eb99728d0dddf4a6132980b7629c",
+          "fixed_encapsulation_cases": 6,
+          "fresh_keys_checked": 3,
+          "implicit_rejection_cases": 6,
+          "length_rejection_cases": 6,
+          "sampler_support_checks": 10,
+          "status": "passed"
+        },
+        {
+          "capacity_cases": 3,
+          "configuration": "c494f028633ece23db9d7f9b6abae1d733e74a9244d7e0d09472ee453c937017",
+          "fixed_encapsulation_cases": 6,
+          "fresh_keys_checked": 3,
+          "implicit_rejection_cases": 6,
+          "length_rejection_cases": 6,
+          "sampler_support_checks": 10,
+          "status": "passed"
+        },
+        {
+          "capacity_cases": 3,
+          "configuration": "9d79fcbed385bb1d2ac40c5ccec1764db55a239440a3df044393cce5b5c7e9c1",
+          "fixed_encapsulation_cases": 6,
+          "fresh_keys_checked": 3,
+          "implicit_rejection_cases": 6,
+          "length_rejection_cases": 6,
+          "sampler_support_checks": 10,
+          "status": "passed"
+        },
+        {
+          "capacity_cases": 3,
+          "configuration": "aa6fa433f9930d25d1d58a014dfd110f3e8b527e12726d9793cd32cf09410b1b",
+          "fixed_encapsulation_cases": 6,
+          "fresh_keys_checked": 3,
+          "implicit_rejection_cases": 6,
+          "length_rejection_cases": 6,
+          "sampler_support_checks": 10,
+          "status": "passed"
+        },
+        {
+          "capacity_cases": 3,
+          "configuration": "e121ca0ba4dfd2849dd4a0f5e652d474275d4ced822555dca92959e234a59fdb",
+          "fixed_encapsulation_cases": 6,
+          "fresh_keys_checked": 3,
+          "implicit_rejection_cases": 6,
+          "length_rejection_cases": 6,
+          "sampler_support_checks": 10,
+          "status": "passed"
+        },
+        {
+          "capacity_cases": 3,
+          "configuration": "50905306cd2a7975c49ef0538e6460e8511446ead99b5931332196de81f97066",
+          "fixed_encapsulation_cases": 6,
+          "fresh_keys_checked": 3,
+          "implicit_rejection_cases": 6,
+          "length_rejection_cases": 6,
+          "sampler_support_checks": 10,
+          "status": "passed"
+        },
+        {
+          "capacity_cases": 3,
+          "configuration": "aabab02af9e20df4f1e53a3a3ebe045a13e9792485d8919714da4537cc3acf78",
+          "fixed_encapsulation_cases": 6,
+          "fresh_keys_checked": 3,
+          "implicit_rejection_cases": 6,
+          "length_rejection_cases": 6,
+          "sampler_support_checks": 10,
+          "status": "passed"
+        },
+        {
+          "capacity_cases": 3,
+          "configuration": "b89c6cbc469b61f3ce142141b1d2f54b4a47903f9ae639eb646db097e3b771e5",
+          "fixed_encapsulation_cases": 6,
+          "fresh_keys_checked": 3,
+          "implicit_rejection_cases": 6,
+          "length_rejection_cases": 6,
+          "sampler_support_checks": 10,
+          "status": "passed"
+        },
+        {
+          "capacity_cases": 3,
+          "configuration": "2570744e61e556a87030dea4778a489b5b436418ac3b74ca7be79b02fc792b4b",
+          "fixed_encapsulation_cases": 6,
+          "fresh_keys_checked": 3,
+          "implicit_rejection_cases": 6,
+          "length_rejection_cases": 6,
+          "sampler_support_checks": 10,
+          "status": "passed"
+        },
+        {
+          "capacity_cases": 3,
+          "configuration": "c1856bc2a15c220a2f613b6d53f3d6e6868fb3ffe08c026ceeb92a5f9921eac1",
+          "fixed_encapsulation_cases": 6,
+          "fresh_keys_checked": 3,
+          "implicit_rejection_cases": 6,
+          "length_rejection_cases": 6,
+          "sampler_support_checks": 10,
+          "status": "passed"
+        },
+        {
+          "capacity_cases": 3,
+          "configuration": "d51adc2b4321c2ec9e014ed2614b42940c8c977f3e18c3e69b3f0971dca30e41",
+          "fixed_encapsulation_cases": 6,
+          "fresh_keys_checked": 3,
+          "implicit_rejection_cases": 6,
+          "length_rejection_cases": 6,
+          "sampler_support_checks": 10,
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "adapted_core_sha256": "40fc66dcb74cf4aedc0c096e2da6e711cc7d2d6d3da3115a9a4c3a3b5567aa16",
+      "adapter_sha256": "55b046f11106a40ad1f841793daa9d40782fe79c86b18fcebc868f759f21a84e",
+      "binary_sha256": "39428e9113c40d6d6b5dd6b2de5569049159312da29505a526f944cd55651e24",
+      "checker_sha256": "41fbf21a7b66108ae3d11c6ad8bacebefb904d0fdc7765d27bb0c6f2e088d1d8",
+      "construction": "sntrup/3",
+      "reference_sha256": "15a2c2dc84ee35842cc798c3e5c7b8ae6e08880818ece8d68e868c2ed2e5212d",
+      "results": [
+        {
+          "capacity_cases": 3,
+          "configuration": "b9a4ce792c34a4ed401cca8fc9c9c14864d64d75bb56fb9df2a2dcc782d0baa7",
+          "fixed_encapsulation_cases": 6,
+          "fresh_keys_checked": 3,
+          "implicit_rejection_cases": 6,
+          "length_rejection_cases": 6,
+          "sampler_support_checks": 10,
+          "status": "passed"
+        },
+        {
+          "capacity_cases": 3,
+          "configuration": "199d0dae7875d3cb1ebd7fd6d6156ba3833e53e288281cc31f0f71c92acbf3c2",
+          "fixed_encapsulation_cases": 6,
+          "fresh_keys_checked": 3,
+          "implicit_rejection_cases": 6,
+          "length_rejection_cases": 6,
+          "sampler_support_checks": 10,
+          "status": "passed"
+        },
+        {
+          "capacity_cases": 3,
+          "configuration": "9437b8956dcc305a0a5943e1e98c20698ba96637ddfe3bc61b5a34a36402c2eb",
+          "fixed_encapsulation_cases": 6,
+          "fresh_keys_checked": 3,
+          "implicit_rejection_cases": 6,
+          "length_rejection_cases": 6,
+          "sampler_support_checks": 10,
+          "status": "passed"
+        },
+        {
+          "capacity_cases": 3,
+          "configuration": "9def7a9cb2a7e42e142535dd6e5413610877f5079fda2bf040ba9bb0e47d5a25",
+          "fixed_encapsulation_cases": 6,
+          "fresh_keys_checked": 3,
+          "implicit_rejection_cases": 6,
+          "length_rejection_cases": 6,
+          "sampler_support_checks": 10,
+          "status": "passed"
+        },
+        {
+          "capacity_cases": 3,
+          "configuration": "1d46f198691831c7bd009fc850b29a3df2d9e367c67f61535242f614eafbc2e3",
+          "fixed_encapsulation_cases": 6,
+          "fresh_keys_checked": 3,
+          "implicit_rejection_cases": 6,
+          "length_rejection_cases": 6,
+          "sampler_support_checks": 10,
+          "status": "passed"
+        },
+        {
+          "capacity_cases": 3,
+          "configuration": "c65ff416695e0bb11459610bb11492e1ef306d7c27da7d744c9cb7ba9e8988b9",
+          "fixed_encapsulation_cases": 6,
+          "fresh_keys_checked": 3,
+          "implicit_rejection_cases": 6,
+          "length_rejection_cases": 6,
+          "sampler_support_checks": 10,
+          "status": "passed"
+        },
+        {
+          "capacity_cases": 3,
+          "configuration": "e00a5ab926af9c65dd98e7796bf1eb97d154a65d184aa5a4a15019e55add6a1b",
+          "fixed_encapsulation_cases": 6,
+          "fresh_keys_checked": 3,
+          "implicit_rejection_cases": 6,
+          "length_rejection_cases": 6,
+          "sampler_support_checks": 10,
+          "status": "passed"
+        },
+        {
+          "capacity_cases": 3,
+          "configuration": "ed5aadd377c4d3afc13ad06cb828ded1413a301160eb662a29b6a89e26cd0293",
+          "fixed_encapsulation_cases": 6,
+          "fresh_keys_checked": 3,
+          "implicit_rejection_cases": 6,
+          "length_rejection_cases": 6,
+          "sampler_support_checks": 10,
+          "status": "passed"
+        },
+        {
+          "capacity_cases": 3,
+          "configuration": "13249793897391b45f2a6e915c7dea188e539effa036dbfe85aec4d956ed778a",
+          "fixed_encapsulation_cases": 6,
+          "fresh_keys_checked": 3,
+          "implicit_rejection_cases": 6,
+          "length_rejection_cases": 6,
+          "sampler_support_checks": 10,
+          "status": "passed"
+        },
+        {
+          "capacity_cases": 3,
+          "configuration": "6a5cbac8e2b6077df3940442c3b93545ac1db216e843b0cfa7b37bf045901a2b",
+          "fixed_encapsulation_cases": 6,
+          "fresh_keys_checked": 3,
+          "implicit_rejection_cases": 6,
+          "length_rejection_cases": 6,
+          "sampler_support_checks": 10,
+          "status": "passed"
+        },
+        {
+          "capacity_cases": 3,
+          "configuration": "ed02a7d9d163d661dc9ab4fd55037abe5b1a6390bb7c18063c5d9eca367b12ec",
+          "fixed_encapsulation_cases": 6,
+          "fresh_keys_checked": 3,
+          "implicit_rejection_cases": 6,
+          "length_rejection_cases": 6,
+          "sampler_support_checks": 10,
+          "status": "passed"
+        },
+        {
+          "capacity_cases": 3,
+          "configuration": "2a45a4de727d074f234c9ca331e4b7d108dea6a036637cd3ae1d2f35ab36cb70",
+          "fixed_encapsulation_cases": 6,
+          "fresh_keys_checked": 3,
+          "implicit_rejection_cases": 6,
+          "length_rejection_cases": 6,
+          "sampler_support_checks": 10,
+          "status": "passed"
+        },
+        {
+          "capacity_cases": 3,
+          "configuration": "f3b1b3e1d9c58f43464099ec0d1b96ab4dd2123cf7424708dde7d62f18db9e11",
+          "fixed_encapsulation_cases": 6,
+          "fresh_keys_checked": 3,
+          "implicit_rejection_cases": 6,
+          "length_rejection_cases": 6,
+          "sampler_support_checks": 10,
+          "status": "passed"
+        },
+        {
+          "capacity_cases": 3,
+          "configuration": "464954dd030b5024dd8bc3d2b3f5f710fa80e712b6f09ebaabf248fe8c95929f",
+          "fixed_encapsulation_cases": 6,
+          "fresh_keys_checked": 3,
+          "implicit_rejection_cases": 6,
+          "length_rejection_cases": 6,
+          "sampler_support_checks": 10,
+          "status": "passed"
+        },
+        {
+          "capacity_cases": 3,
+          "configuration": "c29c11e9a12c0467897a08f1690bc8d3a97a80e336946ffa833e2e9ef7718550",
+          "fixed_encapsulation_cases": 6,
+          "fresh_keys_checked": 3,
+          "implicit_rejection_cases": 6,
+          "length_rejection_cases": 6,
+          "sampler_support_checks": 10,
+          "status": "passed"
+        },
+        {
+          "capacity_cases": 3,
+          "configuration": "afb5fe586b7ae27d462112d9151ced9e600dfd4839b428e2b08f2e155085bc84",
+          "fixed_encapsulation_cases": 6,
+          "fresh_keys_checked": 3,
+          "implicit_rejection_cases": 6,
+          "length_rejection_cases": 6,
+          "sampler_support_checks": 10,
+          "status": "passed"
+        },
+        {
+          "capacity_cases": 3,
+          "configuration": "41a6d8414c9127f560cdcbe7ac1d32297afbf9dbb492c3433fe423c993b8ad5b",
+          "fixed_encapsulation_cases": 6,
+          "fresh_keys_checked": 3,
+          "implicit_rejection_cases": 6,
+          "length_rejection_cases": 6,
+          "sampler_support_checks": 10,
+          "status": "passed"
+        },
+        {
+          "capacity_cases": 3,
+          "configuration": "1f38659850ac0d3908cd56da45ac177944df60f485a55d649c37cec1ce30daf9",
+          "fixed_encapsulation_cases": 6,
+          "fresh_keys_checked": 3,
+          "implicit_rejection_cases": 6,
+          "length_rejection_cases": 6,
+          "sampler_support_checks": 10,
+          "status": "passed"
+        },
+        {
+          "capacity_cases": 3,
+          "configuration": "967e92c9214c721d700b414d2d3b55dcaee1d4f1a7c6ef1b792d1971f6458a77",
+          "fixed_encapsulation_cases": 6,
+          "fresh_keys_checked": 3,
+          "implicit_rejection_cases": 6,
+          "length_rejection_cases": 6,
+          "sampler_support_checks": 10,
+          "status": "passed"
+        },
+        {
+          "capacity_cases": 3,
+          "configuration": "97360f196355c55f859025435de8a1b4fcc4f9cae9d8628bed6d0bb35ab1a4d6",
+          "fixed_encapsulation_cases": 6,
+          "fresh_keys_checked": 3,
+          "implicit_rejection_cases": 6,
+          "length_rejection_cases": 6,
+          "sampler_support_checks": 10,
+          "status": "passed"
+        },
+        {
+          "capacity_cases": 3,
+          "configuration": "6a0409d670d425f5923b18a88bd189a6a9130bb1c114626b8595c685bf319952",
+          "fixed_encapsulation_cases": 6,
+          "fresh_keys_checked": 3,
+          "implicit_rejection_cases": 6,
+          "length_rejection_cases": 6,
+          "sampler_support_checks": 10,
+          "status": "passed"
+        },
+        {
+          "capacity_cases": 3,
+          "configuration": "d0e0f30d9b118a969d2ac4453b7ef1c57881058d15743a6c9a434db61f1c0e04",
+          "fixed_encapsulation_cases": 6,
+          "fresh_keys_checked": 3,
+          "implicit_rejection_cases": 6,
+          "length_rejection_cases": 6,
+          "sampler_support_checks": 10,
+          "status": "passed"
+        },
+        {
+          "capacity_cases": 3,
+          "configuration": "7e660552aae4a7b59dde9188dda2d52e3c030eafa0d58233ac7969fa211dc678",
+          "fixed_encapsulation_cases": 6,
+          "fresh_keys_checked": 3,
+          "implicit_rejection_cases": 6,
+          "length_rejection_cases": 6,
+          "sampler_support_checks": 10,
+          "status": "passed"
+        },
+        {
+          "capacity_cases": 3,
+          "configuration": "52683041fc7f27bf72f44e2a231e7a57e3ab50db2db86900ad54da93cb775c2a",
+          "fixed_encapsulation_cases": 6,
+          "fresh_keys_checked": 3,
+          "implicit_rejection_cases": 6,
+          "length_rejection_cases": 6,
+          "sampler_support_checks": 10,
+          "status": "passed"
+        },
+        {
+          "capacity_cases": 3,
+          "configuration": "aa422ec36c9a6b269109869c37cd4553940db53e351e2784a64be1994584530a",
+          "fixed_encapsulation_cases": 6,
+          "fresh_keys_checked": 3,
+          "implicit_rejection_cases": 6,
+          "length_rejection_cases": 6,
+          "sampler_support_checks": 10,
+          "status": "passed"
+        },
+        {
+          "capacity_cases": 3,
+          "configuration": "8f5e7265e61e1a2fce8c9401d4b844b2b1143026bf398f269631fd018e008600",
+          "fixed_encapsulation_cases": 6,
+          "fresh_keys_checked": 3,
+          "implicit_rejection_cases": 6,
+          "length_rejection_cases": 6,
+          "sampler_support_checks": 10,
+          "status": "passed"
+        },
+        {
+          "capacity_cases": 3,
+          "configuration": "701d5b9ebc707622ef7dc41b328e92dc84698859053d2b01df39a9ef4600e036",
+          "fixed_encapsulation_cases": 6,
+          "fresh_keys_checked": 3,
+          "implicit_rejection_cases": 6,
+          "length_rejection_cases": 6,
+          "sampler_support_checks": 10,
+          "status": "passed"
+        }
+      ]
+    }
+  ],
+  "format": "crucible-sntrup-natural-local-conformance-v1",
+  "platform": "macOS arm64; Apple Clang 14.0.3",
+  "public_source_base": "d1c1c9cd40a66d25048cde6cf64d37938956a2d5",
+  "raw_local_receipt_sha256": {
+    ".local/ntru-v3-default-check/record.json": "1c148c06c6571b947288703de3c5375dfee4ee8879bd0eb58ba38af8b5b303e2",
+    ".local/ntru-v4-conformance-final/record.json": "13e42f2261213c2c415080cd48182b61a098dfec02385760ed5af5d04fe2b039"
+  },
+  "scope": "Finite local source/arithmetic/native-oracle checks. No Linux worker qualification, measured resource publication, independent scientific admission or side-channel proof. Current construction remains 3.",
+  "source_checks": {
+    "run": 245,
+    "skip_scope": "Two Linux current-mm RSS checks require Ubuntu CI.",
+    "skipped": 2
+  }
+}

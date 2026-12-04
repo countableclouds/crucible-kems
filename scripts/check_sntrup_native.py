@@ -19,9 +19,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dependency", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--release", choices=("3", "4"), default="3")
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=False)
     dep = c.read(args.dependency)
+    if (dep.get("scheme"), dep.get("release")) != ("sntrup", args.release):
+        raise ValueError("Dependency belongs to another construction release")
     if sha(dep["libraries"][0]) != dep["library_sha256"] or sha(dep["libraries"][1]) != dep["base_library_sha256"]:
         raise ValueError("Dependency changed")
     source = ROOT / "implementations/sntrup_research_adapter.c"
@@ -40,7 +43,7 @@ def main():
     lib.ntru_hide_fixed.argtypes = [ptr, ptr, ptr, ptr, C.c_size_t]
     lib.ntru_sample_short.argtypes = [ptr]
     results = []
-    for config in c.construction("sntrup", "3")["configurations"]:
+    for config in c.construction("sntrup", args.release)["configurations"]:
         sizes = config["sizes"]
         p, q, w = (config["parameters"][key] for key in ("p", "q", "w"))
         small = (p + 3) // 4
@@ -86,7 +89,7 @@ def main():
                             "length_rejection_cases": 6, "capacity_cases": 3, "sampler_support_checks": 10})
         finally:
             lib.ce_close(state)
-    record = {"format": "crucible-differential-conformance-v1", "construction": "sntrup/3",
+    record = {"format": "crucible-differential-conformance-v1", "construction": "sntrup/" + args.release,
               "adapter_sha256": sha(source), "checker_sha256": sha(__file__), "reference_sha256": sha(ref.__file__),
               "adapted_core_sha256": dep["adapted_core_sha256"], "dependency_sha256": sha(args.dependency),
               "binary_sha256": sha(binary), "command": command, "results": results,
