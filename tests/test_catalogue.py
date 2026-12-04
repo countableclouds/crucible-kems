@@ -4,10 +4,27 @@ from crucible_schemes import catalogue as c
 
 
 class CatalogueTests(unittest.TestCase):
-    def test_all_imported_constructions_validate(self):
+    def test_all_registered_constructions_validate(self):
         rows = c.validate_all()
-        self.assertEqual(len(rows), 15)
-        self.assertEqual(sum(x["configurations"] for x in rows), 445)
+        self.assertEqual(len(rows), 16)
+        self.assertEqual(sum(x["configurations"] for x in rows), 463)
+
+    def test_natural_sntrup_candidate_preserves_current_and_all_existing_ids(self):
+        from math import comb
+        self.assertEqual(c.construction("sntrup")["release"], "3")
+        candidate = c.construction("sntrup", "4")
+        self.assertEqual(len(candidate["configurations"]), 18)
+        params = [r['parameters'] for r in candidate['configurations']]
+        self.assertEqual((params[0]['p'],params[0]['q'],params[0]['w']), (5,79,2))
+        self.assertEqual((params[-1]['p'],params[-1]['q'],params[-1]['w']), (653,4621,288))
+        self.assertEqual(comb(params[0]['p'],params[0]['w'])*2**params[0]['w'], 40)
+        for row in params:
+            p,q,w = (row[k] for k in ('p','q','w'))
+            self.assertEqual(w, max(1, 288*p//653))
+            self.assertEqual((p % 4, q % 6), (1,1))
+            self.assertTrue(16*w+1 <= q <= 16*p)
+        self.assertTrue(set(r['id'] for r in candidate['configurations']).isdisjoint(
+            r['id'] for r in c.construction('sntrup', '3')['configurations']))
 
     def test_rsa_native_candidate_preserves_published_default(self):
         self.assertEqual(c.construction("rsa-kem")["release"], "4")

@@ -1,0 +1,22 @@
+{
+  "backend": {
+    "adapter": "implementations/sntrup_research_adapter.c",
+    "dependency": "Pinned NTRU Prime 2020 source and OpenSSL via scripts/build_sntrup_research.py --release 4",
+    "kind": "native",
+    "label": "Natural arithmetic progression with the retained exact uniform-sampler core",
+    "source_module": "crucible.ntru_natural",
+    "status": "native-adapter"
+  },
+  "configurations": null,
+  "format": "crucible-implementation-v1",
+  "id": "reference-v1",
+  "release": "4",
+  "scheme": "sntrup",
+  "source_inventory": [
+    {
+      "path": "implementations/sntrup_research_adapter.c",
+      "sha256": "55b046f11106a40ad1f841793daa9d40782fe79c86b18fcebc868f759f21a84e"
+    }
+  ],
+  "specification_sha256": "5166da7800288f1a3b0a81ab06659ef5ba4e46fb825676bae98999094b3ec564"
+}

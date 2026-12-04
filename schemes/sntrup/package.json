@@ -11,6 +11,12 @@
       "id": "1",
       "kind": "published-reference",
       "module": "crucible.sntrup"
+    },
+    {
+      "configuration_count": 18,
+      "id": "4",
+      "kind": "research",
+      "module": "crucible.ntru_natural"
     }
   ],
   "current_research": "3",

@@ -1,0 +1,97 @@
+{
+  "description": "All 18 candidate configurations in increasing degree; local ordinals, no website challenges or security-level meaning.",
+  "format": "crucible-route-v1",
+  "id": "default",
+  "stages": [
+    {
+      "configuration": "dc3e1ee9c00db0d3b5e33afedd4765ee242e1d6b5d431c9780e6e402cea8cf9f",
+      "label": "Configuration 1",
+      "upstream_alias": "sntrup-v4-configuration-1"
+    },
+    {
+      "configuration": "d73d4d3b7b9adbd40b1a04292805acb9cba37fc3d63a775147215ecc091f846b",
+      "label": "Configuration 2",
+      "upstream_alias": "sntrup-v4-configuration-2"
+    },
+    {
+      "configuration": "e11decd69e7d5366fbe17bf2f45601c8354d50c8803496a16aeb4c87a52d9ced",
+      "label": "Configuration 3",
+      "upstream_alias": "sntrup-v4-configuration-3"
+    },
+    {
+      "configuration": "ee340fdf971d9220159026ae2f6e6be431762088670076bbaaf116551263cb08",
+      "label": "Configuration 4",
+      "upstream_alias": "sntrup-v4-configuration-4"
+    },
+    {
+      "configuration": "27b71b5ed720f2d7c8801aca0cd184d63ca16823c7d17aa8437ddbcd1722ff72",
+      "label": "Configuration 5",
+      "upstream_alias": "sntrup-v4-configuration-5"
+    },
+    {
+      "configuration": "2cb7644050386edf4b4ea16290a8a5e4992c17887c4cd193592cc123bd49969e",
+      "label": "Configuration 6",
+      "upstream_alias": "sntrup-v4-configuration-6"
+    },
+    {
+      "configuration": "bda3c318fa98d18391c6babb551f1fb4a84928d8a0ebc960fd79a94e980c356a",
+      "label": "Configuration 7",
+      "upstream_alias": "sntrup-v4-configuration-7"
+    },
+    {
+      "configuration": "8520b7a4c2da4c4526b513db63afb14b9d76eb99728d0dddf4a6132980b7629c",
+      "label": "Configuration 8",
+      "upstream_alias": "sntrup-v4-configuration-8"
+    },
+    {
+      "configuration": "c494f028633ece23db9d7f9b6abae1d733e74a9244d7e0d09472ee453c937017",
+      "label": "Configuration 9",
+      "upstream_alias": "sntrup-v4-configuration-9"
+    },
+    {
+      "configuration": "9d79fcbed385bb1d2ac40c5ccec1764db55a239440a3df044393cce5b5c7e9c1",
+      "label": "Configuration 10",
+      "upstream_alias": "sntrup-v4-configuration-10"
+    },
+    {
+      "configuration": "aa6fa433f9930d25d1d58a014dfd110f3e8b527e12726d9793cd32cf09410b1b",
+      "label": "Configuration 11",
+      "upstream_alias": "sntrup-v4-configuration-11"
+    },
+    {
+      "configuration": "e121ca0ba4dfd2849dd4a0f5e652d474275d4ced822555dca92959e234a59fdb",
+      "label": "Configuration 12",
+      "upstream_alias": "sntrup-v4-configuration-12"
+    },
+    {
+      "configuration": "50905306cd2a7975c49ef0538e6460e8511446ead99b5931332196de81f97066",
+      "label": "Configuration 13",
+      "upstream_alias": "sntrup-v4-configuration-13"
+    },
+    {
+      "configuration": "aabab02af9e20df4f1e53a3a3ebe045a13e9792485d8919714da4537cc3acf78",
+      "label": "Configuration 14",
+      "upstream_alias": "sntrup-v4-configuration-14"
+    },
+    {
+      "configuration": "b89c6cbc469b61f3ce142141b1d2f54b4a47903f9ae639eb646db097e3b771e5",
+      "label": "Configuration 15",
+      "upstream_alias": "sntrup-v4-configuration-15"
+    },
+    {
+      "configuration": "2570744e61e556a87030dea4778a489b5b436418ac3b74ca7be79b02fc792b4b",
+      "label": "Configuration 16",
+      "upstream_alias": "sntrup-v4-configuration-16"
+    },
+    {
+      "configuration": "c1856bc2a15c220a2f613b6d53f3d6e6868fb3ffe08c026ceeb92a5f9921eac1",
+      "label": "Configuration 17",
+      "upstream_alias": "sntrup-v4-configuration-17"
+    },
+    {
+      "configuration": "d51adc2b4321c2ec9e014ed2614b42940c8c977f3e18c3e69b3f0971dca30e41",
+      "label": "Configuration 18",
+      "upstream_alias": "sntrup-v4-configuration-18"
+    }
+  ]
+}

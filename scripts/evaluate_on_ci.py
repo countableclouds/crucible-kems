@@ -108,7 +108,7 @@ def main():
         oqs=oqs_root/"artifact.json"
     if native_sntrup:
         archive=download("ntruprime","https://ntruprime.cr.yp.to/nist/ntruprime-20201007.tar.gz")
-        run("build_sntrup_research.py","--archive",archive,"--dependency",openssl,"--output",cache/"sntrup")
+        run("build_sntrup_research.py","--release",definition["release"],"--archive",archive,"--dependency",openssl,"--output",cache/"sntrup")
         shared=cache/"sntrup/artifact.json"
     else:shared=oqs if kind=="oqs" else openssl
     for row in rows:

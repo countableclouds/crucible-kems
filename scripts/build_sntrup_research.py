@@ -33,6 +33,7 @@ def main():
     parser.add_argument("--archive", type=Path, required=True)
     parser.add_argument("--dependency", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--release", choices=("3", "4"), default="3")
     args = parser.parse_args()
     dep = c.read(args.dependency)
     if sha(args.archive) != ARCHIVE_SHA256 or sha(dep["library"]) != dep["library_sha256"]:
@@ -77,7 +78,7 @@ static void Short_random(small *out)
         raise ValueError("Adapted core differs from the archived research implementation")
     (source / "ntru_tier_kem.c").write_text(text)
     (source / "params.h").write_text("#define p active_p\n#define q active_q\n#define w active_w\n#define Rq_bytes active_pk\n#define Rounded_bytes active_rounded\n")
-    configs = c.construction("sntrup", "3")["configurations"]
+    configs = c.construction("sntrup", args.release)["configurations"]
     table = []
     for row in configs:
         params = row["parameters"]
@@ -104,7 +105,7 @@ static void Short_random(small *out)
     cmd = ["ar", "rcs", str(library), *objects]
     subprocess.run(cmd, check=True)
     commands.append(cmd)
-    record = {"format": "crucible-parameterized-native-build-v1", "scheme": "sntrup", "release": "3",
+    record = {"format": "crucible-parameterized-native-build-v1", "scheme": "sntrup", "release": args.release,
               "configurations": [x["id"] for x in configs], "source_archive_sha256": ARCHIVE_SHA256,
               "source_url": "https://ntruprime.cr.yp.to/nist/ntruprime-20201007.tar.gz",
               "adapted_core_sha256": CORE_SHA256, "builder_sha256": sha(__file__),
