@@ -316,6 +316,8 @@ class SharedDependencyTests(unittest.TestCase):
 
     def test_library_requirement_follows_selected_backend(self):
         self.assertEqual(shared.required("sntrup", "native"), "openssl")
+        self.assertEqual(shared.required("hqc", "native"), "openssl")
+        self.assertEqual(shared.required("hqc", "code-research"), "liboqs")
         self.assertEqual(shared.required("sntrup", "oqs"), "liboqs")
         self.assertIsNone(shared.required("self-contained", "native"))
 

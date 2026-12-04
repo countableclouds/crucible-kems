@@ -2,7 +2,7 @@
 """Trusted dispatch helper for the repository's pinned dependency recipes.
 
 New schemes use the generic CLI with their own local build artifact; this helper
-only downloads the three explicitly pinned, known dependency source archives.
+only downloads explicitly pinned dependency archives and the reviewed HQC revision.
 """
 import argparse
 import json
@@ -34,6 +34,11 @@ def main():
     # The same scheme has both a standard liboqs release and a research-native
     # release. Only the selected native implementation uses the NTRU recipe.
     native_sntrup=definition["scheme"]=="sntrup" and kind=="native"
+    native_hqc=definition["scheme"]=="hqc" and kind=="native"
+    if native_hqc:
+        from crucible_schemes.hqc_staged import RELEASE
+        if definition["release"] != RELEASE:
+            raise ValueError("No reviewed native recipe for this HQC release")
     cache=ROOT/".local/dispatch-dependencies";cache.mkdir(parents=True,exist_ok=False)
     timings=orchestration.record()
     timing_path=cache/"preparation-timings.json"
@@ -92,7 +97,7 @@ def main():
             supporting_evidence[receipt.name]=receipt
             print(str(mismatch)+"; rebuilding from pinned source on this runner.",flush=True)
         finally:save_timings()
-    if kind in ("dhkem-x25519","ec-research","module-research","rsa-research","dh-research") or native_sntrup:
+    if kind in ("dhkem-x25519","ec-research","module-research","rsa-research","dh-research") or native_sntrup or native_hqc:
         if restored:openssl=restored/"artifact.json"
         else:
             archive=download("openssl","https://github.com/openssl/openssl/releases/download/openssl-3.6.3/openssl-3.6.3.tar.gz")
@@ -111,9 +116,17 @@ def main():
         run("build_sntrup_research.py","--archive",archive,"--dependency",openssl,"--output",cache/"sntrup")
         shared=cache/"sntrup/artifact.json"
     else:shared=oqs if kind=="oqs" else openssl
+    if native_hqc:
+        run("prepare_hqc_source.py","--output",cache/"hqc-source")
+        supporting_evidence["hqc-source.json"]=cache/"hqc-source/source-receipt.json"
     for row in rows:
         dependency=shared
-        if kind in ("frodo-research","code-research"):
+        if native_hqc:
+            output=cache/row["id"]
+            run("build_hqc_staged.py","--source",cache/"hqc-source","--configuration",row["id"],
+                "--dependency",openssl,"--output",output)
+            dependency=output/"artifact.json"
+        elif kind in ("frodo-research","code-research"):
             output=cache/row["id"]
             script="build_frodo_research.py" if kind=="frodo-research" else "build_code_research.py"
             prefix=[] if kind=="frodo-research" else [definition["scheme"]]
