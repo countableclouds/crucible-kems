@@ -1,0 +1,46 @@
+name: Qualify candidate HQC native API
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/qualify-hqc.yml'
+      - 'schemes/hqc/**'
+      - 'upstream/hqc-v51/**'
+      - 'implementations/hqc*'
+      - 'crucible_schemes/hqc_staged.py'
+      - 'scripts/*hqc*'
+      - 'scripts/build_openssl.py'
+      - 'evaluation/kemkit/ce_kem.h'
+      - 'tests/native/hqc*'
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Select Clang
+        run: sudo update-alternatives --install /usr/bin/cc cc "$(command -v clang)" 100
+      - name: Fetch exact reviewed source and dependency
+        run: |
+          mkdir -p .local/hqc-qualification
+          python3 scripts/prepare_hqc_source.py --output .local/hqc-qualification/upstream
+          curl --fail --location --proto '=https' --tlsv1.2 --max-time 180 --output .local/hqc-qualification/openssl.tar.gz https://github.com/openssl/openssl/releases/download/openssl-3.6.3/openssl-3.6.3.tar.gz
+          python3 scripts/build_openssl.py --archive .local/hqc-qualification/openssl.tar.gz --output .local/hqc-qualification/openssl
+      - name: Check all 67 configurations with memory instrumentation
+        run: |
+          python3 scripts/check_hqc_staged.py --source .local/hqc-qualification/upstream --dependency .local/hqc-qualification/openssl/artifact.json --output .local/hqc-qualification/conformance --sanitizers address,undefined
+      - name: Retain functional evidence, including failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: hqc-native-qualification
+          path: |
+            .local/hqc-qualification/**/*.json
+            .local/hqc-qualification/**/*.log
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 30

@@ -1,0 +1,2560 @@
+{
+  "configurations": [
+    {
+      "alias": "hqc-v4-configuration-1",
+      "correctness": {
+        "claim": {
+          "argument": "Weights 1..10 satisfy 2*w*wr+we < 32*rho*(delta+1); bounded error support gives perfect mathematical agreement.",
+          "failure_bound": "0",
+          "kind": "perfect",
+          "scope": "Fresh honest exchanges under exact arithmetic and faithful implementation. Probabilistic statements bound the joint completed-disagreement event when resource aborts are possible; they are not automatically failure bounds conditioned on completion."
+        },
+        "status": "candidate-claim-under-explicit-premises; admission pending"
+      },
+      "id": "d9f29751b9e9a0c5ca47d23b71ce50d7eefca4dd62973d6526cc2a506d186448",
+      "parameters": {
+        "code_length": 384,
+        "encryption_weight": 2,
+        "error_weight": 2,
+        "n": 389,
+        "rm_length": 128,
+        "rm_repetitions": 1,
+        "rs_delta": 1,
+        "rs_dimension": 1,
+        "rs_length": 3,
+        "secret_weight": 1
+      },
+      "private_key_representation": "The 32-byte KEM master seed. Decapsulation regenerates the PKE keypair and rejection value from that seed on every call; no expanded private key or per-key cache is retained.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact ring and concatenated-code tuple compiled into this implementation. Software distribution and parameter negotiation are outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified serialization lengths; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 113,
+        "private_key": 32,
+        "public_key": 81,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "hqc-v4-configuration-2",
+      "correctness": {
+        "claim": {
+          "argument": "Weights 1..10 satisfy 2*w*wr+we < 32*rho*(delta+1); bounded error support gives perfect mathematical agreement.",
+          "failure_bound": "0",
+          "kind": "perfect",
+          "scope": "Fresh honest exchanges under exact arithmetic and faithful implementation. Probabilistic statements bound the joint completed-disagreement event when resource aborts are possible; they are not automatically failure bounds conditioned on completion."
+        },
+        "status": "candidate-claim-under-explicit-premises; admission pending"
+      },
+      "id": "c7dc187f682db913ad9d0079673381c7002275683625399b56c0f069483289d9",
+      "parameters": {
+        "code_length": 384,
+        "encryption_weight": 3,
+        "error_weight": 3,
+        "n": 389,
+        "rm_length": 128,
+        "rm_repetitions": 1,
+        "rs_delta": 1,
+        "rs_dimension": 1,
+        "rs_length": 3,
+        "secret_weight": 2
+      },
+      "private_key_representation": "The 32-byte KEM master seed. Decapsulation regenerates the PKE keypair and rejection value from that seed on every call; no expanded private key or per-key cache is retained.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact ring and concatenated-code tuple compiled into this implementation. Software distribution and parameter negotiation are outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified serialization lengths; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 113,
+        "private_key": 32,
+        "public_key": 81,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "hqc-v4-configuration-3",
+      "correctness": {
+        "claim": {
+          "argument": "Weights 1..10 satisfy 2*w*wr+we < 32*rho*(delta+1); bounded error support gives perfect mathematical agreement.",
+          "failure_bound": "0",
+          "kind": "perfect",
+          "scope": "Fresh honest exchanges under exact arithmetic and faithful implementation. Probabilistic statements bound the joint completed-disagreement event when resource aborts are possible; they are not automatically failure bounds conditioned on completion."
+        },
+        "status": "candidate-claim-under-explicit-premises; admission pending"
+      },
+      "id": "1d119e28cd3147d5cbdb0cd8ce2389b667339600822d8914c3d25f9fd3b73569",
+      "parameters": {
+        "code_length": 384,
+        "encryption_weight": 4,
+        "error_weight": 4,
+        "n": 389,
+        "rm_length": 128,
+        "rm_repetitions": 1,
+        "rs_delta": 1,
+        "rs_dimension": 1,
+        "rs_length": 3,
+        "secret_weight": 3
+      },
+      "private_key_representation": "The 32-byte KEM master seed. Decapsulation regenerates the PKE keypair and rejection value from that seed on every call; no expanded private key or per-key cache is retained.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact ring and concatenated-code tuple compiled into this implementation. Software distribution and parameter negotiation are outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified serialization lengths; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 113,
+        "private_key": 32,
+        "public_key": 81,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "hqc-v4-configuration-4",
+      "correctness": {
+        "claim": {
+          "argument": "Weights 1..10 satisfy 2*w*wr+we < 32*rho*(delta+1); bounded error support gives perfect mathematical agreement.",
+          "failure_bound": "0",
+          "kind": "perfect",
+          "scope": "Fresh honest exchanges under exact arithmetic and faithful implementation. Probabilistic statements bound the joint completed-disagreement event when resource aborts are possible; they are not automatically failure bounds conditioned on completion."
+        },
+        "status": "candidate-claim-under-explicit-premises; admission pending"
+      },
+      "id": "76d2d2ad1841518b1a8d52c3d31c6a890351746516d5f72926c4cbfc8535100c",
+      "parameters": {
+        "code_length": 384,
+        "encryption_weight": 5,
+        "error_weight": 5,
+        "n": 389,
+        "rm_length": 128,
+        "rm_repetitions": 1,
+        "rs_delta": 1,
+        "rs_dimension": 1,
+        "rs_length": 3,
+        "secret_weight": 4
+      },
+      "private_key_representation": "The 32-byte KEM master seed. Decapsulation regenerates the PKE keypair and rejection value from that seed on every call; no expanded private key or per-key cache is retained.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact ring and concatenated-code tuple compiled into this implementation. Software distribution and parameter negotiation are outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified serialization lengths; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 113,
+        "private_key": 32,
+        "public_key": 81,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "hqc-v4-configuration-5",
+      "correctness": {
+        "claim": {
+          "argument": "Weights 1..10 satisfy 2*w*wr+we < 32*rho*(delta+1); bounded error support gives perfect mathematical agreement.",
+          "failure_bound": "0",
+          "kind": "perfect",
+          "scope": "Fresh honest exchanges under exact arithmetic and faithful implementation. Probabilistic statements bound the joint completed-disagreement event when resource aborts are possible; they are not automatically failure bounds conditioned on completion."
+        },
+        "status": "candidate-claim-under-explicit-premises; admission pending"
+      },
+      "id": "c06baae7c75fdf89b37a7d083a2fd2da5a7b8bac2ba081c632adf6a6bcf6fc12",
+      "parameters": {
+        "code_length": 768,
+        "encryption_weight": 6,
+        "error_weight": 6,
+        "n": 773,
+        "rm_length": 128,
+        "rm_repetitions": 1,
+        "rs_delta": 2,
+        "rs_dimension": 2,
+        "rs_length": 6,
+        "secret_weight": 5
+      },
+      "private_key_representation": "The 32-byte KEM master seed. Decapsulation regenerates the PKE keypair and rejection value from that seed on every call; no expanded private key or per-key cache is retained.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact ring and concatenated-code tuple compiled into this implementation. Software distribution and parameter negotiation are outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified serialization lengths; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 209,
+        "private_key": 32,
+        "public_key": 129,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "hqc-v4-configuration-6",
+      "correctness": {
+        "claim": {
+          "argument": "Weights 1..10 satisfy 2*w*wr+we < 32*rho*(delta+1); bounded error support gives perfect mathematical agreement.",
+          "failure_bound": "0",
+          "kind": "perfect",
+          "scope": "Fresh honest exchanges under exact arithmetic and faithful implementation. Probabilistic statements bound the joint completed-disagreement event when resource aborts are possible; they are not automatically failure bounds conditioned on completion."
+        },
+        "status": "candidate-claim-under-explicit-premises; admission pending"
+      },
+      "id": "e9fdb076d0f9575ff367317f33349b4c748f90aba461e93bc0988666056c3eef",
+      "parameters": {
+        "code_length": 768,
+        "encryption_weight": 7,
+        "error_weight": 7,
+        "n": 773,
+        "rm_length": 128,
+        "rm_repetitions": 1,
+        "rs_delta": 2,
+        "rs_dimension": 2,
+        "rs_length": 6,
+        "secret_weight": 6
+      },
+      "private_key_representation": "The 32-byte KEM master seed. Decapsulation regenerates the PKE keypair and rejection value from that seed on every call; no expanded private key or per-key cache is retained.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact ring and concatenated-code tuple compiled into this implementation. Software distribution and parameter negotiation are outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified serialization lengths; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 209,
+        "private_key": 32,
+        "public_key": 129,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "hqc-v4-configuration-7",
+      "correctness": {
+        "claim": {
+          "argument": "Weights 1..10 satisfy 2*w*wr+we < 32*rho*(delta+1); bounded error support gives perfect mathematical agreement.",
+          "failure_bound": "0",
+          "kind": "perfect",
+          "scope": "Fresh honest exchanges under exact arithmetic and faithful implementation. Probabilistic statements bound the joint completed-disagreement event when resource aborts are possible; they are not automatically failure bounds conditioned on completion."
+        },
+        "status": "candidate-claim-under-explicit-premises; admission pending"
+      },
+      "id": "0aa8ebcf2d55df0d43d74e9c64e44e3ae6e0b5b01d8d3c45c14788a9c5e40e8b",
+      "parameters": {
+        "code_length": 1536,
+        "encryption_weight": 8,
+        "error_weight": 8,
+        "n": 1549,
+        "rm_length": 256,
+        "rm_repetitions": 2,
+        "rs_delta": 2,
+        "rs_dimension": 2,
+        "rs_length": 6,
+        "secret_weight": 7
+      },
+      "private_key_representation": "The 32-byte KEM master seed. Decapsulation regenerates the PKE keypair and rejection value from that seed on every call; no expanded private key or per-key cache is retained.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact ring and concatenated-code tuple compiled into this implementation. Software distribution and parameter negotiation are outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified serialization lengths; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 402,
+        "private_key": 32,
+        "public_key": 226,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "hqc-v4-configuration-8",
+      "correctness": {
+        "claim": {
+          "argument": "Weights 1..10 satisfy 2*w*wr+we < 32*rho*(delta+1); bounded error support gives perfect mathematical agreement.",
+          "failure_bound": "0",
+          "kind": "perfect",
+          "scope": "Fresh honest exchanges under exact arithmetic and faithful implementation. Probabilistic statements bound the joint completed-disagreement event when resource aborts are possible; they are not automatically failure bounds conditioned on completion."
+        },
+        "status": "candidate-claim-under-explicit-premises; admission pending"
+      },
+      "id": "cffb0b0ab174c278e51d5ef522e55e70f2949881fc5bf3e43a8fa6041d5cf98d",
+      "parameters": {
+        "code_length": 1536,
+        "encryption_weight": 10,
+        "error_weight": 10,
+        "n": 1549,
+        "rm_length": 256,
+        "rm_repetitions": 2,
+        "rs_delta": 2,
+        "rs_dimension": 2,
+        "rs_length": 6,
+        "secret_weight": 8
+      },
+      "private_key_representation": "The 32-byte KEM master seed. Decapsulation regenerates the PKE keypair and rejection value from that seed on every call; no expanded private key or per-key cache is retained.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact ring and concatenated-code tuple compiled into this implementation. Software distribution and parameter negotiation are outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified serialization lengths; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 402,
+        "private_key": 32,
+        "public_key": 226,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "hqc-v4-configuration-9",
+      "correctness": {
+        "claim": {
+          "argument": "Weights 1..10 satisfy 2*w*wr+we < 32*rho*(delta+1); bounded error support gives perfect mathematical agreement.",
+          "failure_bound": "0",
+          "kind": "perfect",
+          "scope": "Fresh honest exchanges under exact arithmetic and faithful implementation. Probabilistic statements bound the joint completed-disagreement event when resource aborts are possible; they are not automatically failure bounds conditioned on completion."
+        },
+        "status": "candidate-claim-under-explicit-premises; admission pending"
+      },
+      "id": "b9d940359452d4945728a9007ac24bd473e7e8d8437c25d0858c0d9719f4e121",
+      "parameters": {
+        "code_length": 2304,
+        "encryption_weight": 11,
+        "error_weight": 11,
+        "n": 2309,
+        "rm_length": 256,
+        "rm_repetitions": 2,
+        "rs_delta": 3,
+        "rs_dimension": 3,
+        "rs_length": 9,
+        "secret_weight": 9
+      },
+      "private_key_representation": "The 32-byte KEM master seed. Decapsulation regenerates the PKE keypair and rejection value from that seed on every call; no expanded private key or per-key cache is retained.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact ring and concatenated-code tuple compiled into this implementation. Software distribution and parameter negotiation are outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified serialization lengths; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 593,
+        "private_key": 32,
+        "public_key": 321,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "hqc-v4-configuration-10",
+      "correctness": {
+        "claim": {
+          "argument": "Weights 1..10 satisfy 2*w*wr+we < 32*rho*(delta+1); bounded error support gives perfect mathematical agreement.",
+          "failure_bound": "0",
+          "kind": "perfect",
+          "scope": "Fresh honest exchanges under exact arithmetic and faithful implementation. Probabilistic statements bound the joint completed-disagreement event when resource aborts are possible; they are not automatically failure bounds conditioned on completion."
+        },
+        "status": "candidate-claim-under-explicit-premises; admission pending"
+      },
+      "id": "770d65859ee3258881dbd64923b2aa8b6e7d80b4f5054c5ae11fcb78639619cc",
+      "parameters": {
+        "code_length": 2304,
+        "encryption_weight": 12,
+        "error_weight": 12,
+        "n": 2309,
+        "rm_length": 256,
+        "rm_repetitions": 2,
+        "rs_delta": 3,
+        "rs_dimension": 3,
+        "rs_length": 9,
+        "secret_weight": 10
+      },
+      "private_key_representation": "The 32-byte KEM master seed. Decapsulation regenerates the PKE keypair and rejection value from that seed on every call; no expanded private key or per-key cache is retained.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact ring and concatenated-code tuple compiled into this implementation. Software distribution and parameter negotiation are outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified serialization lengths; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 593,
+        "private_key": 32,
+        "public_key": 321,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "hqc-v4-configuration-11",
+      "correctness": {
+        "claim": {
+          "argument": "Weights 11..66 meet 2^-128 in the documented Model-1 calculation with finite-word sampling adjustment, subject to the finite-expansion and joint-decoder-tail premises. Tests do not establish these premises.",
+          "failure_bound": "2^-128",
+          "kind": "conditional-model",
+          "scope": "Fresh honest exchanges under exact arithmetic and faithful implementation. Probabilistic statements bound the joint completed-disagreement event when resource aborts are possible; they are not automatically failure bounds conditioned on completion."
+        },
+        "status": "candidate-claim-under-explicit-premises; admission pending"
+      },
+      "id": "703f525ee199d9efe9283dd59256421e858ad3211bd4ee62e49717e28dee8c83",
+      "parameters": {
+        "code_length": 2304,
+        "encryption_weight": 13,
+        "error_weight": 13,
+        "n": 2309,
+        "rm_length": 256,
+        "rm_repetitions": 2,
+        "rs_delta": 3,
+        "rs_dimension": 3,
+        "rs_length": 9,
+        "secret_weight": 11
+      },
+      "private_key_representation": "The 32-byte KEM master seed. Decapsulation regenerates the PKE keypair and rejection value from that seed on every call; no expanded private key or per-key cache is retained.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact ring and concatenated-code tuple compiled into this implementation. Software distribution and parameter negotiation are outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified serialization lengths; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 593,
+        "private_key": 32,
+        "public_key": 321,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "hqc-v4-configuration-12",
+      "correctness": {
+        "claim": {
+          "argument": "Weights 11..66 meet 2^-128 in the documented Model-1 calculation with finite-word sampling adjustment, subject to the finite-expansion and joint-decoder-tail premises. Tests do not establish these premises.",
+          "failure_bound": "2^-128",
+          "kind": "conditional-model",
+          "scope": "Fresh honest exchanges under exact arithmetic and faithful implementation. Probabilistic statements bound the joint completed-disagreement event when resource aborts are possible; they are not automatically failure bounds conditioned on completion."
+        },
+        "status": "candidate-claim-under-explicit-premises; admission pending"
+      },
+      "id": "f467f7cd271f052d910009c0cf935f031f216bd480965ea8925b03199d70ca05",
+      "parameters": {
+        "code_length": 2304,
+        "encryption_weight": 14,
+        "error_weight": 14,
+        "n": 2309,
+        "rm_length": 256,
+        "rm_repetitions": 2,
+        "rs_delta": 3,
+        "rs_dimension": 3,
+        "rs_length": 9,
+        "secret_weight": 12
+      },
+      "private_key_representation": "The 32-byte KEM master seed. Decapsulation regenerates the PKE keypair and rejection value from that seed on every call; no expanded private key or per-key cache is retained.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact ring and concatenated-code tuple compiled into this implementation. Software distribution and parameter negotiation are outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified serialization lengths; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 593,
+        "private_key": 32,
+        "public_key": 321,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "hqc-v4-configuration-13",
+      "correctness": {
+        "claim": {
+          "argument": "Weights 11..66 meet 2^-128 in the documented Model-1 calculation with finite-word sampling adjustment, subject to the finite-expansion and joint-decoder-tail premises. Tests do not establish these premises.",
+          "failure_bound": "2^-128",
+          "kind": "conditional-model",
+          "scope": "Fresh honest exchanges under exact arithmetic and faithful implementation. Probabilistic statements bound the joint completed-disagreement event when resource aborts are possible; they are not automatically failure bounds conditioned on completion."
+        },
+        "status": "candidate-claim-under-explicit-premises; admission pending"
+      },
+      "id": "064fc9ba79e03480603a56353889fe7790ce93c47051720c9567b7eb1db8bd4f",
+      "parameters": {
+        "code_length": 2560,
+        "encryption_weight": 15,
+        "error_weight": 15,
+        "n": 2579,
+        "rm_length": 256,
+        "rm_repetitions": 2,
+        "rs_delta": 3,
+        "rs_dimension": 4,
+        "rs_length": 10,
+        "secret_weight": 13
+      },
+      "private_key_representation": "The 32-byte KEM master seed. Decapsulation regenerates the PKE keypair and rejection value from that seed on every call; no expanded private key or per-key cache is retained.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact ring and concatenated-code tuple compiled into this implementation. Software distribution and parameter negotiation are outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified serialization lengths; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 659,
+        "private_key": 32,
+        "public_key": 355,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "hqc-v4-configuration-14",
+      "correctness": {
+        "claim": {
+          "argument": "Weights 11..66 meet 2^-128 in the documented Model-1 calculation with finite-word sampling adjustment, subject to the finite-expansion and joint-decoder-tail premises. Tests do not establish these premises.",
+          "failure_bound": "2^-128",
+          "kind": "conditional-model",
+          "scope": "Fresh honest exchanges under exact arithmetic and faithful implementation. Probabilistic statements bound the joint completed-disagreement event when resource aborts are possible; they are not automatically failure bounds conditioned on completion."
+        },
+        "status": "candidate-claim-under-explicit-premises; admission pending"
+      },
+      "id": "9f10343b4b7d02b985d0cb76afb734e31d62b3719d2df1e6997858bc61371884",
+      "parameters": {
+        "code_length": 3072,
+        "encryption_weight": 16,
+        "error_weight": 16,
+        "n": 3083,
+        "rm_length": 256,
+        "rm_repetitions": 2,
+        "rs_delta": 4,
+        "rs_dimension": 4,
+        "rs_length": 12,
+        "secret_weight": 14
+      },
+      "private_key_representation": "The 32-byte KEM master seed. Decapsulation regenerates the PKE keypair and rejection value from that seed on every call; no expanded private key or per-key cache is retained.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact ring and concatenated-code tuple compiled into this implementation. Software distribution and parameter negotiation are outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified serialization lengths; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 786,
+        "private_key": 32,
+        "public_key": 418,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "hqc-v4-configuration-15",
+      "correctness": {
+        "claim": {
+          "argument": "Weights 11..66 meet 2^-128 in the documented Model-1 calculation with finite-word sampling adjustment, subject to the finite-expansion and joint-decoder-tail premises. Tests do not establish these premises.",
+          "failure_bound": "2^-128",
+          "kind": "conditional-model",
+          "scope": "Fresh honest exchanges under exact arithmetic and faithful implementation. Probabilistic statements bound the joint completed-disagreement event when resource aborts are possible; they are not automatically failure bounds conditioned on completion."
+        },
+        "status": "candidate-claim-under-explicit-premises; admission pending"
+      },
+      "id": "a28b635687c53a31fc0d1cf89dc29226cce21c223c7e7f9aab0e5e8f2e9fd2a0",
+      "parameters": {
+        "code_length": 3072,
+        "encryption_weight": 18,
+        "error_weight": 18,
+        "n": 3083,
+        "rm_length": 256,
+        "rm_repetitions": 2,
+        "rs_delta": 4,
+        "rs_dimension": 4,
+        "rs_length": 12,
+        "secret_weight": 15
+      },
+      "private_key_representation": "The 32-byte KEM master seed. Decapsulation regenerates the PKE keypair and rejection value from that seed on every call; no expanded private key or per-key cache is retained.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact ring and concatenated-code tuple compiled into this implementation. Software distribution and parameter negotiation are outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified serialization lengths; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 786,
+        "private_key": 32,
+        "public_key": 418,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "hqc-v4-configuration-16",
+      "correctness": {
+        "claim": {
+          "argument": "Weights 11..66 meet 2^-128 in the documented Model-1 calculation with finite-word sampling adjustment, subject to the finite-expansion and joint-decoder-tail premises. Tests do not establish these premises.",
+          "failure_bound": "2^-128",
+          "kind": "conditional-model",
+          "scope": "Fresh honest exchanges under exact arithmetic and faithful implementation. Probabilistic statements bound the joint completed-disagreement event when resource aborts are possible; they are not automatically failure bounds conditioned on completion."
+        },
+        "status": "candidate-claim-under-explicit-premises; admission pending"
+      },
+      "id": "9cc5838abedfdc5e4dd62dbf1e6c8f6893895a479623408679e371bdd1509956",
+      "parameters": {
+        "code_length": 3072,
+        "encryption_weight": 19,
+        "error_weight": 19,
+        "n": 3083,
+        "rm_length": 256,
+        "rm_repetitions": 2,
+        "rs_delta": 4,
+        "rs_dimension": 4,
+        "rs_length": 12,
+        "secret_weight": 16
+      },
+      "private_key_representation": "The 32-byte KEM master seed. Decapsulation regenerates the PKE keypair and rejection value from that seed on every call; no expanded private key or per-key cache is retained.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact ring and concatenated-code tuple compiled into this implementation. Software distribution and parameter negotiation are outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified serialization lengths; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 786,
+        "private_key": 32,
+        "public_key": 418,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "hqc-v4-configuration-17",
+      "correctness": {
+        "claim": {
+          "argument": "Weights 11..66 meet 2^-128 in the documented Model-1 calculation with finite-word sampling adjustment, subject to the finite-expansion and joint-decoder-tail premises. Tests do not establish these premises.",
+          "failure_bound": "2^-128",
+          "kind": "conditional-model",
+          "scope": "Fresh honest exchanges under exact arithmetic and faithful implementation. Probabilistic statements bound the joint completed-disagreement event when resource aborts are possible; they are not automatically failure bounds conditioned on completion."
+        },
+        "status": "candidate-claim-under-explicit-premises; admission pending"
+      },
+      "id": "78fe13f4d674172a88be3a3a04edc45044c45c9766e517a5efadf7453d103ad9",
+      "parameters": {
+        "code_length": 3328,
+        "encryption_weight": 20,
+        "error_weight": 20,
+        "n": 3347,
+        "rm_length": 256,
+        "rm_repetitions": 2,
+        "rs_delta": 4,
+        "rs_dimension": 5,
+        "rs_length": 13,
+        "secret_weight": 17
+      },
+      "private_key_representation": "The 32-byte KEM master seed. Decapsulation regenerates the PKE keypair and rejection value from that seed on every call; no expanded private key or per-key cache is retained.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact ring and concatenated-code tuple compiled into this implementation. Software distribution and parameter negotiation are outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified serialization lengths; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 851,
+        "private_key": 32,
+        "public_key": 451,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "hqc-v4-configuration-18",
+      "correctness": {
+        "claim": {
+          "argument": "Weights 11..66 meet 2^-128 in the documented Model-1 calculation with finite-word sampling adjustment, subject to the finite-expansion and joint-decoder-tail premises. Tests do not establish these premises.",
+          "failure_bound": "2^-128",
+          "kind": "conditional-model",
+          "scope": "Fresh honest exchanges under exact arithmetic and faithful implementation. Probabilistic statements bound the joint completed-disagreement event when resource aborts are possible; they are not automatically failure bounds conditioned on completion."
+        },
+        "status": "candidate-claim-under-explicit-premises; admission pending"
+      },
+      "id": "fc89f0c5bae29cd62635961f344d85a357889366adf399e34e2c10c192f4d7c6",
+      "parameters": {
+        "code_length": 3840,
+        "encryption_weight": 21,
+        "error_weight": 21,
+        "n": 3851,
+        "rm_length": 256,
+        "rm_repetitions": 2,
+        "rs_delta": 5,
+        "rs_dimension": 5,
+        "rs_length": 15,
+        "secret_weight": 18
+      },
+      "private_key_representation": "The 32-byte KEM master seed. Decapsulation regenerates the PKE keypair and rejection value from that seed on every call; no expanded private key or per-key cache is retained.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact ring and concatenated-code tuple compiled into this implementation. Software distribution and parameter negotiation are outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified serialization lengths; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 978,
+        "private_key": 32,
+        "public_key": 514,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "hqc-v4-configuration-19",
+      "correctness": {
+        "claim": {
+          "argument": "Weights 11..66 meet 2^-128 in the documented Model-1 calculation with finite-word sampling adjustment, subject to the finite-expansion and joint-decoder-tail premises. Tests do not establish these premises.",
+          "failure_bound": "2^-128",
+          "kind": "conditional-model",
+          "scope": "Fresh honest exchanges under exact arithmetic and faithful implementation. Probabilistic statements bound the joint completed-disagreement event when resource aborts are possible; they are not automatically failure bounds conditioned on completion."
+        },
+        "status": "candidate-claim-under-explicit-premises; admission pending"
+      },
+      "id": "634b46fcec37bb6426b60634d5976367ac3d9499524bd20c65b25dec19c26fca",
+      "parameters": {
+        "code_length": 3840,
+        "encryption_weight": 22,
+        "error_weight": 22,
+        "n": 3851,
+        "rm_length": 256,
+        "rm_repetitions": 2,
+        "rs_delta": 5,
+        "rs_dimension": 5,
+        "rs_length": 15,
+        "secret_weight": 19
+      },
+      "private_key_representation": "The 32-byte KEM master seed. Decapsulation regenerates the PKE keypair and rejection value from that seed on every call; no expanded private key or per-key cache is retained.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact ring and concatenated-code tuple compiled into this implementation. Software distribution and parameter negotiation are outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified serialization lengths; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 978,
+        "private_key": 32,
+        "public_key": 514,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "hqc-v4-configuration-20",
+      "correctness": {
+        "claim": {
+          "argument": "Weights 11..66 meet 2^-128 in the documented Model-1 calculation with finite-word sampling adjustment, subject to the finite-expansion and joint-decoder-tail premises. Tests do not establish these premises.",
+          "failure_bound": "2^-128",
+          "kind": "conditional-model",
+          "scope": "Fresh honest exchanges under exact arithmetic and faithful implementation. Probabilistic statements bound the joint completed-disagreement event when resource aborts are possible; they are not automatically failure bounds conditioned on completion."
+        },
+        "status": "candidate-claim-under-explicit-premises; admission pending"
+      },
+      "id": "dc35e727a8ab48faf6867c26a30e8368cc5d97bc69918b2054deb7809989f71f",
+      "parameters": {
+        "code_length": 3840,
+        "encryption_weight": 23,
+        "error_weight": 23,
+        "n": 3851,
+        "rm_length": 256,
+        "rm_repetitions": 2,
+        "rs_delta": 5,
+        "rs_dimension": 5,
+        "rs_length": 15,
+        "secret_weight": 20
+      },
+      "private_key_representation": "The 32-byte KEM master seed. Decapsulation regenerates the PKE keypair and rejection value from that seed on every call; no expanded private key or per-key cache is retained.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact ring and concatenated-code tuple compiled into this implementation. Software distribution and parameter negotiation are outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified serialization lengths; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 978,
+        "private_key": 32,
+        "public_key": 514,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "hqc-v4-configuration-21",
+      "correctness": {
+        "claim": {
+          "argument": "Weights 11..66 meet 2^-128 in the documented Model-1 calculation with finite-word sampling adjustment, subject to the finite-expansion and joint-decoder-tail premises. Tests do not establish these premises.",
+          "failure_bound": "2^-128",
+          "kind": "conditional-model",
+          "scope": "Fresh honest exchanges under exact arithmetic and faithful implementation. Probabilistic statements bound the joint completed-disagreement event when resource aborts are possible; they are not automatically failure bounds conditioned on completion."
+        },
+        "status": "candidate-claim-under-explicit-premises; admission pending"
+      },
+      "id": "c26a2ba9c6553e8f7eb0b72f88d333bb649f8b74a2b62f75b97fe5e83bd5d46e",
+      "parameters": {
+        "code_length": 4096,
+        "encryption_weight": 24,
+        "error_weight": 24,
+        "n": 4099,
+        "rm_length": 256,
+        "rm_repetitions": 2,
+        "rs_delta": 5,
+        "rs_dimension": 6,
+        "rs_length": 16,
+        "secret_weight": 21
+      },
+      "private_key_representation": "The 32-byte KEM master seed. Decapsulation regenerates the PKE keypair and rejection value from that seed on every call; no expanded private key or per-key cache is retained.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact ring and concatenated-code tuple compiled into this implementation. Software distribution and parameter negotiation are outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified serialization lengths; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 1041,
+        "private_key": 32,
+        "public_key": 545,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "hqc-v4-configuration-22",
+      "correctness": {
+        "claim": {
+          "argument": "Weights 11..66 meet 2^-128 in the documented Model-1 calculation with finite-word sampling adjustment, subject to the finite-expansion and joint-decoder-tail premises. Tests do not establish these premises.",
+          "failure_bound": "2^-128",
+          "kind": "conditional-model",
+          "scope": "Fresh honest exchanges under exact arithmetic and faithful implementation. Probabilistic statements bound the joint completed-disagreement event when resource aborts are possible; they are not automatically failure bounds conditioned on completion."
+        },
+        "status": "candidate-claim-under-explicit-premises; admission pending"
+      },
+      "id": "709229e213e26f5d2395227af54ba7f6e85669d372e698a59bcc5fd53d7dc206",
+      "parameters": {
+        "code_length": 4096,
+        "encryption_weight": 25,
+        "error_weight": 25,
+        "n": 4099,
+        "rm_length": 256,
+        "rm_repetitions": 2,
+        "rs_delta": 5,
+        "rs_dimension": 6,
+        "rs_length": 16,
+        "secret_weight": 22
+      },
+      "private_key_representation": "The 32-byte KEM master seed. Decapsulation regenerates the PKE keypair and rejection value from that seed on every call; no expanded private key or per-key cache is retained.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact ring and concatenated-code tuple compiled into this implementation. Software distribution and parameter negotiation are outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified serialization lengths; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 1041,
+        "private_key": 32,
+        "public_key": 545,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "hqc-v4-configuration-23",
+      "correctness": {
+        "claim": {
+          "argument": "Weights 11..66 meet 2^-128 in the documented Model-1 calculation with finite-word sampling adjustment, subject to the finite-expansion and joint-decoder-tail premises. Tests do not establish these premises.",
+          "failure_bound": "2^-128",
+          "kind": "conditional-model",
+          "scope": "Fresh honest exchanges under exact arithmetic and faithful implementation. Probabilistic statements bound the joint completed-disagreement event when resource aborts are possible; they are not automatically failure bounds conditioned on completion."
+        },
+        "status": "candidate-claim-under-explicit-premises; admission pending"
+      },
+      "id": "36e5e736cd09e288f27ee8b4c235925fa1c1a92c666af638c2aeabec30d1eb18",
+      "parameters": {
+        "code_length": 4608,
+        "encryption_weight": 27,
+        "error_weight": 27,
+        "n": 4621,
+        "rm_length": 256,
+        "rm_repetitions": 2,
+        "rs_delta": 6,
+        "rs_dimension": 6,
+        "rs_length": 18,
+        "secret_weight": 23
+      },
+      "private_key_representation": "The 32-byte KEM master seed. Decapsulation regenerates the PKE keypair and rejection value from that seed on every call; no expanded private key or per-key cache is retained.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact ring and concatenated-code tuple compiled into this implementation. Software distribution and parameter negotiation are outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified serialization lengths; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 1170,
+        "private_key": 32,
+        "public_key": 610,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "hqc-v4-configuration-24",
+      "correctness": {
+        "claim": {
+          "argument": "Weights 11..66 meet 2^-128 in the documented Model-1 calculation with finite-word sampling adjustment, subject to the finite-expansion and joint-decoder-tail premises. Tests do not establish these premises.",
+          "failure_bound": "2^-128",
+          "kind": "conditional-model",
+          "scope": "Fresh honest exchanges under exact arithmetic and faithful implementation. Probabilistic statements bound the joint completed-disagreement event when resource aborts are possible; they are not automatically failure bounds conditioned on completion."
+        },
+        "status": "candidate-claim-under-explicit-premises; admission pending"
+      },
+      "id": "1ddfe434974aa1de0aee984111817236eeb5ea24bd68ca4a817a347dd1cfba80",
+      "parameters": {
+        "code_length": 4608,
+        "encryption_weight": 28,
+        "error_weight": 28,
+        "n": 4621,
+        "rm_length": 256,
+        "rm_repetitions": 2,
+        "rs_delta": 6,
+        "rs_dimension": 6,
+        "rs_length": 18,
+        "secret_weight": 24
+      },
+      "private_key_representation": "The 32-byte KEM master seed. Decapsulation regenerates the PKE keypair and rejection value from that seed on every call; no expanded private key or per-key cache is retained.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact ring and concatenated-code tuple compiled into this implementation. Software distribution and parameter negotiation are outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified serialization lengths; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 1170,
+        "private_key": 32,
+        "public_key": 610,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "hqc-v4-configuration-25",
+      "correctness": {
+        "claim": {
+          "argument": "Weights 11..66 meet 2^-128 in the documented Model-1 calculation with finite-word sampling adjustment, subject to the finite-expansion and joint-decoder-tail premises. Tests do not establish these premises.",
+          "failure_bound": "2^-128",
+          "kind": "conditional-model",
+          "scope": "Fresh honest exchanges under exact arithmetic and faithful implementation. Probabilistic statements bound the joint completed-disagreement event when resource aborts are possible; they are not automatically failure bounds conditioned on completion."
+        },
+        "status": "candidate-claim-under-explicit-premises; admission pending"
+      },
+      "id": "897274e4a4a0fd782df70732c7faeae663cbf7c59de21d892f63f331bb444b72",
+      "parameters": {
+        "code_length": 4608,
+        "encryption_weight": 29,
+        "error_weight": 29,
+        "n": 4621,
+        "rm_length": 256,
+        "rm_repetitions": 2,
+        "rs_delta": 6,
+        "rs_dimension": 6,
+        "rs_length": 18,
+        "secret_weight": 25
+      },
+      "private_key_representation": "The 32-byte KEM master seed. Decapsulation regenerates the PKE keypair and rejection value from that seed on every call; no expanded private key or per-key cache is retained.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact ring and concatenated-code tuple compiled into this implementation. Software distribution and parameter negotiation are outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified serialization lengths; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 1170,
+        "private_key": 32,
+        "public_key": 610,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "hqc-v4-configuration-26",
+      "correctness": {
+        "claim": {
+          "argument": "Weights 11..66 meet 2^-128 in the documented Model-1 calculation with finite-word sampling adjustment, subject to the finite-expansion and joint-decoder-tail premises. Tests do not establish these premises.",
+          "failure_bound": "2^-128",
+          "kind": "conditional-model",
+          "scope": "Fresh honest exchanges under exact arithmetic and faithful implementation. Probabilistic statements bound the joint completed-disagreement event when resource aborts are possible; they are not automatically failure bounds conditioned on completion."
+        },
+        "status": "candidate-claim-under-explicit-premises; admission pending"
+      },
+      "id": "8cf3c9a9d4c9573ac4b5c048b44617c289d037b832b14d351186badc5d7fb754",
+      "parameters": {
+        "code_length": 4864,
+        "encryption_weight": 30,
+        "error_weight": 30,
+        "n": 4877,
+        "rm_length": 256,
+        "rm_repetitions": 2,
+        "rs_delta": 6,
+        "rs_dimension": 7,
+        "rs_length": 19,
+        "secret_weight": 26
+      },
+      "private_key_representation": "The 32-byte KEM master seed. Decapsulation regenerates the PKE keypair and rejection value from that seed on every call; no expanded private key or per-key cache is retained.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact ring and concatenated-code tuple compiled into this implementation. Software distribution and parameter negotiation are outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified serialization lengths; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 1234,
+        "private_key": 32,
+        "public_key": 642,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "hqc-v4-configuration-27",
+      "correctness": {
+        "claim": {
+          "argument": "Weights 11..66 meet 2^-128 in the documented Model-1 calculation with finite-word sampling adjustment, subject to the finite-expansion and joint-decoder-tail premises. Tests do not establish these premises.",
+          "failure_bound": "2^-128",
+          "kind": "conditional-model",
+          "scope": "Fresh honest exchanges under exact arithmetic and faithful implementation. Probabilistic statements bound the joint completed-disagreement event when resource aborts are possible; they are not automatically failure bounds conditioned on completion."
+        },
+        "status": "candidate-claim-under-explicit-premises; admission pending"
+      },
+      "id": "8a928d147e470b00ab6c75c81a7c820734923d0ff740e5e63542dfb8091b74dc",
+      "parameters": {
+        "code_length": 5376,
+        "encryption_weight": 31,
+        "error_weight": 31,
+        "n": 5387,
+        "rm_length": 256,
+        "rm_repetitions": 2,
+        "rs_delta": 7,
+        "rs_dimension": 7,
+        "rs_length": 21,
+        "secret_weight": 27
+      },
+      "private_key_representation": "The 32-byte KEM master seed. Decapsulation regenerates the PKE keypair and rejection value from that seed on every call; no expanded private key or per-key cache is retained.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact ring and concatenated-code tuple compiled into this implementation. Software distribution and parameter negotiation are outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified serialization lengths; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 1362,
+        "private_key": 32,
+        "public_key": 706,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "hqc-v4-configuration-28",
+      "correctness": {
+        "claim": {
+          "argument": "Weights 11..66 meet 2^-128 in the documented Model-1 calculation with finite-word sampling adjustment, subject to the finite-expansion and joint-decoder-tail premises. Tests do not establish these premises.",
+          "failure_bound": "2^-128",
+          "kind": "conditional-model",
+          "scope": "Fresh honest exchanges under exact arithmetic and faithful implementation. Probabilistic statements bound the joint completed-disagreement event when resource aborts are possible; they are not automatically failure bounds conditioned on completion."
+        },
+        "status": "candidate-claim-under-explicit-premises; admission pending"
+      },
+      "id": "7c8f8b77c260aaa31024c8f85372b4af3ef2648ac60b0ed27a2017640fcc3df4",
+      "parameters": {
+        "code_length": 5376,
+        "encryption_weight": 32,
+        "error_weight": 32,
+        "n": 5387,
+        "rm_length": 256,
+        "rm_repetitions": 2,
+        "rs_delta": 7,
+        "rs_dimension": 7,
+        "rs_length": 21,
+        "secret_weight": 28
+      },
+      "private_key_representation": "The 32-byte KEM master seed. Decapsulation regenerates the PKE keypair and rejection value from that seed on every call; no expanded private key or per-key cache is retained.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact ring and concatenated-code tuple compiled into this implementation. Software distribution and parameter negotiation are outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified serialization lengths; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 1362,
+        "private_key": 32,
+        "public_key": 706,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "hqc-v4-configuration-29",
+      "correctness": {
+        "claim": {
+          "argument": "Weights 11..66 meet 2^-128 in the documented Model-1 calculation with finite-word sampling adjustment, subject to the finite-expansion and joint-decoder-tail premises. Tests do not establish these premises.",
+          "failure_bound": "2^-128",
+          "kind": "conditional-model",
+          "scope": "Fresh honest exchanges under exact arithmetic and faithful implementation. Probabilistic statements bound the joint completed-disagreement event when resource aborts are possible; they are not automatically failure bounds conditioned on completion."
+        },
+        "status": "candidate-claim-under-explicit-premises; admission pending"
+      },
+      "id": "39bd09812aefe7378f2abb8cc1455c65fec4b294395b39feec8beb8cd164ed79",
+      "parameters": {
+        "code_length": 5376,
+        "encryption_weight": 33,
+        "error_weight": 33,
+        "n": 5387,
+        "rm_length": 256,
+        "rm_repetitions": 2,
+        "rs_delta": 7,
+        "rs_dimension": 7,
+        "rs_length": 21,
+        "secret_weight": 29
+      },
+      "private_key_representation": "The 32-byte KEM master seed. Decapsulation regenerates the PKE keypair and rejection value from that seed on every call; no expanded private key or per-key cache is retained.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact ring and concatenated-code tuple compiled into this implementation. Software distribution and parameter negotiation are outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified serialization lengths; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 1362,
+        "private_key": 32,
+        "public_key": 706,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "hqc-v4-configuration-30",
+      "correctness": {
+        "claim": {
+          "argument": "Weights 11..66 meet 2^-128 in the documented Model-1 calculation with finite-word sampling adjustment, subject to the finite-expansion and joint-decoder-tail premises. Tests do not establish these premises.",
+          "failure_bound": "2^-128",
+          "kind": "conditional-model",
+          "scope": "Fresh honest exchanges under exact arithmetic and faithful implementation. Probabilistic statements bound the joint completed-disagreement event when resource aborts are possible; they are not automatically failure bounds conditioned on completion."
+        },
+        "status": "candidate-claim-under-explicit-premises; admission pending"
+      },
+      "id": "37487b24229c3619c28d9bf17d84675302d2c48425641ea67b4ecb5b41b9a687",
+      "parameters": {
+        "code_length": 5632,
+        "encryption_weight": 35,
+        "error_weight": 35,
+        "n": 5651,
+        "rm_length": 256,
+        "rm_repetitions": 2,
+        "rs_delta": 7,
+        "rs_dimension": 8,
+        "rs_length": 22,
+        "secret_weight": 30
+      },
+      "private_key_representation": "The 32-byte KEM master seed. Decapsulation regenerates the PKE keypair and rejection value from that seed on every call; no expanded private key or per-key cache is retained.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact ring and concatenated-code tuple compiled into this implementation. Software distribution and parameter negotiation are outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified serialization lengths; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 1427,
+        "private_key": 32,
+        "public_key": 739,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "hqc-v4-configuration-31",
+      "correctness": {
+        "claim": {
+          "argument": "Weights 11..66 meet 2^-128 in the documented Model-1 calculation with finite-word sampling adjustment, subject to the finite-expansion and joint-decoder-tail premises. Tests do not establish these premises.",
+          "failure_bound": "2^-128",
+          "kind": "conditional-model",
+          "scope": "Fresh honest exchanges under exact arithmetic and faithful implementation. Probabilistic statements bound the joint completed-disagreement event when resource aborts are possible; they are not automatically failure bounds conditioned on completion."
+        },
+        "status": "candidate-claim-under-explicit-premises; admission pending"
+      },
+      "id": "e32858f8280fed739745831467f7f1f4c8ec24e89715976e43ab3de89db0c478",
+      "parameters": {
+        "code_length": 8448,
+        "encryption_weight": 36,
+        "error_weight": 36,
+        "n": 8467,
+        "rm_length": 384,
+        "rm_repetitions": 3,
+        "rs_delta": 7,
+        "rs_dimension": 8,
+        "rs_length": 22,
+        "secret_weight": 31
+      },
+      "private_key_representation": "The 32-byte KEM master seed. Decapsulation regenerates the PKE keypair and rejection value from that seed on every call; no expanded private key or per-key cache is retained.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact ring and concatenated-code tuple compiled into this implementation. Software distribution and parameter negotiation are outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified serialization lengths; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 2131,
+        "private_key": 32,
+        "public_key": 1091,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "hqc-v4-configuration-32",
+      "correctness": {
+        "claim": {
+          "argument": "Weights 11..66 meet 2^-128 in the documented Model-1 calculation with finite-word sampling adjustment, subject to the finite-expansion and joint-decoder-tail premises. Tests do not establish these premises.",
+          "failure_bound": "2^-128",
+          "kind": "conditional-model",
+          "scope": "Fresh honest exchanges under exact arithmetic and faithful implementation. Probabilistic statements bound the joint completed-disagreement event when resource aborts are possible; they are not automatically failure bounds conditioned on completion."
+        },
+        "status": "candidate-claim-under-explicit-premises; admission pending"
+      },
+      "id": "8364b40eb783da52c69d6e5339f1f85c16e406801e49dd8c1da2e10217ac2b96",
+      "parameters": {
+        "code_length": 9216,
+        "encryption_weight": 37,
+        "error_weight": 37,
+        "n": 9221,
+        "rm_length": 384,
+        "rm_repetitions": 3,
+        "rs_delta": 8,
+        "rs_dimension": 8,
+        "rs_length": 24,
+        "secret_weight": 32
+      },
+      "private_key_representation": "The 32-byte KEM master seed. Decapsulation regenerates the PKE keypair and rejection value from that seed on every call; no expanded private key or per-key cache is retained.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact ring and concatenated-code tuple compiled into this implementation. Software distribution and parameter negotiation are outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified serialization lengths; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 2321,
+        "private_key": 32,
+        "public_key": 1185,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "hqc-v4-configuration-33",
+      "correctness": {
+        "claim": {
+          "argument": "Weights 11..66 meet 2^-128 in the documented Model-1 calculation with finite-word sampling adjustment, subject to the finite-expansion and joint-decoder-tail premises. Tests do not establish these premises.",
+          "failure_bound": "2^-128",
+          "kind": "conditional-model",
+          "scope": "Fresh honest exchanges under exact arithmetic and faithful implementation. Probabilistic statements bound the joint completed-disagreement event when resource aborts are possible; they are not automatically failure bounds conditioned on completion."
+        },
+        "status": "candidate-claim-under-explicit-premises; admission pending"
+      },
+      "id": "996233bb6845c787d673add898f19c35398adc0c22642126f6d02b9d39bc72e4",
+      "parameters": {
+        "code_length": 9216,
+        "encryption_weight": 38,
+        "error_weight": 38,
+        "n": 9221,
+        "rm_length": 384,
+        "rm_repetitions": 3,
+        "rs_delta": 8,
+        "rs_dimension": 8,
+        "rs_length": 24,
+        "secret_weight": 33
+      },
+      "private_key_representation": "The 32-byte KEM master seed. Decapsulation regenerates the PKE keypair and rejection value from that seed on every call; no expanded private key or per-key cache is retained.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact ring and concatenated-code tuple compiled into this implementation. Software distribution and parameter negotiation are outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified serialization lengths; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 2321,
+        "private_key": 32,
+        "public_key": 1185,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "hqc-v4-configuration-34",
+      "correctness": {
+        "claim": {
+          "argument": "Weights 11..66 meet 2^-128 in the documented Model-1 calculation with finite-word sampling adjustment, subject to the finite-expansion and joint-decoder-tail premises. Tests do not establish these premises.",
+          "failure_bound": "2^-128",
+          "kind": "conditional-model",
+          "scope": "Fresh honest exchanges under exact arithmetic and faithful implementation. Probabilistic statements bound the joint completed-disagreement event when resource aborts are possible; they are not automatically failure bounds conditioned on completion."
+        },
+        "status": "candidate-claim-under-explicit-premises; admission pending"
+      },
+      "id": "8d3eac392e1f3d71297d459e57f39a6134c914e1ff9e6904449a26230daf049f",
+      "parameters": {
+        "code_length": 9600,
+        "encryption_weight": 39,
+        "error_weight": 39,
+        "n": 9613,
+        "rm_length": 384,
+        "rm_repetitions": 3,
+        "rs_delta": 8,
+        "rs_dimension": 9,
+        "rs_length": 25,
+        "secret_weight": 34
+      },
+      "private_key_representation": "The 32-byte KEM master seed. Decapsulation regenerates the PKE keypair and rejection value from that seed on every call; no expanded private key or per-key cache is retained.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact ring and concatenated-code tuple compiled into this implementation. Software distribution and parameter negotiation are outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified serialization lengths; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 2418,
+        "private_key": 32,
+        "public_key": 1234,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "hqc-v4-configuration-35",
+      "correctness": {
+        "claim": {
+          "argument": "Weights 11..66 meet 2^-128 in the documented Model-1 calculation with finite-word sampling adjustment, subject to the finite-expansion and joint-decoder-tail premises. Tests do not establish these premises.",
+          "failure_bound": "2^-128",
+          "kind": "conditional-model",
+          "scope": "Fresh honest exchanges under exact arithmetic and faithful implementation. Probabilistic statements bound the joint completed-disagreement event when resource aborts are possible; they are not automatically failure bounds conditioned on completion."
+        },
+        "status": "candidate-claim-under-explicit-premises; admission pending"
+      },
+      "id": "2eeb39b416a4e6eef893f74bbcd041cfade8682e49d2741146994097e5f0639d",
+      "parameters": {
+        "code_length": 9600,
+        "encryption_weight": 40,
+        "error_weight": 40,
+        "n": 9613,
+        "rm_length": 384,
+        "rm_repetitions": 3,
+        "rs_delta": 8,
+        "rs_dimension": 9,
+        "rs_length": 25,
+        "secret_weight": 35
+      },
+      "private_key_representation": "The 32-byte KEM master seed. Decapsulation regenerates the PKE keypair and rejection value from that seed on every call; no expanded private key or per-key cache is retained.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact ring and concatenated-code tuple compiled into this implementation. Software distribution and parameter negotiation are outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified serialization lengths; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 2418,
+        "private_key": 32,
+        "public_key": 1234,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "hqc-v4-configuration-36",
+      "correctness": {
+        "claim": {
+          "argument": "Weights 11..66 meet 2^-128 in the documented Model-1 calculation with finite-word sampling adjustment, subject to the finite-expansion and joint-decoder-tail premises. Tests do not establish these premises.",
+          "failure_bound": "2^-128",
+          "kind": "conditional-model",
+          "scope": "Fresh honest exchanges under exact arithmetic and faithful implementation. Probabilistic statements bound the joint completed-disagreement event when resource aborts are possible; they are not automatically failure bounds conditioned on completion."
+        },
+        "status": "candidate-claim-under-explicit-premises; admission pending"
+      },
+      "id": "3c72de29f5319de6a1f22c67f6c933034eb0fb0369d5d071941b8377f1a94bce",
+      "parameters": {
+        "code_length": 10368,
+        "encryption_weight": 41,
+        "error_weight": 41,
+        "n": 10427,
+        "rm_length": 384,
+        "rm_repetitions": 3,
+        "rs_delta": 9,
+        "rs_dimension": 9,
+        "rs_length": 27,
+        "secret_weight": 36
+      },
+      "private_key_representation": "The 32-byte KEM master seed. Decapsulation regenerates the PKE keypair and rejection value from that seed on every call; no expanded private key or per-key cache is retained.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact ring and concatenated-code tuple compiled into this implementation. Software distribution and parameter negotiation are outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified serialization lengths; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 2616,
+        "private_key": 32,
+        "public_key": 1336,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "hqc-v4-configuration-37",
+      "correctness": {
+        "claim": {
+          "argument": "Weights 11..66 meet 2^-128 in the documented Model-1 calculation with finite-word sampling adjustment, subject to the finite-expansion and joint-decoder-tail premises. Tests do not establish these premises.",
+          "failure_bound": "2^-128",
+          "kind": "conditional-model",
+          "scope": "Fresh honest exchanges under exact arithmetic and faithful implementation. Probabilistic statements bound the joint completed-disagreement event when resource aborts are possible; they are not automatically failure bounds conditioned on completion."
+        },
+        "status": "candidate-claim-under-explicit-premises; admission pending"
+      },
+      "id": "d67221e6f52d74e863ca1de5b627240c30c4bfc23747acfc8a6bb06319ab322a",
+      "parameters": {
+        "code_length": 10368,
+        "encryption_weight": 42,
+        "error_weight": 42,
+        "n": 10427,
+        "rm_length": 384,
+        "rm_repetitions": 3,
+        "rs_delta": 9,
+        "rs_dimension": 9,
+        "rs_length": 27,
+        "secret_weight": 37
+      },
+      "private_key_representation": "The 32-byte KEM master seed. Decapsulation regenerates the PKE keypair and rejection value from that seed on every call; no expanded private key or per-key cache is retained.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact ring and concatenated-code tuple compiled into this implementation. Software distribution and parameter negotiation are outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified serialization lengths; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 2616,
+        "private_key": 32,
+        "public_key": 1336,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "hqc-v4-configuration-38",
+      "correctness": {
+        "claim": {
+          "argument": "Weights 11..66 meet 2^-128 in the documented Model-1 calculation with finite-word sampling adjustment, subject to the finite-expansion and joint-decoder-tail premises. Tests do not establish these premises.",
+          "failure_bound": "2^-128",
+          "kind": "conditional-model",
+          "scope": "Fresh honest exchanges under exact arithmetic and faithful implementation. Probabilistic statements bound the joint completed-disagreement event when resource aborts are possible; they are not automatically failure bounds conditioned on completion."
+        },
+        "status": "candidate-claim-under-explicit-premises; admission pending"
+      },
+      "id": "e91cadfe9f2e322a0bf4e89c8b4c359d5aff8b08c11532051cbc1d1476cda734",
+      "parameters": {
+        "code_length": 10752,
+        "encryption_weight": 44,
+        "error_weight": 44,
+        "n": 10789,
+        "rm_length": 384,
+        "rm_repetitions": 3,
+        "rs_delta": 9,
+        "rs_dimension": 10,
+        "rs_length": 28,
+        "secret_weight": 38
+      },
+      "private_key_representation": "The 32-byte KEM master seed. Decapsulation regenerates the PKE keypair and rejection value from that seed on every call; no expanded private key or per-key cache is retained.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact ring and concatenated-code tuple compiled into this implementation. Software distribution and parameter negotiation are outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified serialization lengths; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 2709,
+        "private_key": 32,
+        "public_key": 1381,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "hqc-v4-configuration-39",
+      "correctness": {
+        "claim": {
+          "argument": "Weights 11..66 meet 2^-128 in the documented Model-1 calculation with finite-word sampling adjustment, subject to the finite-expansion and joint-decoder-tail premises. Tests do not establish these premises.",
+          "failure_bound": "2^-128",
+          "kind": "conditional-model",
+          "scope": "Fresh honest exchanges under exact arithmetic and faithful implementation. Probabilistic statements bound the joint completed-disagreement event when resource aborts are possible; they are not automatically failure bounds conditioned on completion."
+        },
+        "status": "candidate-claim-under-explicit-premises; admission pending"
+      },
+      "id": "e3428d0405e86598147925404f0cafc63bd12d2b2e265a8371e4938a56bc2925",
+      "parameters": {
+        "code_length": 10752,
+        "encryption_weight": 45,
+        "error_weight": 45,
+        "n": 10789,
+        "rm_length": 384,
+        "rm_repetitions": 3,
+        "rs_delta": 9,
+        "rs_dimension": 10,
+        "rs_length": 28,
+        "secret_weight": 39
+      },
+      "private_key_representation": "The 32-byte KEM master seed. Decapsulation regenerates the PKE keypair and rejection value from that seed on every call; no expanded private key or per-key cache is retained.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact ring and concatenated-code tuple compiled into this implementation. Software distribution and parameter negotiation are outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified serialization lengths; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 2709,
+        "private_key": 32,
+        "public_key": 1381,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "hqc-v4-configuration-40",
+      "correctness": {
+        "claim": {
+          "argument": "Weights 11..66 meet 2^-128 in the documented Model-1 calculation with finite-word sampling adjustment, subject to the finite-expansion and joint-decoder-tail premises. Tests do not establish these premises.",
+          "failure_bound": "2^-128",
+          "kind": "conditional-model",
+          "scope": "Fresh honest exchanges under exact arithmetic and faithful implementation. Probabilistic statements bound the joint completed-disagreement event when resource aborts are possible; they are not automatically failure bounds conditioned on completion."
+        },
+        "status": "candidate-claim-under-explicit-premises; admission pending"
+      },
+      "id": "209a2dc5b9a802a5adb0c1c2138d1bdee84bdfa3b5da500e7c656a4772d8f5ff",
+      "parameters": {
+        "code_length": 10752,
+        "encryption_weight": 46,
+        "error_weight": 46,
+        "n": 10789,
+        "rm_length": 384,
+        "rm_repetitions": 3,
+        "rs_delta": 9,
+        "rs_dimension": 10,
+        "rs_length": 28,
+        "secret_weight": 40
+      },
+      "private_key_representation": "The 32-byte KEM master seed. Decapsulation regenerates the PKE keypair and rejection value from that seed on every call; no expanded private key or per-key cache is retained.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact ring and concatenated-code tuple compiled into this implementation. Software distribution and parameter negotiation are outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified serialization lengths; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 2709,
+        "private_key": 32,
+        "public_key": 1381,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "hqc-v4-configuration-41",
+      "correctness": {
+        "claim": {
+          "argument": "Weights 11..66 meet 2^-128 in the documented Model-1 calculation with finite-word sampling adjustment, subject to the finite-expansion and joint-decoder-tail premises. Tests do not establish these premises.",
+          "failure_bound": "2^-128",
+          "kind": "conditional-model",
+          "scope": "Fresh honest exchanges under exact arithmetic and faithful implementation. Probabilistic statements bound the joint completed-disagreement event when resource aborts are possible; they are not automatically failure bounds conditioned on completion."
+        },
+        "status": "candidate-claim-under-explicit-premises; admission pending"
+      },
+      "id": "9756881a39e51a579333988bd79bcc9bfb0f4d2e722ceccad4a207b45e607e91",
+      "parameters": {
+        "code_length": 11520,
+        "encryption_weight": 47,
+        "error_weight": 47,
+        "n": 11549,
+        "rm_length": 384,
+        "rm_repetitions": 3,
+        "rs_delta": 10,
+        "rs_dimension": 10,
+        "rs_length": 30,
+        "secret_weight": 41
+      },
+      "private_key_representation": "The 32-byte KEM master seed. Decapsulation regenerates the PKE keypair and rejection value from that seed on every call; no expanded private key or per-key cache is retained.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact ring and concatenated-code tuple compiled into this implementation. Software distribution and parameter negotiation are outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified serialization lengths; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 2900,
+        "private_key": 32,
+        "public_key": 1476,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "hqc-v4-configuration-42",
+      "correctness": {
+        "claim": {
+          "argument": "Weights 11..66 meet 2^-128 in the documented Model-1 calculation with finite-word sampling adjustment, subject to the finite-expansion and joint-decoder-tail premises. Tests do not establish these premises.",
+          "failure_bound": "2^-128",
+          "kind": "conditional-model",
+          "scope": "Fresh honest exchanges under exact arithmetic and faithful implementation. Probabilistic statements bound the joint completed-disagreement event when resource aborts are possible; they are not automatically failure bounds conditioned on completion."
+        },
+        "status": "candidate-claim-under-explicit-premises; admission pending"
+      },
+      "id": "f27e1d7acf41ef3a0eded1c4f08b09613308d40560dbb89f119cd56ee4fd7d77",
+      "parameters": {
+        "code_length": 11904,
+        "encryption_weight": 48,
+        "error_weight": 48,
+        "n": 11909,
+        "rm_length": 384,
+        "rm_repetitions": 3,
+        "rs_delta": 10,
+        "rs_dimension": 11,
+        "rs_length": 31,
+        "secret_weight": 42
+      },
+      "private_key_representation": "The 32-byte KEM master seed. Decapsulation regenerates the PKE keypair and rejection value from that seed on every call; no expanded private key or per-key cache is retained.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact ring and concatenated-code tuple compiled into this implementation. Software distribution and parameter negotiation are outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified serialization lengths; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 2993,
+        "private_key": 32,
+        "public_key": 1521,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "hqc-v4-configuration-43",
+      "correctness": {
+        "claim": {
+          "argument": "Weights 11..66 meet 2^-128 in the documented Model-1 calculation with finite-word sampling adjustment, subject to the finite-expansion and joint-decoder-tail premises. Tests do not establish these premises.",
+          "failure_bound": "2^-128",
+          "kind": "conditional-model",
+          "scope": "Fresh honest exchanges under exact arithmetic and faithful implementation. Probabilistic statements bound the joint completed-disagreement event when resource aborts are possible; they are not automatically failure bounds conditioned on completion."
+        },
+        "status": "candidate-claim-under-explicit-premises; admission pending"
+      },
+      "id": "c7e91bee16542ba3567eb2024cdd1ceb4539d30ffa7c481b9507721a62338337",
+      "parameters": {
+        "code_length": 11904,
+        "encryption_weight": 49,
+        "error_weight": 49,
+        "n": 11909,
+        "rm_length": 384,
+        "rm_repetitions": 3,
+        "rs_delta": 10,
+        "rs_dimension": 11,
+        "rs_length": 31,
+        "secret_weight": 43
+      },
+      "private_key_representation": "The 32-byte KEM master seed. Decapsulation regenerates the PKE keypair and rejection value from that seed on every call; no expanded private key or per-key cache is retained.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact ring and concatenated-code tuple compiled into this implementation. Software distribution and parameter negotiation are outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified serialization lengths; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 2993,
+        "private_key": 32,
+        "public_key": 1521,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "hqc-v4-configuration-44",
+      "correctness": {
+        "claim": {
+          "argument": "Weights 11..66 meet 2^-128 in the documented Model-1 calculation with finite-word sampling adjustment, subject to the finite-expansion and joint-decoder-tail premises. Tests do not establish these premises.",
+          "failure_bound": "2^-128",
+          "kind": "conditional-model",
+          "scope": "Fresh honest exchanges under exact arithmetic and faithful implementation. Probabilistic statements bound the joint completed-disagreement event when resource aborts are possible; they are not automatically failure bounds conditioned on completion."
+        },
+        "status": "candidate-claim-under-explicit-premises; admission pending"
+      },
+      "id": "f9201acab580fef04a89add6568f5ba5f87a8c7e411fba877bdf3199940f7fb7",
+      "parameters": {
+        "code_length": 11904,
+        "encryption_weight": 50,
+        "error_weight": 50,
+        "n": 11909,
+        "rm_length": 384,
+        "rm_repetitions": 3,
+        "rs_delta": 10,
+        "rs_dimension": 11,
+        "rs_length": 31,
+        "secret_weight": 44
+      },
+      "private_key_representation": "The 32-byte KEM master seed. Decapsulation regenerates the PKE keypair and rejection value from that seed on every call; no expanded private key or per-key cache is retained.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact ring and concatenated-code tuple compiled into this implementation. Software distribution and parameter negotiation are outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified serialization lengths; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 2993,
+        "private_key": 32,
+        "public_key": 1521,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "hqc-v4-configuration-45",
+      "correctness": {
+        "claim": {
+          "argument": "Weights 11..66 meet 2^-128 in the documented Model-1 calculation with finite-word sampling adjustment, subject to the finite-expansion and joint-decoder-tail premises. Tests do not establish these premises.",
+          "failure_bound": "2^-128",
+          "kind": "conditional-model",
+          "scope": "Fresh honest exchanges under exact arithmetic and faithful implementation. Probabilistic statements bound the joint completed-disagreement event when resource aborts are possible; they are not automatically failure bounds conditioned on completion."
+        },
+        "status": "candidate-claim-under-explicit-premises; admission pending"
+      },
+      "id": "98a3b4a3fa04225c15e2a3fca33b13d90a8c4cdca23d12111cefa6fb5d909274",
+      "parameters": {
+        "code_length": 12672,
+        "encryption_weight": 52,
+        "error_weight": 52,
+        "n": 12739,
+        "rm_length": 384,
+        "rm_repetitions": 3,
+        "rs_delta": 11,
+        "rs_dimension": 11,
+        "rs_length": 33,
+        "secret_weight": 45
+      },
+      "private_key_representation": "The 32-byte KEM master seed. Decapsulation regenerates the PKE keypair and rejection value from that seed on every call; no expanded private key or per-key cache is retained.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact ring and concatenated-code tuple compiled into this implementation. Software distribution and parameter negotiation are outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified serialization lengths; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 3193,
+        "private_key": 32,
+        "public_key": 1625,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "hqc-v4-configuration-46",
+      "correctness": {
+        "claim": {
+          "argument": "Weights 11..66 meet 2^-128 in the documented Model-1 calculation with finite-word sampling adjustment, subject to the finite-expansion and joint-decoder-tail premises. Tests do not establish these premises.",
+          "failure_bound": "2^-128",
+          "kind": "conditional-model",
+          "scope": "Fresh honest exchanges under exact arithmetic and faithful implementation. Probabilistic statements bound the joint completed-disagreement event when resource aborts are possible; they are not automatically failure bounds conditioned on completion."
+        },
+        "status": "candidate-claim-under-explicit-premises; admission pending"
+      },
+      "id": "48749fa51bf8a819803c93f8d81e5a00555396de42df5f5939b45ace0e29d8b6",
+      "parameters": {
+        "code_length": 12672,
+        "encryption_weight": 53,
+        "error_weight": 53,
+        "n": 12739,
+        "rm_length": 384,
+        "rm_repetitions": 3,
+        "rs_delta": 11,
+        "rs_dimension": 11,
+        "rs_length": 33,
+        "secret_weight": 46
+      },
+      "private_key_representation": "The 32-byte KEM master seed. Decapsulation regenerates the PKE keypair and rejection value from that seed on every call; no expanded private key or per-key cache is retained.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact ring and concatenated-code tuple compiled into this implementation. Software distribution and parameter negotiation are outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified serialization lengths; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 3193,
+        "private_key": 32,
+        "public_key": 1625,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "hqc-v4-configuration-47",
+      "correctness": {
+        "claim": {
+          "argument": "Weights 11..66 meet 2^-128 in the documented Model-1 calculation with finite-word sampling adjustment, subject to the finite-expansion and joint-decoder-tail premises. Tests do not establish these premises.",
+          "failure_bound": "2^-128",
+          "kind": "conditional-model",
+          "scope": "Fresh honest exchanges under exact arithmetic and faithful implementation. Probabilistic statements bound the joint completed-disagreement event when resource aborts are possible; they are not automatically failure bounds conditioned on completion."
+        },
+        "status": "candidate-claim-under-explicit-premises; admission pending"
+      },
+      "id": "0803063ed9152c4f9ce5f33692bd309c364014b8974afdc4d12e21e8bb2e02ab",
+      "parameters": {
+        "code_length": 13056,
+        "encryption_weight": 54,
+        "error_weight": 54,
+        "n": 13109,
+        "rm_length": 384,
+        "rm_repetitions": 3,
+        "rs_delta": 11,
+        "rs_dimension": 12,
+        "rs_length": 34,
+        "secret_weight": 47
+      },
+      "private_key_representation": "The 32-byte KEM master seed. Decapsulation regenerates the PKE keypair and rejection value from that seed on every call; no expanded private key or per-key cache is retained.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact ring and concatenated-code tuple compiled into this implementation. Software distribution and parameter negotiation are outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified serialization lengths; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 3287,
+        "private_key": 32,
+        "public_key": 1671,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "hqc-v4-configuration-48",
+      "correctness": {
+        "claim": {
+          "argument": "Weights 11..66 meet 2^-128 in the documented Model-1 calculation with finite-word sampling adjustment, subject to the finite-expansion and joint-decoder-tail premises. Tests do not establish these premises.",
+          "failure_bound": "2^-128",
+          "kind": "conditional-model",
+          "scope": "Fresh honest exchanges under exact arithmetic and faithful implementation. Probabilistic statements bound the joint completed-disagreement event when resource aborts are possible; they are not automatically failure bounds conditioned on completion."
+        },
+        "status": "candidate-claim-under-explicit-premises; admission pending"
+      },
+      "id": "12021504b9aa842c61fc4df3772771e278bf91e8d49e4ed1e5b468c273e1710e",
+      "parameters": {
+        "code_length": 13056,
+        "encryption_weight": 55,
+        "error_weight": 55,
+        "n": 13109,
+        "rm_length": 384,
+        "rm_repetitions": 3,
+        "rs_delta": 11,
+        "rs_dimension": 12,
+        "rs_length": 34,
+        "secret_weight": 48
+      },
+      "private_key_representation": "The 32-byte KEM master seed. Decapsulation regenerates the PKE keypair and rejection value from that seed on every call; no expanded private key or per-key cache is retained.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact ring and concatenated-code tuple compiled into this implementation. Software distribution and parameter negotiation are outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified serialization lengths; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 3287,
+        "private_key": 32,
+        "public_key": 1671,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "hqc-v4-configuration-49",
+      "correctness": {
+        "claim": {
+          "argument": "Weights 11..66 meet 2^-128 in the documented Model-1 calculation with finite-word sampling adjustment, subject to the finite-expansion and joint-decoder-tail premises. Tests do not establish these premises.",
+          "failure_bound": "2^-128",
+          "kind": "conditional-model",
+          "scope": "Fresh honest exchanges under exact arithmetic and faithful implementation. Probabilistic statements bound the joint completed-disagreement event when resource aborts are possible; they are not automatically failure bounds conditioned on completion."
+        },
+        "status": "candidate-claim-under-explicit-premises; admission pending"
+      },
+      "id": "86db128549969fef77db5f3edbac83bccd18b71661886a4e7d372ead0e0ace9f",
+      "parameters": {
+        "code_length": 13056,
+        "encryption_weight": 56,
+        "error_weight": 56,
+        "n": 13109,
+        "rm_length": 384,
+        "rm_repetitions": 3,
+        "rs_delta": 11,
+        "rs_dimension": 12,
+        "rs_length": 34,
+        "secret_weight": 49
+      },
+      "private_key_representation": "The 32-byte KEM master seed. Decapsulation regenerates the PKE keypair and rejection value from that seed on every call; no expanded private key or per-key cache is retained.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact ring and concatenated-code tuple compiled into this implementation. Software distribution and parameter negotiation are outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified serialization lengths; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 3287,
+        "private_key": 32,
+        "public_key": 1671,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "hqc-v4-configuration-50",
+      "correctness": {
+        "claim": {
+          "argument": "Weights 11..66 meet 2^-128 in the documented Model-1 calculation with finite-word sampling adjustment, subject to the finite-expansion and joint-decoder-tail premises. Tests do not establish these premises.",
+          "failure_bound": "2^-128",
+          "kind": "conditional-model",
+          "scope": "Fresh honest exchanges under exact arithmetic and faithful implementation. Probabilistic statements bound the joint completed-disagreement event when resource aborts are possible; they are not automatically failure bounds conditioned on completion."
+        },
+        "status": "candidate-claim-under-explicit-premises; admission pending"
+      },
+      "id": "13d1d4e257214215313a444e4d40e1915c67823fe0c4d141e7abf25ef5947687",
+      "parameters": {
+        "code_length": 13824,
+        "encryption_weight": 57,
+        "error_weight": 57,
+        "n": 13829,
+        "rm_length": 384,
+        "rm_repetitions": 3,
+        "rs_delta": 12,
+        "rs_dimension": 12,
+        "rs_length": 36,
+        "secret_weight": 50
+      },
+      "private_key_representation": "The 32-byte KEM master seed. Decapsulation regenerates the PKE keypair and rejection value from that seed on every call; no expanded private key or per-key cache is retained.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact ring and concatenated-code tuple compiled into this implementation. Software distribution and parameter negotiation are outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified serialization lengths; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 3473,
+        "private_key": 32,
+        "public_key": 1761,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "hqc-v4-configuration-51",
+      "correctness": {
+        "claim": {
+          "argument": "Weights 11..66 meet 2^-128 in the documented Model-1 calculation with finite-word sampling adjustment, subject to the finite-expansion and joint-decoder-tail premises. Tests do not establish these premises.",
+          "failure_bound": "2^-128",
+          "kind": "conditional-model",
+          "scope": "Fresh honest exchanges under exact arithmetic and faithful implementation. Probabilistic statements bound the joint completed-disagreement event when resource aborts are possible; they are not automatically failure bounds conditioned on completion."
+        },
+        "status": "candidate-claim-under-explicit-premises; admission pending"
+      },
+      "id": "273aff0a063f66a1bcfb97db7466a86d53e1f3c9e7567ec19aeba8193556e277",
+      "parameters": {
+        "code_length": 14208,
+        "encryption_weight": 58,
+        "error_weight": 58,
+        "n": 14221,
+        "rm_length": 384,
+        "rm_repetitions": 3,
+        "rs_delta": 12,
+        "rs_dimension": 13,
+        "rs_length": 37,
+        "secret_weight": 51
+      },
+      "private_key_representation": "The 32-byte KEM master seed. Decapsulation regenerates the PKE keypair and rejection value from that seed on every call; no expanded private key or per-key cache is retained.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact ring and concatenated-code tuple compiled into this implementation. Software distribution and parameter negotiation are outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified serialization lengths; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 3570,
+        "private_key": 32,
+        "public_key": 1810,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "hqc-v4-configuration-52",
+      "correctness": {
+        "claim": {
+          "argument": "Weights 11..66 meet 2^-128 in the documented Model-1 calculation with finite-word sampling adjustment, subject to the finite-expansion and joint-decoder-tail premises. Tests do not establish these premises.",
+          "failure_bound": "2^-128",
+          "kind": "conditional-model",
+          "scope": "Fresh honest exchanges under exact arithmetic and faithful implementation. Probabilistic statements bound the joint completed-disagreement event when resource aborts are possible; they are not automatically failure bounds conditioned on completion."
+        },
+        "status": "candidate-claim-under-explicit-premises; admission pending"
+      },
+      "id": "85b781ca87d6640000b68d70e09ac3e7aa626e1d5abdc94a68b6c1b881ad730a",
+      "parameters": {
+        "code_length": 14208,
+        "encryption_weight": 59,
+        "error_weight": 59,
+        "n": 14221,
+        "rm_length": 384,
+        "rm_repetitions": 3,
+        "rs_delta": 12,
+        "rs_dimension": 13,
+        "rs_length": 37,
+        "secret_weight": 52
+      },
+      "private_key_representation": "The 32-byte KEM master seed. Decapsulation regenerates the PKE keypair and rejection value from that seed on every call; no expanded private key or per-key cache is retained.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact ring and concatenated-code tuple compiled into this implementation. Software distribution and parameter negotiation are outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified serialization lengths; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 3570,
+        "private_key": 32,
+        "public_key": 1810,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "hqc-v4-configuration-53",
+      "correctness": {
+        "claim": {
+          "argument": "Weights 11..66 meet 2^-128 in the documented Model-1 calculation with finite-word sampling adjustment, subject to the finite-expansion and joint-decoder-tail premises. Tests do not establish these premises.",
+          "failure_bound": "2^-128",
+          "kind": "conditional-model",
+          "scope": "Fresh honest exchanges under exact arithmetic and faithful implementation. Probabilistic statements bound the joint completed-disagreement event when resource aborts are possible; they are not automatically failure bounds conditioned on completion."
+        },
+        "status": "candidate-claim-under-explicit-premises; admission pending"
+      },
+      "id": "7381f2ea127fde44d5645929b9bec6efb18b0d74d4ffef84083f61532fdbcd60",
+      "parameters": {
+        "code_length": 14208,
+        "encryption_weight": 61,
+        "error_weight": 61,
+        "n": 14221,
+        "rm_length": 384,
+        "rm_repetitions": 3,
+        "rs_delta": 12,
+        "rs_dimension": 13,
+        "rs_length": 37,
+        "secret_weight": 53
+      },
+      "private_key_representation": "The 32-byte KEM master seed. Decapsulation regenerates the PKE keypair and rejection value from that seed on every call; no expanded private key or per-key cache is retained.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact ring and concatenated-code tuple compiled into this implementation. Software distribution and parameter negotiation are outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified serialization lengths; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 3570,
+        "private_key": 32,
+        "public_key": 1810,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "hqc-v4-configuration-54",
+      "correctness": {
+        "claim": {
+          "argument": "Weights 11..66 meet 2^-128 in the documented Model-1 calculation with finite-word sampling adjustment, subject to the finite-expansion and joint-decoder-tail premises. Tests do not establish these premises.",
+          "failure_bound": "2^-128",
+          "kind": "conditional-model",
+          "scope": "Fresh honest exchanges under exact arithmetic and faithful implementation. Probabilistic statements bound the joint completed-disagreement event when resource aborts are possible; they are not automatically failure bounds conditioned on completion."
+        },
+        "status": "candidate-claim-under-explicit-premises; admission pending"
+      },
+      "id": "1fa42a49b8de33e8ca3bf0fdddb253f1ee2fecaae1942c0b82b29424eeb14595",
+      "parameters": {
+        "code_length": 14976,
+        "encryption_weight": 62,
+        "error_weight": 62,
+        "n": 15013,
+        "rm_length": 384,
+        "rm_repetitions": 3,
+        "rs_delta": 13,
+        "rs_dimension": 13,
+        "rs_length": 39,
+        "secret_weight": 54
+      },
+      "private_key_representation": "The 32-byte KEM master seed. Decapsulation regenerates the PKE keypair and rejection value from that seed on every call; no expanded private key or per-key cache is retained.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact ring and concatenated-code tuple compiled into this implementation. Software distribution and parameter negotiation are outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified serialization lengths; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 3765,
+        "private_key": 32,
+        "public_key": 1909,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "hqc-v4-configuration-55",
+      "correctness": {
+        "claim": {
+          "argument": "Weights 11..66 meet 2^-128 in the documented Model-1 calculation with finite-word sampling adjustment, subject to the finite-expansion and joint-decoder-tail premises. Tests do not establish these premises.",
+          "failure_bound": "2^-128",
+          "kind": "conditional-model",
+          "scope": "Fresh honest exchanges under exact arithmetic and faithful implementation. Probabilistic statements bound the joint completed-disagreement event when resource aborts are possible; they are not automatically failure bounds conditioned on completion."
+        },
+        "status": "candidate-claim-under-explicit-premises; admission pending"
+      },
+      "id": "18a76008a923d420e97a72e3b7dccba1c1d07f8780a9d9570da973fb47e391c3",
+      "parameters": {
+        "code_length": 15360,
+        "encryption_weight": 63,
+        "error_weight": 63,
+        "n": 15373,
+        "rm_length": 384,
+        "rm_repetitions": 3,
+        "rs_delta": 13,
+        "rs_dimension": 14,
+        "rs_length": 40,
+        "secret_weight": 55
+      },
+      "private_key_representation": "The 32-byte KEM master seed. Decapsulation regenerates the PKE keypair and rejection value from that seed on every call; no expanded private key or per-key cache is retained.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact ring and concatenated-code tuple compiled into this implementation. Software distribution and parameter negotiation are outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified serialization lengths; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 3858,
+        "private_key": 32,
+        "public_key": 1954,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "hqc-v4-configuration-56",
+      "correctness": {
+        "claim": {
+          "argument": "Weights 11..66 meet 2^-128 in the documented Model-1 calculation with finite-word sampling adjustment, subject to the finite-expansion and joint-decoder-tail premises. Tests do not establish these premises.",
+          "failure_bound": "2^-128",
+          "kind": "conditional-model",
+          "scope": "Fresh honest exchanges under exact arithmetic and faithful implementation. Probabilistic statements bound the joint completed-disagreement event when resource aborts are possible; they are not automatically failure bounds conditioned on completion."
+        },
+        "status": "candidate-claim-under-explicit-premises; admission pending"
+      },
+      "id": "223387726c00c98b856833e6969ff6d68e7e3b61eee4b450eadf0f9b2e9493ec",
+      "parameters": {
+        "code_length": 15360,
+        "encryption_weight": 64,
+        "error_weight": 64,
+        "n": 15373,
+        "rm_length": 384,
+        "rm_repetitions": 3,
+        "rs_delta": 13,
+        "rs_dimension": 14,
+        "rs_length": 40,
+        "secret_weight": 56
+      },
+      "private_key_representation": "The 32-byte KEM master seed. Decapsulation regenerates the PKE keypair and rejection value from that seed on every call; no expanded private key or per-key cache is retained.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact ring and concatenated-code tuple compiled into this implementation. Software distribution and parameter negotiation are outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified serialization lengths; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 3858,
+        "private_key": 32,
+        "public_key": 1954,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "hqc-v4-configuration-57",
+      "correctness": {
+        "claim": {
+          "argument": "Weights 11..66 meet 2^-128 in the documented Model-1 calculation with finite-word sampling adjustment, subject to the finite-expansion and joint-decoder-tail premises. Tests do not establish these premises.",
+          "failure_bound": "2^-128",
+          "kind": "conditional-model",
+          "scope": "Fresh honest exchanges under exact arithmetic and faithful implementation. Probabilistic statements bound the joint completed-disagreement event when resource aborts are possible; they are not automatically failure bounds conditioned on completion."
+        },
+        "status": "candidate-claim-under-explicit-premises; admission pending"
+      },
+      "id": "5c2049e8ffc40bc7dad7cd73273b6483b12276e088668701bb5b3769407eaa7a",
+      "parameters": {
+        "code_length": 15360,
+        "encryption_weight": 65,
+        "error_weight": 65,
+        "n": 15373,
+        "rm_length": 384,
+        "rm_repetitions": 3,
+        "rs_delta": 13,
+        "rs_dimension": 14,
+        "rs_length": 40,
+        "secret_weight": 57
+      },
+      "private_key_representation": "The 32-byte KEM master seed. Decapsulation regenerates the PKE keypair and rejection value from that seed on every call; no expanded private key or per-key cache is retained.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact ring and concatenated-code tuple compiled into this implementation. Software distribution and parameter negotiation are outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified serialization lengths; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 3858,
+        "private_key": 32,
+        "public_key": 1954,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "hqc-v4-configuration-58",
+      "correctness": {
+        "claim": {
+          "argument": "Weights 11..66 meet 2^-128 in the documented Model-1 calculation with finite-word sampling adjustment, subject to the finite-expansion and joint-decoder-tail premises. Tests do not establish these premises.",
+          "failure_bound": "2^-128",
+          "kind": "conditional-model",
+          "scope": "Fresh honest exchanges under exact arithmetic and faithful implementation. Probabilistic statements bound the joint completed-disagreement event when resource aborts are possible; they are not automatically failure bounds conditioned on completion."
+        },
+        "status": "candidate-claim-under-explicit-premises; admission pending"
+      },
+      "id": "0ac2df423ec085fa448e9745e1f764b1e0ad0b6ab0d7419028e16858da4fc50c",
+      "parameters": {
+        "code_length": 15360,
+        "encryption_weight": 66,
+        "error_weight": 66,
+        "n": 15373,
+        "rm_length": 384,
+        "rm_repetitions": 3,
+        "rs_delta": 13,
+        "rs_dimension": 14,
+        "rs_length": 40,
+        "secret_weight": 58
+      },
+      "private_key_representation": "The 32-byte KEM master seed. Decapsulation regenerates the PKE keypair and rejection value from that seed on every call; no expanded private key or per-key cache is retained.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact ring and concatenated-code tuple compiled into this implementation. Software distribution and parameter negotiation are outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified serialization lengths; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 3858,
+        "private_key": 32,
+        "public_key": 1954,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "hqc-v4-configuration-59",
+      "correctness": {
+        "claim": {
+          "argument": "Weights 11..66 meet 2^-128 in the documented Model-1 calculation with finite-word sampling adjustment, subject to the finite-expansion and joint-decoder-tail premises. Tests do not establish these premises.",
+          "failure_bound": "2^-128",
+          "kind": "conditional-model",
+          "scope": "Fresh honest exchanges under exact arithmetic and faithful implementation. Probabilistic statements bound the joint completed-disagreement event when resource aborts are possible; they are not automatically failure bounds conditioned on completion."
+        },
+        "status": "candidate-claim-under-explicit-premises; admission pending"
+      },
+      "id": "e7c0bc687d3052eae6c8b5c0f587dd0891722f5243a4a75cf884e4afa8a00e34",
+      "parameters": {
+        "code_length": 16512,
+        "encryption_weight": 67,
+        "error_weight": 67,
+        "n": 16547,
+        "rm_length": 384,
+        "rm_repetitions": 3,
+        "rs_delta": 14,
+        "rs_dimension": 15,
+        "rs_length": 43,
+        "secret_weight": 59
+      },
+      "private_key_representation": "The 32-byte KEM master seed. Decapsulation regenerates the PKE keypair and rejection value from that seed on every call; no expanded private key or per-key cache is retained.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact ring and concatenated-code tuple compiled into this implementation. Software distribution and parameter negotiation are outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified serialization lengths; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 4149,
+        "private_key": 32,
+        "public_key": 2101,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "hqc-v4-configuration-60",
+      "correctness": {
+        "claim": {
+          "argument": "Weights 11..66 meet 2^-128 in the documented Model-1 calculation with finite-word sampling adjustment, subject to the finite-expansion and joint-decoder-tail premises. Tests do not establish these premises.",
+          "failure_bound": "2^-128",
+          "kind": "conditional-model",
+          "scope": "Fresh honest exchanges under exact arithmetic and faithful implementation. Probabilistic statements bound the joint completed-disagreement event when resource aborts are possible; they are not automatically failure bounds conditioned on completion."
+        },
+        "status": "candidate-claim-under-explicit-premises; admission pending"
+      },
+      "id": "afb858af6bf3ff632048a063571221234dc6b7b6f3b77665e015005ce6ee3647",
+      "parameters": {
+        "code_length": 16512,
+        "encryption_weight": 69,
+        "error_weight": 69,
+        "n": 16547,
+        "rm_length": 384,
+        "rm_repetitions": 3,
+        "rs_delta": 14,
+        "rs_dimension": 15,
+        "rs_length": 43,
+        "secret_weight": 60
+      },
+      "private_key_representation": "The 32-byte KEM master seed. Decapsulation regenerates the PKE keypair and rejection value from that seed on every call; no expanded private key or per-key cache is retained.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact ring and concatenated-code tuple compiled into this implementation. Software distribution and parameter negotiation are outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified serialization lengths; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 4149,
+        "private_key": 32,
+        "public_key": 2101,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "hqc-v4-configuration-61",
+      "correctness": {
+        "claim": {
+          "argument": "Weights 11..66 meet 2^-128 in the documented Model-1 calculation with finite-word sampling adjustment, subject to the finite-expansion and joint-decoder-tail premises. Tests do not establish these premises.",
+          "failure_bound": "2^-128",
+          "kind": "conditional-model",
+          "scope": "Fresh honest exchanges under exact arithmetic and faithful implementation. Probabilistic statements bound the joint completed-disagreement event when resource aborts are possible; they are not automatically failure bounds conditioned on completion."
+        },
+        "status": "candidate-claim-under-explicit-premises; admission pending"
+      },
+      "id": "f02bc0b7028b0c8e4a8683e78d9107fba73767a93f2ba7bb6b7f0066b66d29aa",
+      "parameters": {
+        "code_length": 16512,
+        "encryption_weight": 70,
+        "error_weight": 70,
+        "n": 16547,
+        "rm_length": 384,
+        "rm_repetitions": 3,
+        "rs_delta": 14,
+        "rs_dimension": 15,
+        "rs_length": 43,
+        "secret_weight": 61
+      },
+      "private_key_representation": "The 32-byte KEM master seed. Decapsulation regenerates the PKE keypair and rejection value from that seed on every call; no expanded private key or per-key cache is retained.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact ring and concatenated-code tuple compiled into this implementation. Software distribution and parameter negotiation are outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified serialization lengths; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 4149,
+        "private_key": 32,
+        "public_key": 2101,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "hqc-v4-configuration-62",
+      "correctness": {
+        "claim": {
+          "argument": "Weights 11..66 meet 2^-128 in the documented Model-1 calculation with finite-word sampling adjustment, subject to the finite-expansion and joint-decoder-tail premises. Tests do not establish these premises.",
+          "failure_bound": "2^-128",
+          "kind": "conditional-model",
+          "scope": "Fresh honest exchanges under exact arithmetic and faithful implementation. Probabilistic statements bound the joint completed-disagreement event when resource aborts are possible; they are not automatically failure bounds conditioned on completion."
+        },
+        "status": "candidate-claim-under-explicit-premises; admission pending"
+      },
+      "id": "bfc99e956542dead12bc28c53f469e0ecd41842de367a88fb3f31370f656940a",
+      "parameters": {
+        "code_length": 16512,
+        "encryption_weight": 71,
+        "error_weight": 71,
+        "n": 16547,
+        "rm_length": 384,
+        "rm_repetitions": 3,
+        "rs_delta": 14,
+        "rs_dimension": 15,
+        "rs_length": 43,
+        "secret_weight": 62
+      },
+      "private_key_representation": "The 32-byte KEM master seed. Decapsulation regenerates the PKE keypair and rejection value from that seed on every call; no expanded private key or per-key cache is retained.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact ring and concatenated-code tuple compiled into this implementation. Software distribution and parameter negotiation are outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified serialization lengths; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 4149,
+        "private_key": 32,
+        "public_key": 2101,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "hqc-v4-configuration-63",
+      "correctness": {
+        "claim": {
+          "argument": "Weights 11..66 meet 2^-128 in the documented Model-1 calculation with finite-word sampling adjustment, subject to the finite-expansion and joint-decoder-tail premises. Tests do not establish these premises.",
+          "failure_bound": "2^-128",
+          "kind": "conditional-model",
+          "scope": "Fresh honest exchanges under exact arithmetic and faithful implementation. Probabilistic statements bound the joint completed-disagreement event when resource aborts are possible; they are not automatically failure bounds conditioned on completion."
+        },
+        "status": "candidate-claim-under-explicit-premises; admission pending"
+      },
+      "id": "ecf1e12a093e3c3628bdf56c2bf45aa448e09e9c05e0e34387e804da89c52867",
+      "parameters": {
+        "code_length": 17664,
+        "encryption_weight": 72,
+        "error_weight": 72,
+        "n": 17669,
+        "rm_length": 384,
+        "rm_repetitions": 3,
+        "rs_delta": 15,
+        "rs_dimension": 16,
+        "rs_length": 46,
+        "secret_weight": 63
+      },
+      "private_key_representation": "The 32-byte KEM master seed. Decapsulation regenerates the PKE keypair and rejection value from that seed on every call; no expanded private key or per-key cache is retained.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact ring and concatenated-code tuple compiled into this implementation. Software distribution and parameter negotiation are outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified serialization lengths; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 4433,
+        "private_key": 32,
+        "public_key": 2241,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "hqc-v4-configuration-64",
+      "correctness": {
+        "claim": {
+          "argument": "Weights 11..66 meet 2^-128 in the documented Model-1 calculation with finite-word sampling adjustment, subject to the finite-expansion and joint-decoder-tail premises. Tests do not establish these premises.",
+          "failure_bound": "2^-128",
+          "kind": "conditional-model",
+          "scope": "Fresh honest exchanges under exact arithmetic and faithful implementation. Probabilistic statements bound the joint completed-disagreement event when resource aborts are possible; they are not automatically failure bounds conditioned on completion."
+        },
+        "status": "candidate-claim-under-explicit-premises; admission pending"
+      },
+      "id": "ff06c8667e55aab59b5dcadd4bfb5fb6908c3cd29bb751920c48d887d7a87279",
+      "parameters": {
+        "code_length": 17664,
+        "encryption_weight": 73,
+        "error_weight": 73,
+        "n": 17669,
+        "rm_length": 384,
+        "rm_repetitions": 3,
+        "rs_delta": 15,
+        "rs_dimension": 16,
+        "rs_length": 46,
+        "secret_weight": 64
+      },
+      "private_key_representation": "The 32-byte KEM master seed. Decapsulation regenerates the PKE keypair and rejection value from that seed on every call; no expanded private key or per-key cache is retained.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact ring and concatenated-code tuple compiled into this implementation. Software distribution and parameter negotiation are outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified serialization lengths; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 4433,
+        "private_key": 32,
+        "public_key": 2241,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "hqc-v4-configuration-65",
+      "correctness": {
+        "claim": {
+          "argument": "Weights 11..66 meet 2^-128 in the documented Model-1 calculation with finite-word sampling adjustment, subject to the finite-expansion and joint-decoder-tail premises. Tests do not establish these premises.",
+          "failure_bound": "2^-128",
+          "kind": "conditional-model",
+          "scope": "Fresh honest exchanges under exact arithmetic and faithful implementation. Probabilistic statements bound the joint completed-disagreement event when resource aborts are possible; they are not automatically failure bounds conditioned on completion."
+        },
+        "status": "candidate-claim-under-explicit-premises; admission pending"
+      },
+      "id": "c34240e8a4f287cfad67f2eac1903381127906077283b1cf9582a66b67f0b8e2",
+      "parameters": {
+        "code_length": 17664,
+        "encryption_weight": 74,
+        "error_weight": 74,
+        "n": 17669,
+        "rm_length": 384,
+        "rm_repetitions": 3,
+        "rs_delta": 15,
+        "rs_dimension": 16,
+        "rs_length": 46,
+        "secret_weight": 65
+      },
+      "private_key_representation": "The 32-byte KEM master seed. Decapsulation regenerates the PKE keypair and rejection value from that seed on every call; no expanded private key or per-key cache is retained.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact ring and concatenated-code tuple compiled into this implementation. Software distribution and parameter negotiation are outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified serialization lengths; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 4433,
+        "private_key": 32,
+        "public_key": 2241,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "hqc-v4-configuration-66",
+      "correctness": {
+        "claim": {
+          "argument": "Weights 11..66 meet 2^-128 in the documented Model-1 calculation with finite-word sampling adjustment, subject to the finite-expansion and joint-decoder-tail premises. Tests do not establish these premises.",
+          "failure_bound": "2^-128",
+          "kind": "conditional-model",
+          "scope": "Fresh honest exchanges under exact arithmetic and faithful implementation. Probabilistic statements bound the joint completed-disagreement event when resource aborts are possible; they are not automatically failure bounds conditioned on completion."
+        },
+        "status": "candidate-claim-under-explicit-premises; admission pending"
+      },
+      "id": "d0ceef548a477d77c0c6c1b6770759ded44d3b2ed673acf3a329f6257ff478b5",
+      "parameters": {
+        "code_length": 17664,
+        "encryption_weight": 75,
+        "error_weight": 75,
+        "n": 17669,
+        "rm_length": 384,
+        "rm_repetitions": 3,
+        "rs_delta": 15,
+        "rs_dimension": 16,
+        "rs_length": 46,
+        "secret_weight": 66
+      },
+      "private_key_representation": "The 32-byte KEM master seed. Decapsulation regenerates the PKE keypair and rejection value from that seed on every call; no expanded private key or per-key cache is retained.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact ring and concatenated-code tuple compiled into this implementation. Software distribution and parameter negotiation are outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified serialization lengths; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 4433,
+        "private_key": 32,
+        "public_key": 2241,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "hqc-v4-configuration-67",
+      "correctness": {
+        "claim": {
+          "argument": "For w=67, published HQC v5.1 Model 2 reports about 2^-127.9. This is not a lower bound on actual failure. That analysis is not independently reproduced here, and no exact-spec correctness exception has been granted.",
+          "failure_bound": "approximately 2^-127.9 under published Model 2; exception pending",
+          "kind": "conditional-model",
+          "scope": "Fresh honest exchanges under exact arithmetic and faithful implementation. Probabilistic statements bound the joint completed-disagreement event when resource aborts are possible; they are not automatically failure bounds conditioned on completion."
+        },
+        "status": "candidate-claim-under-explicit-premises; admission pending"
+      },
+      "id": "4db915bbc204aef3b980a48ce3f48b56913ff80685f6d0a7c23d408bf72f16b5",
+      "parameters": {
+        "code_length": 17664,
+        "encryption_weight": 76,
+        "error_weight": 76,
+        "n": 17669,
+        "rm_length": 384,
+        "rm_repetitions": 3,
+        "rs_delta": 15,
+        "rs_dimension": 16,
+        "rs_length": 46,
+        "secret_weight": 67
+      },
+      "private_key_representation": "The 32-byte KEM master seed. Decapsulation regenerates the PKE keypair and rejection value from that seed on every call; no expanded private key or per-key cache is retained.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact ring and concatenated-code tuple compiled into this implementation. Software distribution and parameter negotiation are outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified serialization lengths; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 4433,
+        "private_key": 32,
+        "public_key": 2241,
+        "shared_secret": 32
+      }
+    }
+  ],
+  "format": "crucible-construction-v1",
+  "parameter_domain": {
+    "kind": "enumerated",
+    "meaning": "67 exact candidate tuples; enumeration and implementation selection are separate from scientific admission."
+  },
+  "release": "staged-v51-research-v4",
+  "scheme": "hqc",
+  "specification_method": "file-sha256",
+  "specification_sha256": "8e9d605be03ef6b3a8c2caa60a25cd994ad6d65b7a3d0f9cdc486f5b7a2969ea",
+  "specification_source": "specification.json"
+}

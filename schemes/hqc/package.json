@@ -11,6 +11,12 @@
       "id": "20250822-oqs016-v1",
       "kind": "published-reference",
       "module": "crucible.pq_hqc"
+    },
+    {
+      "configuration_count": 67,
+      "id": "staged-v51-research-v4",
+      "kind": "research-candidate",
+      "module": "crucible_schemes.hqc_staged"
     }
   ],
   "current_research": "modeled-research-v3",

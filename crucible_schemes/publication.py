@@ -25,7 +25,8 @@ SHARED_PREFIXES = ("crucible_schemes/", "evaluation/kemkit/", "evaluation/protoc
 SHARED_FILES = {".github/workflows/publish-resources.yml", "scripts/evaluate_on_ci.py", "scripts/publish_resources.py",
                 "scripts/prepare_shared_dependencies.py",
                 "scripts/build_openssl.py", "scripts/build_liboqs.py", "scripts/check_liboqs.py",
-                "scripts/build_frodo_research.py", "scripts/build_code_research.py", "scripts/build_sntrup_research.py"}
+                "scripts/build_frodo_research.py", "scripts/build_code_research.py", "scripts/build_sntrup_research.py",
+                "scripts/build_hqc_staged.py", "scripts/prepare_hqc_source.py", "upstream/hqc-v51/sources.json"}
 
 
 def registry(root=c.ROOT):
