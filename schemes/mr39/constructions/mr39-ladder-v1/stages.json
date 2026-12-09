@@ -1,0 +1,47 @@
+{
+  "description": "Reviewed candidate dimensions in increasing order. Concrete security is unestimated.",
+  "format": "crucible-route-v1",
+  "id": "default",
+  "stages": [
+    {
+      "configuration": "bcc4aef7fed26c19e661261d34006df853942bb3f57e3cb287d98106b965ae24",
+      "stage": 1
+    },
+    {
+      "configuration": "2c7af5e5e8a24be06d1e0805c1016fbd36c08b5aef8b6b3794260a9a49facae9",
+      "stage": 2
+    },
+    {
+      "configuration": "0a6be2cd6b185572c9cc46eb0d746cb443ccf72d42b49f308d8ec236caed88ae",
+      "stage": 3
+    },
+    {
+      "configuration": "9c41ec2ee6f280345c1ad42d4ec0ca59ec5830d2358e2b3866d4d45605ae06a3",
+      "stage": 4
+    },
+    {
+      "configuration": "41766eaac900c5e202071ce0020735a7886c7b371b1dd1d7860437ffda9f8721",
+      "stage": 5
+    },
+    {
+      "configuration": "b6a986895878b42d691412e5adac7af8034aa467d68e3e16a39363057268c26b",
+      "stage": 6
+    },
+    {
+      "configuration": "826509456f1f457e624ca449d1743b971eb25f470773daa5d8a64e652278e781",
+      "stage": 7
+    },
+    {
+      "configuration": "0e497de72a5d95ff68051d90f3bb41cdedbef0e72eece37e9b2d4e0ced0d6d83",
+      "stage": 8
+    },
+    {
+      "configuration": "36307a4e0fb224c25b44ae8f73b608605407ad462e55f60de80e7f6bcb71c56f",
+      "stage": 9
+    },
+    {
+      "configuration": "c160e71d7b24c89d9b00a463e9e97a7e92bb4e6c0f45f3a259b17ae09d910b06",
+      "stage": 10
+    }
+  ]
+}

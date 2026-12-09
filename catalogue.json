@@ -32,6 +32,10 @@
     {
       "id": "classic-mceliece",
       "package": "schemes/classic-mceliece/package.json"
+    },
+    {
+      "id": "mr39",
+      "package": "schemes/mr39/package.json"
     }
   ]
 }

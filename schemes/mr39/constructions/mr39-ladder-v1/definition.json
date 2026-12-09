@@ -1,0 +1,254 @@
+{
+  "configurations": [
+    {
+      "alias": "mr39-m9",
+      "correctness": {
+        "claim": "Honest rank error at most 16. Under independent uniform bits the joint sampling abort probability is below 2^-149.",
+        "status": "revision-4-conditional-bound"
+      },
+      "id": "bcc4aef7fed26c19e661261d34006df853942bb3f57e3cb287d98106b965ae24",
+      "parameters": {
+        "m": 9
+      },
+      "private_key_representation": "Complete MRSK record with 39 k-bit secret rows",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Field, code and wire menu are fixed. The fresh matrix seed travels in the public key.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Revision 4 contiguous bit encodings including 8-byte wire headers",
+      "sizes": {
+        "ciphertext": 389,
+        "private_key": 199,
+        "public_key": 245,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "mr39-m11",
+      "correctness": {
+        "claim": "Honest rank error at most 16. Under independent uniform bits the joint sampling abort probability is below 2^-149.",
+        "status": "revision-4-conditional-bound"
+      },
+      "id": "2c7af5e5e8a24be06d1e0805c1016fbd36c08b5aef8b6b3794260a9a49facae9",
+      "parameters": {
+        "m": 11
+      },
+      "private_key_representation": "Complete MRSK record with 39 k-bit secret rows",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Field, code and wire menu are fixed. The fresh matrix seed travels in the public key.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Revision 4 contiguous bit encodings including 8-byte wire headers",
+      "sizes": {
+        "ciphertext": 486,
+        "private_key": 296,
+        "public_key": 343,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "mr39-m14",
+      "correctness": {
+        "claim": "Honest rank error at most 16. Under independent uniform bits the joint sampling abort probability is below 2^-149.",
+        "status": "revision-4-conditional-bound"
+      },
+      "id": "0a6be2cd6b185572c9cc46eb0d746cb443ccf72d42b49f308d8ec236caed88ae",
+      "parameters": {
+        "m": 14
+      },
+      "private_key_representation": "Complete MRSK record with 39 k-bit secret rows",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Field, code and wire menu are fixed. The fresh matrix seed travels in the public key.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Revision 4 contiguous bit encodings including 8-byte wire headers",
+      "sizes": {
+        "ciphertext": 662,
+        "private_key": 472,
+        "public_key": 533,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "mr39-m18",
+      "correctness": {
+        "claim": "Honest rank error at most 16. Under independent uniform bits the joint sampling abort probability is below 2^-149.",
+        "status": "revision-4-conditional-bound"
+      },
+      "id": "9c41ec2ee6f280345c1ad42d4ec0ca59ec5830d2358e2b3866d4d45605ae06a3",
+      "parameters": {
+        "m": 18
+      },
+      "private_key_representation": "Complete MRSK record with 39 k-bit secret rows",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Field, code and wire menu are fixed. The fresh matrix seed travels in the public key.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Revision 4 contiguous bit encodings including 8-byte wire headers",
+      "sizes": {
+        "ciphertext": 969,
+        "private_key": 779,
+        "public_key": 850,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "mr39-m23",
+      "correctness": {
+        "claim": "Honest rank error at most 16. Under independent uniform bits the joint sampling abort probability is below 2^-149.",
+        "status": "revision-4-conditional-bound"
+      },
+      "id": "41766eaac900c5e202071ce0020735a7886c7b371b1dd1d7860437ffda9f8721",
+      "parameters": {
+        "m": 23
+      },
+      "private_key_representation": "Complete MRSK record with 39 k-bit secret rows",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Field, code and wire menu are fixed. The fresh matrix seed travels in the public key.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Revision 4 contiguous bit encodings including 8-byte wire headers",
+      "sizes": {
+        "ciphertext": 1456,
+        "private_key": 1266,
+        "public_key": 1362,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "mr39-m30",
+      "correctness": {
+        "claim": "Honest rank error at most 16. Under independent uniform bits the joint sampling abort probability is below 2^-149.",
+        "status": "revision-4-conditional-bound"
+      },
+      "id": "b6a986895878b42d691412e5adac7af8034aa467d68e3e16a39363057268c26b",
+      "parameters": {
+        "m": 30
+      },
+      "private_key_representation": "Complete MRSK record with 39 k-bit secret rows",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Field, code and wire menu are fixed. The fresh matrix seed travels in the public key.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Revision 4 contiguous bit encodings including 8-byte wire headers",
+      "sizes": {
+        "ciphertext": 2339,
+        "private_key": 2149,
+        "public_key": 2288,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "mr39-m39",
+      "correctness": {
+        "claim": "Honest rank error at most 16. Under independent uniform bits the joint sampling abort probability is below 2^-149.",
+        "status": "revision-4-conditional-bound"
+      },
+      "id": "826509456f1f457e624ca449d1743b971eb25f470773daa5d8a64e652278e781",
+      "parameters": {
+        "m": 39
+      },
+      "private_key_representation": "Complete MRSK record with 39 k-bit secret rows",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Field, code and wire menu are fixed. The fresh matrix seed travels in the public key.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Revision 4 contiguous bit encodings including 8-byte wire headers",
+      "sizes": {
+        "ciphertext": 3816,
+        "private_key": 3626,
+        "public_key": 3838,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "mr39-m50",
+      "correctness": {
+        "claim": "Honest rank error at most 16. Under independent uniform bits the joint sampling abort probability is below 2^-149.",
+        "status": "revision-4-conditional-bound"
+      },
+      "id": "0e497de72a5d95ff68051d90f3bb41cdedbef0e72eece37e9b2d4e0ced0d6d83",
+      "parameters": {
+        "m": 50
+      },
+      "private_key_representation": "Complete MRSK record with 39 k-bit secret rows",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Field, code and wire menu are fixed. The fresh matrix seed travels in the public key.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Revision 4 contiguous bit encodings including 8-byte wire headers",
+      "sizes": {
+        "ciphertext": 6141,
+        "private_key": 5951,
+        "public_key": 6285,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "mr39-m64",
+      "correctness": {
+        "claim": "Honest rank error at most 16. Under independent uniform bits the joint sampling abort probability is below 2^-149.",
+        "status": "revision-4-conditional-bound"
+      },
+      "id": "36307a4e0fb224c25b44ae8f73b608605407ad462e55f60de80e7f6bcb71c56f",
+      "parameters": {
+        "m": 64
+      },
+      "private_key_representation": "Complete MRSK record with 39 k-bit secret rows",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Field, code and wire menu are fixed. The fresh matrix seed travels in the public key.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Revision 4 contiguous bit encodings including 8-byte wire headers",
+      "sizes": {
+        "ciphertext": 9939,
+        "private_key": 9749,
+        "public_key": 10268,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "mr39-m81",
+      "correctness": {
+        "claim": "Honest rank error at most 16. Under independent uniform bits the joint sampling abort probability is below 2^-149.",
+        "status": "revision-4-conditional-bound"
+      },
+      "id": "c160e71d7b24c89d9b00a463e9e97a7e92bb4e6c0f45f3a259b17ae09d910b06",
+      "parameters": {
+        "m": 81
+      },
+      "private_key_representation": "Complete MRSK record with 39 k-bit secret rows",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Field, code and wire menu are fixed. The fresh matrix seed travels in the public key.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Revision 4 contiguous bit encodings including 8-byte wire headers",
+      "sizes": {
+        "ciphertext": 15803,
+        "private_key": 15613,
+        "public_key": 16420,
+        "shared_secret": 32
+      }
+    }
+  ],
+  "format": "crucible-construction-v1",
+  "parameter_domain": {
+    "kind": "enumerated",
+    "meaning": "Ten seeded profiles specified by MR39 revision 4. The matrix side length determines the entire parameter tuple."
+  },
+  "release": "mr39-ladder-v1",
+  "scheme": "mr39",
+  "specification_method": "file-sha256",
+  "specification_sha256": "22af38090a81dfd1271a13f48c2b06ccd45298d2920242b098fbb2d73259d217",
+  "specification_source": "specification.txt"
+}

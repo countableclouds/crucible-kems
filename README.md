@@ -14,7 +14,7 @@ production readiness.
 
 | What would you like to do? | Start here |
 |---|---|
-| Understand the implementations | [The eight scheme families](docs/IMPLEMENTATION-CHOICES.md), with standards, research variants and known gaps |
+| Understand the implementations | [The scheme families](docs/IMPLEMENTATION-CHOICES.md), with standards, research variants and known gaps |
 | Measure one parameter choice | [Build, run and generate graphs](docs/WORKFLOW.md#one-configuration-on-your-computer) on your own computer |
 | Improve or add code | [Contributing](CONTRIBUTING.md): implementation improvements can start with a PR; new scientific proposals use Crucible's review process |
 
@@ -80,8 +80,8 @@ for claimed gains. Practical improvements should justify their maintenance cost.
 
 See [contributing](CONTRIBUTING.md) and [the documentation index](docs/README.md).
 The catalogue covers finite-field
-DH, RSA, elliptic-curve DH, ML-KEM, FrodoKEM, Streamlined NTRU Prime, HQC and Classic
-McEliece, with separately identified published and research constructions.
+DH, RSA, elliptic-curve DH, ML-KEM, FrodoKEM, Streamlined NTRU Prime, HQC, Classic
+McEliece and MR39, with separately identified published and research constructions.
 
 Run the source checks with the documented Clang toolchain and Node.js installed:
 

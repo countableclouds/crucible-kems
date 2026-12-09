@@ -1,0 +1,11 @@
+{
+  "default": "native-v1",
+  "format": "crucible-implementation-registry-v1",
+  "implementations": [
+    {
+      "id": "native-v1",
+      "manifest": "implementations/native-v1.json",
+      "sha256": "2024170ec1713da15c8e53cf8ba8289cd4da409da7affd3a1b2a7d36b6e70e5f"
+    }
+  ]
+}

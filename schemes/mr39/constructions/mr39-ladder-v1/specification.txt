@@ -1,0 +1,52 @@
+MinRank shared-support KEM (MR39), seeded construction, revision 4
+Crucible notebook ef21a064-86f9-4105-873b-38e2dc921c2b
+Revision content SHA-256 53453926a25edf75c1c28678487ff5a7b4d04c6f759ba789805c8dbc3df2e367
+https://crucible.fail/#notebook?note=ef21a064-86f9-4105-873b-38e2dc921c2b&revision=4&sha256=53453926a25edf75c1c28678487ff5a7b4d04c6f759ba789805c8dbc3df2e367
+
+The dimension m selects all parameters. In increasing order the dimensions are
+9,11,14,18,23,30,39,50,64,81. Their per-step basis draw limits are respectively
+26,20,15,11,8,6,5,4,3,2. Set k=floor(3201 m² / 6561) and h=m²-k.
+The wire identifier is 1000+m except at m=81, whose only identifier is 2.
+All matrices below are binary. Vectorize m by m products row first, column
+zero first. Basis sampling accepts ordered independent m-bit vectors from
+independent uniform draws. Each of four steps has its own draw limit. Exhaustion
+aborts the operation immediately. There is no automatic retry.
+
+Key generation draws a 32-byte seed, then a common four-column basis B,
+then 39 independent four-row bases R_j in order. Stack vec(B R_j) as E.
+Split E after column k into S and E1. Set T = S A + E1. Expand the k by h
+matrix A with SHAKE256 on the ASCII domain including its terminating zero,
+the LE32 wire identifier and the seed. The domain is CRUCIBLE-MR39-A-v1
+for m=81 and CRUCIBLE-MR39-A-v2 for all other m. Take the first k*h bits,
+low bits first in each byte and contiguous across rows.
+
+Encapsulation draws the common row basis D, then 273 uniform message bits,
+then 39 column bases C_i in order. Stack vec(C_i D) as F = [F0 | F1].
+Read the message in seven consecutive 39-bit field elements a_j. The
+field modulus is X^39+X^4+1. Evaluate sum a_j Z^(2^j) at Z=X^i for
+i=0..38 to form G. Return U=F0+F1 A^T and V=G+F1 T^T. The shared
+secret is the low 256 message bits packed into 32 bytes.
+
+Decapsulation computes W=V+U S^T and decodes the [39,7] Gabidulin word.
+Interpolate Q(X^i)=Lambda(W_i) with q-degree Q<23 and monic Lambda of
+q-degree 16. Eliminate in increasing column order with the first available
+pivot row and free variables zero. Recover the seven coefficients by
+descending left division of Q by Lambda under composition. Reject an
+inconsistent system, a nonzero remainder or re-encoding at binary rank
+distance above 16. Extract the same first 32 packed bytes.
+
+All records start with four ASCII tag bytes and the LE32 wire identifier.
+MRPK appends the seed and 39 h-bit rows of T. MRSK appends 39 k-bit rows
+of S. MRCT appends 39 rows of k U bits followed by 39 V bits. Fields
+and rows abut without alignment. Bit i goes into bit i mod 8 of byte
+floor(i/8). Reject an incorrect tag, length, identifier, mismatched
+configuration or nonzero unused high bits. A canonical, decodable record
+can yield a key even when it was not honestly generated.
+
+The reviewed single-instance passive claim assumes decisional shared-support
+syndrome hardness and models seeded expansion as a classical random oracle.
+Concrete hardness is unestimated. The rank of F E^T is at most 4*4. Every
+completed honest exchange therefore decodes under exact arithmetic. Under
+independent uniform coins, the probability of a sampling abort in a fresh
+key generation and encapsulation is at most 80 sum_{j=0}^3 2^(-cap*(m-j)),
+strictly below 2^-149 throughout the menu.

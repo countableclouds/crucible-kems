@@ -92,7 +92,7 @@ def main():
             supporting_evidence[receipt.name]=receipt
             print(str(mismatch)+"; rebuilding from pinned source on this runner.",flush=True)
         finally:save_timings()
-    if kind in ("dhkem-x25519","ec-research","module-research","rsa-research","dh-research") or native_sntrup:
+    if required == "openssl":
         if restored:openssl=restored/"artifact.json"
         else:
             archive=download("openssl","https://github.com/openssl/openssl/releases/download/openssl-3.6.3/openssl-3.6.3.tar.gz")
