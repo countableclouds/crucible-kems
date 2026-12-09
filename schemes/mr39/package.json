@@ -1,0 +1,13 @@
+{
+  "constructions": [
+    {
+      "configuration_count": 10,
+      "id": "mr39-ladder-v1",
+      "kind": "research"
+    }
+  ],
+  "current_research": "mr39-ladder-v1",
+  "format": "crucible-scheme-family-v1",
+  "id": "mr39",
+  "name": "MinRank (MR39)"
+}

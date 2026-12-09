@@ -1,0 +1,33 @@
+{
+  "backend": {
+    "adapter": "implementations/mr39_adapter.c",
+    "dependency": "OpenSSL 3 libcrypto for SHAKE256 and the native random generator",
+    "kind": "native",
+    "label": "Variable-time MR39 native implementation, revision 4 wire format",
+    "sources": [
+      "implementations/mr39_gabidulin.c",
+      "implementations/mr39_gabidulin.h"
+    ],
+    "status": "native-adapter"
+  },
+  "configurations": null,
+  "format": "crucible-implementation-v1",
+  "id": "native-v1",
+  "release": "mr39-ladder-v1",
+  "scheme": "mr39",
+  "source_inventory": [
+    {
+      "path": "implementations/mr39_adapter.c",
+      "sha256": "d1770c96ff7d300adac2418a64c4614aad7fa9c7187b2e77f9aec8d30bfe42df"
+    },
+    {
+      "path": "implementations/mr39_gabidulin.c",
+      "sha256": "7894438c6ce277f86810e74d829a89dbbfdafe09b399828087d413625ae05a5b"
+    },
+    {
+      "path": "implementations/mr39_gabidulin.h",
+      "sha256": "9520b100522ee4066ddcd2a000c08f2b7a164c7722b120584aac0f7af7d222bd"
+    }
+  ],
+  "specification_sha256": "22af38090a81dfd1271a13f48c2b06ccd45298d2920242b098fbb2d73259d217"
+}
