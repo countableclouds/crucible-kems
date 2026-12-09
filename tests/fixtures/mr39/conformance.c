@@ -87,10 +87,10 @@ int main(void) {
             b[n]=saved; memcpy(saved.data,head,8); saved.data[saved.length-1]=last;
         }
         force_zero=1; counter=0;
-        CHECK(ce_encapsulate(state,input(*pk),ct,key)==5);
+        CHECK(ce_encapsulate(state,input(*pk),ct,key)==CE_ERROR);
         CHECK(counter==cap[i] && !ct->length && !key->length);
         counter=0;
-        CHECK(ce_keygen(state,pk,sk)==5);
+        CHECK(ce_keygen(state,pk,sk)==CE_ERROR);
         CHECK(counter==cap[i]+1 && !pk->length && !sk->length);
         force_zero=0;
         ce_close(state);

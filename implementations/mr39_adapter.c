@@ -6,7 +6,7 @@
 #include <openssl/rand.h>
 #include <stdlib.h>
 
-enum { RANK = 4, MAX_M = 81, MAX_K = 3201, MAX_H = 3360, SAMPLING_ABORT = 5 };
+enum { RANK = 4, MAX_M = 81, MAX_K = 3201, MAX_H = 3360 };
 #define BYTES(bits) (((bits) + 7) / 8)
 typedef struct {
     unsigned m, k, h, id, cap;
@@ -101,7 +101,7 @@ static int basis(const Profile *p, Basis out) {
     for (unsigned i = 0; i < RANK; ++i) {
         unsigned attempts = 0, count = 1U << i;
         for (;;) {
-            if (attempts++ == p->cap) return SAMPLING_ABORT;
+            if (attempts++ == p->cap) return CE_ERROR;
             if (RAND_bytes(out[i], (int)width) != 1) return CE_ERROR;
             if (p->m % 8) out[i][width-1] &= (1U << (p->m%8)) - 1;
             unsigned j = 0;
