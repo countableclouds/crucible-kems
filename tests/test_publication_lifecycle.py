@@ -48,7 +48,7 @@ class LifecycleTests(unittest.TestCase):
         self.assertIn('profiles/linux-massif-worker-v2.json',paths)
         old=json.dumps({'bindings':p.registry()}).encode()
         with patch.object(p.subprocess,'check_output',side_effect=['profiles/linux-massif-worker-v2.json\n',old]):
-            self.assertEqual(len(p.changed_jobs('a'*40)),14)
+            self.assertEqual(len(p.changed_jobs('a'*40)),15)
 
     def test_docs_only_source_change_preserves_fingerprints(self):
         another=p.desired(p.source_identity('d'*40,124,1))
@@ -73,7 +73,7 @@ class LifecycleTests(unittest.TestCase):
                 patch.object(cli,'upload_json',side_effect=[self.receipt(),{'accepted':True}]) as send:
             result=cli.plan_jobs(None,self.key,'https://crucible.invalid')
             self.assertEqual(len(result),1)
-            self.assertEqual(len(send.call_args_list[0].args[0]['bindings']),14)
+            self.assertEqual(len(send.call_args_list[0].args[0]['bindings']),15)
             self.assertEqual(send.call_args_list[1].args[0]['phase'],'queued')
         with patch.dict(os.environ,env),patch.object(cli,'github_json',return_value={'object':{'sha':'d'*40}}),\
                 patch.object(cli,'upload_json') as send,self.assertRaises(ValueError):
@@ -206,10 +206,10 @@ class LifecycleTests(unittest.TestCase):
     def test_explicit_all_planner_queues_each_binding_once_after_full_snapshot(self):
         env={'GITHUB_SHA':'a'*40,'GITHUB_RUN_ID':'123','GITHUB_RUN_ATTEMPT':'2'}
         with patch.dict(os.environ,env),patch.object(cli,'github_json',return_value={'object':{'sha':'a'*40}}),\
-                patch.object(cli,'upload_json',side_effect=[self.receipt()]+[{'accepted':True}]*14) as send:
+                patch.object(cli,'upload_json',side_effect=[self.receipt()]+[{'accepted':True}]*15) as send:
             result=cli.plan_jobs(None,'all','https://crucible.invalid')
-        self.assertEqual(len(result),14)
-        self.assertEqual(len(send.call_args_list),15)
+        self.assertEqual(len(result),15)
+        self.assertEqual(len(send.call_args_list),16)
         self.assertEqual(send.call_args_list[0].args[0]['format'],'crucible-resource-desired-v1')
         queued=[call.args[0] for call in send.call_args_list[1:]]
         self.assertEqual({row['scheme_id']+'@'+row['version'] for row in queued},{job['key'] for job in result})
@@ -228,8 +228,8 @@ class LifecycleTests(unittest.TestCase):
                 self.assertEqual(cli.main(),0)
             values=dict(line.split('=',1) for line in output.read_text().splitlines())
         jobs=json.loads(values['matrix'])['include']
-        self.assertEqual(values['count'],'14')
-        self.assertEqual(len(jobs),14)
+        self.assertEqual(values['count'],'15')
+        self.assertEqual(len(jobs),15)
         self.assertEqual({job['key'] for job in jobs},{row['website_scheme']+'@'+row['website_version'] for row in p.registry()})
 
     def test_job_evidence_is_exact_attempt_binding_and_source_not_matrix_aggregate(self):
@@ -401,7 +401,7 @@ class LifecycleTests(unittest.TestCase):
         self.assertEqual(len(rows),1)
         self.assertEqual(rows[0]['shared_dependency'],'')
         rows=cli.plan_jobs(None,'all')
-        self.assertEqual(sum(row['shared_dependency']=='openssl' for row in rows),6)
+        self.assertEqual(sum(row['shared_dependency']=='openssl' for row in rows),7)
         self.assertEqual(sum(row['shared_dependency']=='liboqs' for row in rows),8)
         for filename,jobname in [('publish-resources.yml','measure'),('evaluate.yml','evaluate')]:
             text=(p.c.ROOT/'.github/workflows'/filename).read_text()

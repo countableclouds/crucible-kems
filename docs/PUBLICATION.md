@@ -9,8 +9,8 @@ to its existing website scheme and profiles. It chooses exactly one main
 implementation revision and maps every parameter configuration to a website
 profile. The protocol identity covers parameters, distributions, algorithms,
 encodings and KDF; an implementation improvement cannot quietly rename a different
-protocol as the old one. The first registry connects all 14 existing construction
-releases, covering 395 configurations.
+protocol as the old one. The registry currently connects all 15 registered construction
+releases, covering 405 configurations.
 
 “Approved” here means approved for resource publication by review/merge into the
 trusted repository's `main` branch. It does not certify security, negligible
@@ -73,11 +73,27 @@ The manual workflow can select `scheme@release`, a whole scheme, or the exact
 reserved selector `all` for all approved bindings. Do not leave the input blank
 to request everything: GitHub can substitute the safe default for a blank input.
 Before treating a run as a full catalogue run, check the planner matrix contains
-all 14 approved release bindings (currently 395 configurations).
+all 15 approved release bindings (currently 405 configurations).
 The manual default remains a collection-only DHKEM(X25519) run. Collection-only
 runs measure the requested route without website access. Publishing runs skip
 compatible completed reports and known terminal attempts by default;
 `force=true` overrides that choice without deleting previous outcomes.
+
+MinRank's `mr39@mr39-ladder-v1` binding covers all ten registered dimensions
+(9, 11, 14, 18, 23, 30, 39, 50, 64, 81), with exact website protocol hashes and
+the `native-v1` implementation. After this binding reaches main, the ordinary
+manual cycle is:
+
+```sh
+gh workflow run publish-resources.yml --repo countableclouds/crucible-kems \
+  --ref main -f binding=mr39@mr39-ladder-v1 -f publish=true
+```
+
+This performs real measurements and publishes only after the complete report
+passes audit. The website then reads the report dynamically; it needs no asset
+rebuild to show MinRank's time and memory graphs. Registering the binding does
+not run measurements, invent security estimates, or enable the daily schedule.
+
 The scheduled run selects `all`, publishes after audit, and never forces a rerun.
 Manual and scheduled runs share a concurrency group and do not cancel an active
 measurement. A failed plan cannot start measurements. The summary distinguishes

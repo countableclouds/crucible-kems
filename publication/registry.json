@@ -2100,6 +2100,65 @@
       "scheme": "classic-mceliece",
       "website_scheme": "classic-mceliece",
       "website_version": "20221023-oqs016-v1"
+    },
+    {
+      "scheme": "mr39",
+      "release": "mr39-ladder-v1",
+      "website_scheme": "mr39",
+      "website_version": "mr39-ladder-v1",
+      "implementation": "native-v1",
+      "profiles": [
+        {
+          "profile_id": "mr39-m9",
+          "configuration": "bcc4aef7fed26c19e661261d34006df853942bb3f57e3cb287d98106b965ae24",
+          "protocol_sha256": "6d0538af0e0e3a66a32e33efc723ff7320a91be4e0d973375602c55896f93d93"
+        },
+        {
+          "profile_id": "mr39-m11",
+          "configuration": "2c7af5e5e8a24be06d1e0805c1016fbd36c08b5aef8b6b3794260a9a49facae9",
+          "protocol_sha256": "7df7ebe4e520a7c90eae26c6a5dba9603c874db46e7ef31670c91c2584d49925"
+        },
+        {
+          "profile_id": "mr39-m14",
+          "configuration": "0a6be2cd6b185572c9cc46eb0d746cb443ccf72d42b49f308d8ec236caed88ae",
+          "protocol_sha256": "1e7c43e1a4aeb2519b7ee74bfb1a1258fc32a2905b719ee535c493f7cfdcf688"
+        },
+        {
+          "profile_id": "mr39-m18",
+          "configuration": "9c41ec2ee6f280345c1ad42d4ec0ca59ec5830d2358e2b3866d4d45605ae06a3",
+          "protocol_sha256": "3e400bbb29fbd0df8dca7b1cb64e3f6deecf324b40fe59fe43e20790d2db0377"
+        },
+        {
+          "profile_id": "mr39-m23",
+          "configuration": "41766eaac900c5e202071ce0020735a7886c7b371b1dd1d7860437ffda9f8721",
+          "protocol_sha256": "f985a820405cc56505a6332cc4d9f4a44aeee6762025d2cf34df09a9d83705fc"
+        },
+        {
+          "profile_id": "mr39-m30",
+          "configuration": "b6a986895878b42d691412e5adac7af8034aa467d68e3e16a39363057268c26b",
+          "protocol_sha256": "baf67ffd8427be517f6a26e7976b780cf86e062344c65324458bd830e0bbe15c"
+        },
+        {
+          "profile_id": "mr39-m39",
+          "configuration": "826509456f1f457e624ca449d1743b971eb25f470773daa5d8a64e652278e781",
+          "protocol_sha256": "12b03a534a17b9bedf60bb3d6ac7c805147c87fcc65f95aefd52ee7682f2c5c4"
+        },
+        {
+          "profile_id": "mr39-m50",
+          "configuration": "0e497de72a5d95ff68051d90f3bb41cdedbef0e72eece37e9b2d4e0ced0d6d83",
+          "protocol_sha256": "8168458fb42e665959d4da45780ae8dc02341fc65ac1526d06785994b7bc6ee1"
+        },
+        {
+          "profile_id": "mr39-m64",
+          "configuration": "36307a4e0fb224c25b44ae8f73b608605407ad462e55f60de80e7f6bcb71c56f",
+          "protocol_sha256": "a060049162d42c9c642771e891ba2639878d7c8f39451444ba13f4d1275b387a"
+        },
+        {
+          "profile_id": "mr39-m81",
+          "configuration": "c160e71d7b24c89d9b00a463e9e97a7e92bb4e6c0f45f3a259b17ae09d910b06",
+          "protocol_sha256": "54bea33e36c73301988bbd5f4fdc3b4696edb004976e5472165b35710a77272b"
+        }
+      ]
     }
   ],
   "format": "crucible-website-bindings-v1"
