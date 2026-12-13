@@ -59,8 +59,10 @@ after a failed exchange.
 
 1. Does the product arithmetic implement the specified maps for every
    honest pair of curves, including the last two steps and early splits?
-2. Do the remaining 36 norm distributions satisfy the proposed per-trial
-   lower bound? The other 28 have direct integer certificates.
+2. Do the remaining 34 norm distributions satisfy the proposed per-trial
+   lower bound? The original 28 certificates and the [two supplemental
+   checks](../../tests/fixtures/qfesta/README.md#supplemental-integer-certificates)
+   cover the other 30.
 3. What recovery effort is actually observed at each setting? Separate
    that question from honest exchange speed and recorded process memory.
 

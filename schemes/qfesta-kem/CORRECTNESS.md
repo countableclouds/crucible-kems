@@ -11,8 +11,9 @@ additional operational events, which must be recorded separately.
 **Claim status.** The target is less than $2^{-128}$ at each setting, conditional
 on the arithmetic implementation premises in §4, ideal independent tapes and
 the one-trial lower bounds in §5. The algebra below explains why a correctly
-computed quotient works. The implementation of every reachable quotient
-still needs independent review. This document gives no work factor for
+computed quotient works. The [quotient derivation](QUOTIENT.md) and
+[walk derivation](WALK.md) trace the remaining maps. They are proposed
+arguments for review under the stated hypotheses. This document gives no work factor for
 recovering a key.
 
 ## 1. Fixed data
@@ -138,11 +139,19 @@ check the following points.
   by an odd scalar preserves its order-four x-coordinate. Identical
   deterministic encryption must produce identical signed encodings.
 
+The [binary chain argument](QUOTIENT.md) checks the order-eight lifts,
+the symplectic basis, the chart changes, coherent relative signs and
+selection by the Weil pairing. Its induction restarts at each product.
+The [ternary and encoding argument](WALK.md) gives the field-of-definition
+calculation for the radical steps and the signed point round trip.
+
 The [product oracle](../../tests/fixtures/qfesta/product_oracle.py) compares
 the C maps with separately constructed elliptic maps, including early splits.
+The [gluing coordinate argument](GLUING.md) treats the missing component
+and the two choices of pivot under explicit local hypotheses.
 The [transcript oracle](../../tests/fixtures/qfesta/check_transcripts.py)
 checks complete synthetic exchanges against separate Sage arithmetic.
-Neither exhausts the honest support. An unhandled reachable case violates
+These checks cover examples of honest paths. An unhandled reachable case violates
 the premise. It cannot be accounted for by resetting the exchange.
 
 ## 5. Sampling and finite caps
@@ -186,10 +195,31 @@ The checker also excludes a residual-free square that needs no random
 orientation. This obstruction concerns this finite sampler. It makes no
 claim that these numbers admit no representations under a different law.
 
-For the remaining rows the lower bound is conjectural. See the
-[fixed-count experiment](constructions/qfesta-split-v1/calibration/README.md).
-It is useful evidence about ordinary frequencies. It cannot measure a
-failure probability of $2^{-128}$.
+Two [supplemental certificates](../../tests/fixtures/qfesta/README.md#supplemental-integer-certificates)
+extend this result through level 19 for $d$ and through level 11 for $D$.
+They check 11,869,159 pairs at scale 44 and 48,381,161 pairs at scale 22
+respectively. They use the same integer predicate, counting all orientations
+for even remainders. This brings the total to 30 of the 64 cases.
+
+The other 34 cases use a conjectural floor. [Nakagawa and Onuki,
+§2.3, Algorithm 1](https://opencryptology.org/2023/1468/versions/20260428T172000Z.pdf#page=7)
+discuss the fraction of norm representations their search might reach.
+That fraction alone gives no bound on the probability mass of successful
+draws for this disk distribution and finite predicate.
+The [fixed-count experiment](constructions/qfesta-split-v1/calibration/README.md)
+measures ordinary frequencies. It cannot resolve failure probabilities of
+order $2^{-128}$.
+
+A [separate integer sampling check](../../tests/fixtures/qfesta/README.md#checking-the-lower-bound-with-independent-disk-samples)
+tests the same 64 cases using a sufficient condition on disk coordinates.
+The smallest count was 488 witnesses in 65,536 pairs. The preselected
+threshold was 96. The test also replayed all 162,812 qualifying pairs
+through the native sampler with two choices of orientation. The results
+matched the parity prediction and every returned solution satisfied the
+integer norm equation. Under independent ideal draws, the probability
+of even one case with success below the floor passing this preselected
+test is below $2^{-211}$. This controls a sampling test's error rate.
+It does not turn any of the other 34 cases into deterministic bounds.
 
 **Point slots.** A uniform x-coordinate with one sign bit gives $2p^2$
 slots. Each finite point has exactly one slot, including points of order

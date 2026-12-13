@@ -1,0 +1,36 @@
+{
+  "certificates": [
+    {
+      "bound_units": 1125899918604394,
+      "bytes": 48589043,
+      "degree": "D",
+      "height": 11925477267528,
+      "positive_or_zero_pairs": 48381161,
+      "radius": 3453328,
+      "rows": 6834,
+      "scale": 22,
+      "sha256": "568a8c3a9cce5deea2492c84277ee26e8311a5eb00c01b17f0fc753e1cc84534",
+      "signed_pairs": 387048320,
+      "unit_denominator": 18446744073709551616
+    },
+    {
+      "bound_units": 1125899949126189,
+      "bytes": 12358962,
+      "degree": "d",
+      "height": 2183538010239,
+      "positive_or_zero_pairs": 11869159,
+      "radius": 1477679,
+      "rows": 5365,
+      "scale": 44,
+      "sha256": "ae59980dc47251f96f18f8068ae7e4400f6a4779245fb4e105f6ac7e4420c890",
+      "signed_pairs": 94952932,
+      "unit_denominator": 18446744073709551616
+    }
+  ],
+  "inputs": {
+    "certify_disk.cpp": "b10d41ea2524d0db4944fea4e2edaf9055e03712380e9b0d868154e6d19b9b45",
+    "check_lower_bounds.py": "959c7cca6ab9b710ff902bf784c22dcb6578d726c042a8e2624c43fec8d84320",
+    "settings.json": "f76dfe5abf5e2c2f1fe62bf589e47ae6888d02f5ab95e935e38dc2b686019000",
+    "verify_disk.py": "f8936086bb16d29d00f33156e22ad5ada03e6466a3ae01173e046bee76c8fb03"
+  }
+}

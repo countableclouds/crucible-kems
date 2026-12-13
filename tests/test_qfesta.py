@@ -37,7 +37,9 @@ class QfestaTests(unittest.TestCase):
         self.assertEqual([d["parameters"] for d in definition["configurations"]],
                          [{"scale": s} for s in SCALES])
         entry = catalogue.read(RELEASE / "website-binding.json")
-        binding = publication.resolve(entry)
+        registered = [row for row in publication.registry() if row["scheme"] == "qfesta-kem"]
+        self.assertEqual(registered, [entry])
+        binding = publication.resolve(registered[0])
         self.assertEqual(catalogue.digest(binding),
                          "8d9cec91109f973a258af3b3761834fa403e437a7ca5697de11c928c2e3a6657")
         self.assertEqual([r["profile_id"] for r in binding["profiles"]], [f"qfesta-t{s}" for s in SCALES])
@@ -72,6 +74,101 @@ class QfestaTests(unittest.TestCase):
             self.assertEqual((row["setup"]["public_row_bytes"], row["setup"]["delivery_bytes"]),
                              (len(raw), 0))
 
+    def test_order_eight_stack(self):
+        """Every possible prefix length of theta_segment, including early stops."""
+        maximum = max(row["a"] for row in self.table)
+        self.assertEqual(maximum, 390)
+        peak, steps = 0, 0
+        for exponent in range(2, maximum+1):
+            # At entry the gluing image has already consumed one step.
+            # Track the source shift independently of the stored order.
+            length = 1
+            stack = [(exponent-1, 0)]
+            while stack[0][0] >= 3:
+                while stack[-1][0] > 3:
+                    order, shift = stack[-1]
+                    m = (order-2)//2
+                    stack.append((order-m, shift+m))
+                    # In the redirected path the same power must be
+                    # taken before applying the prefix of the quotient.
+                    self.assertEqual(exponent-length-order+m, shift+m)
+                    self.assertTrue(1 <= shift+m < exponent)
+                self.assertEqual(stack[-1], (3, exponent-length-3))
+                peak = max(peak, len(stack))
+                length += 1
+                steps += 1
+                # A product here consumes precisely 'length' bits.
+                self.assertGreaterEqual(exponent-length, 2)
+                if len(stack) > 1:
+                    stack.pop()
+                stack = [(order-1, shift) for order, shift in stack]
+                self.assertTrue(all(order == exponent-length-shift and order >= 2
+                                    for order, shift in stack))
+            if exponent > 2:
+                self.assertEqual(stack, [(2, 0)])
+                length += 1
+            self.assertEqual(length+1, exponent)
+        self.assertEqual((peak, steps), (10, 75078))
+
+    def test_disk_certificates(self):
+        evidence = catalogue.read(FIXTURES / "disk-bounds.json")
+        inputs = [SETUP / "settings.json", SETUP / "check_lower_bounds.py",
+                  FIXTURES / "verify_disk.py", FIXTURES / "certify_disk.cpp"]
+        self.assertEqual(evidence["inputs"], {f.name: hashlib.sha256(f.read_bytes()).hexdigest()
+                                              for f in inputs})
+        original = catalogue.read(SETUP / "lower-bounds.json")["certificates"]
+        seen = {(c["scale"], c["degree"]) for c in original}
+        self.assertEqual(len(seen), 28)
+        for c in evidence["certificates"]:
+            key = c["scale"], c["degree"]
+            self.assertNotIn(key, seen)
+            seen.add(key)
+            self.assertEqual(c["unit_denominator"], 1 << 64)
+            self.assertGreaterEqual(c["bound_units"], 1 << 50)
+            self.assertLessEqual(c["bound_units"], 1 << 64)
+            self.assertRegex(c["sha256"], r"^[0-9a-f]{64}$")
+        self.assertEqual(seen, {(t, degree) for degree, last in [("d", 44), ("D", 22)]
+                                for t in SCALES if t <= last})
+
+    def test_disk_weights_and_encoding(self):
+        unit = 1 << 64
+        with tempfile.TemporaryDirectory() as directory:
+            data = Path(directory) / "points.bin"
+
+            def check(scale, raw):
+                data.write_bytes(raw)
+                return json.loads(subprocess.check_output(
+                    [sys.executable, "-B", str(FIXTURES / "verify_disk.py"),
+                     str(SETUP), str(scale), "d", str(data)], stderr=subprocess.PIPE))
+
+            # At t=10 the four sign choices for (6,1) have weight 1/(13*7)
+            # in one order and 1/(13*13) in the other. Credit half of each.
+            # (3,0) has only two sign choices per order.
+            first = check(10, bytes([2,0,0,0,1,0]))
+            self.assertEqual(first["signed_pairs"], 12)
+            self.assertEqual(first["bound_units"],
+                             2*unit//91 + 2*unit//169 + 2*(unit//169))
+            # At t=11 the even residual for (12,10) admits both orientations.
+            even = check(11, bytes([0]*5 + [11,0]))
+            self.assertEqual(even["signed_pairs"], 8)
+            self.assertEqual(even["bound_units"], 4*unit//(35*27) + 4*unit//(35*29))
+            # Empty, no mass, incomplete integer or row, noncanonical integer,
+            # out-of-disk, failed predicate, and an extra row below the origin.
+            for raw in (b"", b"\0", b"\x82\0", b"\x02", b"\x82\x00\x00",
+                        b"\x05\0", b"\x01\0", b"\x02" + b"\0"*7):
+                with self.subTest(raw=raw), self.assertRaises(subprocess.CalledProcessError):
+                    check(10, raw)
+
+    def test_norm_evidence(self):
+        receipt = FIXTURES / "norm-witnesses.json"
+        self.assertEqual(hashlib.sha256(receipt.read_bytes()).hexdigest(),
+                         "79dd705d5912987d4c898b20a6bf6bd3a5df63c5aaea1762b5cfbc72f01a9217")
+        subprocess.run([sys.executable, "-B", str(FIXTURES / "check_witnesses.py"),
+                        "--summary"], check=True, capture_output=True, text=True)
+        rows = json.loads(receipt.read_bytes())["rows"]
+        self.assertEqual(sum(r["witnesses"] for r in rows), 162812)
+        self.assertEqual(min(r["witnesses"] for r in rows), 488)
+
     def test_conditional_budget(self):
         # Conditional on the two trial probabilities, the geometric premises
         # and ideal tapes. 8/3 < exp(1) so exp(-128) < (3/8)^128.
@@ -94,6 +191,17 @@ class QfestaTests(unittest.TestCase):
         subprocess.run([*command, str(pkg / "adapter.c"), str(FIXTURES / "conformance.c"),
                         *crypto, "-o", str(abi)], check=True, timeout=120)
         subprocess.run([str(abi)], check=True, timeout=120)
+        # Exercise the same sampler as the adapter, using public pairs.
+        # The full 162,812-witness replay is a separate research check.
+        driver = out / "norm"
+        subprocess.run([*command, "-Wno-unused-function", "-I", str(ROOT / "implementations"),
+                        str(FIXTURES / "norm_driver.c"), *crypto, "-o", str(driver)],
+                       check=True, timeout=120)
+        trial = subprocess.check_output([sys.executable, "-B", str(FIXTURES / "replay_witnesses.py"),
+                                         str(driver), "--quick"], timeout=120, text=True)
+        summary = json.loads(trial.splitlines()[-1])
+        self.assertEqual((summary["cases"], summary["witnesses"], summary["calls"]),
+                         (64, 256, 512))
         if vectors:
             executable = out / "kat"
             subprocess.run([*command, str(FIXTURES / "kat_driver.c"),

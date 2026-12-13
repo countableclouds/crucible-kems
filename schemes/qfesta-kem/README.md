@@ -21,7 +21,10 @@ The table counts transmitted bytes, including both eight-byte headers.
 The public setup is stored once per configuration. See
 [the specification](constructions/qfesta-split-v1/specification.txt),
 [parameter selection](DISTRIBUTION.md) and
-[the conditional agreement argument](CORRECTNESS.md).
+[the conditional agreement argument](CORRECTNESS.md). The supporting
+derivations trace [binary quotients and signs](QUOTIENT.md) and
+[ternary walks and encoding](WALK.md). The [independent checks](../../tests/fixtures/qfesta/README.md)
+include a replay of the norm searches using public integer witnesses.
 
 ## What belongs to this version
 
@@ -43,8 +46,9 @@ isolated exchanges only.
 **Status** · Proposed for independent review. The final scale is not a
 128-bit security claim. No recovery costs have been calibrated. The
 [website mapping](constructions/qfesta-split-v1/website-binding.json)
-is supplied for review and is absent from the approved publication
-registry. No family, bounty or first-solve credit is requested.
+is included in the proposed publication registry. The scheduled measurement
+run can use it after review and acceptance on the main branch. No family,
+bounty or first-solve credit is requested.
 
 ## Reproduce
 

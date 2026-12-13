@@ -1,6 +1,6 @@
 # MinRank shared-support KEM (MR39)
 
-Release `mr39-ladder-v1` implements the ten seeded profiles in Crucible notebook revision 4. The construction and wire formats are in the [specification](constructions/mr39-ladder-v1/specification.txt). Each configuration selects a binary matrix side length. Concrete hardness is unestimated.
+Release `mr39-ladder-v1` implements the ten seeded profiles in Crucible notebook revision 4. The construction and wire formats are in the [specification](constructions/mr39-ladder-v1/specification.txt). Each configuration selects a binary matrix side length. See [why MR39 decodes](CORRECTNESS.md) for the rank bound, message length and sampling limits. Concrete hardness is unestimated.
 
 ```sh
 python3 -m crucible_schemes show mr39
