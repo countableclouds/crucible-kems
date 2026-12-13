@@ -1,0 +1,63 @@
+{
+  "backend": {
+    "adapter": "implementations/qfesta_adapter.c",
+    "dependency": "OpenSSL 3 libcrypto for private randomness, SHAKE256 and exact norm arithmetic",
+    "kind": "native",
+    "label": "QFESTA with product-aware theta quotients and bounded coin streams",
+    "sources": [
+      "implementations/qfesta_codec.h",
+      "implementations/qfesta_coins.h",
+      "implementations/qfesta_curve.h",
+      "implementations/qfesta_field.h",
+      "implementations/qfesta_norm.h",
+      "implementations/qfesta_radical.h",
+      "implementations/qfesta_tables.h",
+      "implementations/qfesta_theta.h"
+    ],
+    "status": "native-adapter"
+  },
+  "configurations": null,
+  "format": "crucible-implementation-v1",
+  "id": "native-v1",
+  "release": "qfesta-split-v1",
+  "scheme": "qfesta-kem",
+  "source_inventory": [
+    {
+      "path": "implementations/qfesta_adapter.c",
+      "sha256": "b21268495695fdf34005911ff1f57139f2886bdaa19f51e07ba21e83d1c40324"
+    },
+    {
+      "path": "implementations/qfesta_codec.h",
+      "sha256": "16a931e16906db65f5832547c50923d093d47d051751517e0e012664d5f8e868"
+    },
+    {
+      "path": "implementations/qfesta_coins.h",
+      "sha256": "0a6f722f6c550fd53d7b522ac10dedff0f2cc64fab65aad1c4dfb8f02abb9afe"
+    },
+    {
+      "path": "implementations/qfesta_curve.h",
+      "sha256": "58319026dc876f46c74024f3b1c2f00d4bdb8fa045ed990bd84baf8cbb43fdd3"
+    },
+    {
+      "path": "implementations/qfesta_field.h",
+      "sha256": "54d250786c263ecd7aa156debda71850984905072c368a17b65aed852ab17b50"
+    },
+    {
+      "path": "implementations/qfesta_norm.h",
+      "sha256": "9374d89d1d0fe2359235fc9b1f20e123c2e875a9b739c463b7eca51e7afd3014"
+    },
+    {
+      "path": "implementations/qfesta_radical.h",
+      "sha256": "7f5571ea5cb9a7b8043b9022b009643ce60e4da3cfd4c2d982837f81932f6cc0"
+    },
+    {
+      "path": "implementations/qfesta_tables.h",
+      "sha256": "e87066d660db3bf9949fe29fac48f232a8cb14c5a979ed1d4eb5764346bda65a"
+    },
+    {
+      "path": "implementations/qfesta_theta.h",
+      "sha256": "9d07da94b5047960df62e1e70f257be949ba660a83ba4e14d74e123ca853d50d"
+    }
+  ],
+  "specification_sha256": "698ba41ec45585646ae58f562a8f2b59300a440a7893d2b426434bd0813b80d7"
+}

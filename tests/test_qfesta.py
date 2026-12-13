@@ -1,0 +1,118 @@
+"""QFESTA Split. Keep public data, the tentative website route and native bytes in sync."""
+from fractions import Fraction
+import hashlib
+import json
+import math
+import os
+from pathlib import Path
+import shlex
+import subprocess
+import sys
+import tempfile
+import unittest
+
+from crucible_schemes import catalogue, materialize, publication, shared_dependencies
+
+ROOT = catalogue.ROOT
+FIXTURES = ROOT / "tests/fixtures/qfesta"
+FAMILY = ROOT / "schemes/qfesta-kem"
+RELEASE = FAMILY / "constructions/qfesta-split-v1"
+SETUP = RELEASE / "setup"
+SCALES = [*range(10, 18), *range(18, 33, 2), *range(36, 65, 4), *range(72, 129, 8)]
+
+
+class QfestaTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.definition = catalogue.construction("qfesta-kem")
+        cls.table = catalogue.read(SETUP / "settings.json")
+
+    def test_complete_route_and_application_identity(self):
+        definition = self.definition
+        self.assertEqual(shared_dependencies.required(definition["scheme"], "native"), "openssl")
+        stages = catalogue.read(RELEASE / "stages.json")["stages"]
+        self.assertEqual([s["stage"] for s in stages], list(range(1, 33)))
+        self.assertEqual([s["configuration"] for s in stages],
+                         [d["id"] for d in definition["configurations"]])
+        self.assertEqual([d["parameters"] for d in definition["configurations"]],
+                         [{"scale": s} for s in SCALES])
+        entry = catalogue.read(RELEASE / "website-binding.json")
+        binding = publication.resolve(entry)
+        self.assertEqual(catalogue.digest(binding),
+                         "8d9cec91109f973a258af3b3761834fa403e437a7ca5697de11c928c2e3a6657")
+        self.assertEqual([r["profile_id"] for r in binding["profiles"]], [f"qfesta-t{s}" for s in SCALES])
+        for s in (9, 19, 34, 68, 129, None, True, "10", 10.0):
+            with self.subTest(scale=s), self.assertRaises(ValueError):
+                catalogue.select(definition, parameters={"scale": s})
+
+    def test_setup_equations_and_record_sizes(self):
+        self.assertEqual([p["scale"] for p in self.table], SCALES)
+        self.assertEqual(hashlib.sha256((SETUP / "settings.json").read_bytes()).hexdigest(),
+                         "f76dfe5abf5e2c2f1fe62bf589e47ae6888d02f5ab95e935e38dc2b686019000")
+        subprocess.run([sys.executable, "-B", str(SETUP / "compile_tables.py")], check=True)
+        for param, row in zip(self.table, self.definition["configurations"], strict=True):
+            t, f, p = param["scale"], param["f"], int(param["p"])
+            e, b = param["a"], param["b1"]
+            x, y, N = 2**(t+2), 3**b, 2**e
+            d, D = int(param["D1"]), int(param["D2"])
+            self.assertEqual((e, 2*b, 3*f*N-1, math.gcd(f, 6)), (3*t+6, param["b2"], p, 1))
+            self.assertLess(y//3, 2**t)
+            self.assertGreaterEqual(y, 2**t)
+            self.assertEqual((d, D, d*D + y**3), (x-y, x*x+x*y+y*y, N))
+            self.assertGreater(min(d*(N-d), D*(N-D)), p)
+            self.assertGreater(p, 4*max(N, d*d))
+            self.assertEqual({d % 4, (N-d) % 4}, {1, 3})
+            self.assertEqual(math.gcd(3, (p*p-1)//3), 1)
+            field, scalar = (p.bit_length()+7)//8, (e+7)//8
+            record = 2*field + 3*scalar
+            self.assertEqual(row["sizes"], {"public_key": 8+record, "ciphertext": 8+2*record,
+                                             "private_key": 65+scalar+6*field+record, "shared_secret": 49})
+            raw = json.dumps(param, sort_keys=True, separators=(",", ":")).encode()
+            self.assertEqual(row["setup"]["public_row_sha256"], hashlib.sha256(raw).hexdigest())
+            self.assertEqual((row["setup"]["public_row_bytes"], row["setup"]["delivery_bytes"]),
+                             (len(raw), 0))
+
+    def test_conditional_budget(self):
+        # Conditional on the two trial probabilities, the geometric premises
+        # and ideal tapes. 8/3 < exp(1) so exp(-128) < (3/8)^128.
+        self.assertEqual(2**21 * Fraction(1, 2**14), 128)
+        calls = 2 * (2**21 * 2) + 8 * 1024 * 2 + 3 * 81
+        self.assertLess(calls, 2**25)
+        self.assertLessEqual(max(3*r["b1"] for r in self.table), 3*81)
+        total = 2*Fraction(3, 8)**128 + 8*Fraction(3, 4)**1024 + Fraction(2**25, 2**256)
+        self.assertLess(total, Fraction(1, 2**128))
+
+    def build_and_check(self, directory, flags, vectors):
+        out = Path(directory)
+        crypto = shlex.split(subprocess.check_output(
+            ["pkg-config", "--cflags", "--libs", "libcrypto"], text=True))
+        command = [os.getenv("CC", "cc"), "-std=c11", "-Wall", "-Wextra", "-Werror",
+                   *flags, "-I", str(ROOT / "evaluation/kemkit")]
+        pkg = out / "package"
+        materialize.prepare(self.definition, self.definition["configurations"][0], pkg)
+        abi = out / "conformance"
+        subprocess.run([*command, str(pkg / "adapter.c"), str(FIXTURES / "conformance.c"),
+                        *crypto, "-o", str(abi)], check=True, timeout=120)
+        subprocess.run([str(abi)], check=True, timeout=120)
+        if vectors:
+            executable = out / "kat"
+            subprocess.run([*command, str(FIXTURES / "kat_driver.c"),
+                            *crypto, "-o", str(executable)], check=True, timeout=120)
+            data = subprocess.check_output([sys.executable, "-B", str(FIXTURES / "kat.py"), str(executable)],
+                                           timeout=180)
+            self.assertEqual([x["scale"] for x in json.loads(data)], SCALES)
+
+    def test_native_byte_interface_and_all_transcripts(self):
+        with tempfile.TemporaryDirectory() as folder:
+            self.build_and_check(folder, ["-O2"], True)
+
+    @unittest.skipUnless(sys.platform.startswith("linux"), "Linux sanitizer build")
+    def test_sanitized_byte_interface(self):
+        with tempfile.TemporaryDirectory() as folder:
+            self.build_and_check(folder, ["-O1", "-g", "-fsanitize=address,undefined",
+                                          "-fno-sanitize-recover=all", "-fno-omit-frame-pointer",
+                                          "-fno-pie", "-no-pie"], False)
+
+
+if __name__ == "__main__":
+    unittest.main()

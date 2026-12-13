@@ -1,0 +1,32 @@
+--- plan/qfesta_curve.h
++++ final/qfesta_curve.h
+@@ -175,18 +175,4 @@
+ static Mark double_basis(Mark B,int n) {
+     return (Mark){B.A,times2(B.A,B.P,n),times2(B.A,B.Q,n)};
+ }
+-static Coeff decompose(Mark B,Point R,int e) {
+-    if (e==1) {
+-        if (R.inf) return (Coeff){0};
+-        if (equalpt(B.P,R)) return (Coeff){smallw(1),smallw(0)};
+-        if (equalpt(B.Q,R)) return (Coeff){smallw(0),smallw(1)};
+-        if (!equalpt(plus(B.A,B.P,B.Q),R)) job->invalid=true;
+-        return (Coeff){smallw(1),smallw(1)};
+-    }
+-    int k=e/2;
+-    Coeff a=decompose(double_basis(B,e-k),times2(B.A,R,e-k),k);
+-    Point rest=plus(B.A,R,opposite(lincomb(B,a.x,a.y)));
+-    Coeff b=decompose(double_basis(B,k),rest,e-k);
+-    return (Coeff){wplus(a.x,wshift(b.x,k)),wplus(a.y,wshift(b.y,k))};
+-}
+ #endif
+--- plan/qfesta_field.h
++++ final/qfesta_field.h
+@@ -40,7 +40,7 @@
+     bool invalid, error;
+     BN_CTX *bn;
+ #ifdef QFESTA_INSTRUMENT
+-    unsigned graph, separate, glue, interior, shifted, single, lastpair, norm[2];
++    unsigned graph, separate, glue, interior, shifted, single, lastpair, redirect, norm[2];
+ #endif
+ } Job;
+ static _Thread_local Job *job;
