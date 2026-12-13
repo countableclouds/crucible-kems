@@ -1,0 +1,263 @@
+{
+  "description": "One additional odd prime per level, from n = 11 to n = 74. The level number measures size only.",
+  "format": "crucible-route-v1",
+  "id": "default",
+  "stages": [
+    {
+      "configuration": "fe742058bd1bdaeae82aab1d14d289e7ef2e153920bcde3e212d2297ad7ef87d",
+      "stage": 1
+    },
+    {
+      "configuration": "1efb37b97025a4d9a1ee738c27642a3a3aac4a80ec3b5ac2867390f17462294d",
+      "stage": 2
+    },
+    {
+      "configuration": "8b5834d2012e1bb4c6452b1498b368863c047485ec909b21d13f8a877527ca8b",
+      "stage": 3
+    },
+    {
+      "configuration": "a817ede8f2a1154bce14ac4c944135b5b60572eea1686957161a40b2d0635be3",
+      "stage": 4
+    },
+    {
+      "configuration": "382270287d2555ad0f19822c1469d041de29d691575366f20d514542d1a0f83a",
+      "stage": 5
+    },
+    {
+      "configuration": "b448f536ea0f9f4b955e9b26951fd3ce25b80308d998b1fef0fce717403874e3",
+      "stage": 6
+    },
+    {
+      "configuration": "463ef7b22b8dd3fc41e8e620474a6025a97590b274b7c995205b11e0fd7fa3e2",
+      "stage": 7
+    },
+    {
+      "configuration": "674df7bf7093820d1795fc2f2e38891d8602f676b914c376cae0adcb4a45f6ca",
+      "stage": 8
+    },
+    {
+      "configuration": "c31ed89e72e4ba4cb4d6e74dfebb76d60c153e30db4f634a54e38aa20f145dfb",
+      "stage": 9
+    },
+    {
+      "configuration": "81ae47a02c2c17d74d75ffdb82d632c2dec43e8a27b7752b69616c28b1e56b02",
+      "stage": 10
+    },
+    {
+      "configuration": "266150ca192274e0d4c8816baa5c758092be2b834c30788fcbfc0407bfff97d9",
+      "stage": 11
+    },
+    {
+      "configuration": "45ed8376608ca025dbb17b614029a898dc370f7a9c3f05dbb15eb2a36e8d4f38",
+      "stage": 12
+    },
+    {
+      "configuration": "751895093144e96c13211d4c67da25d9706401143f72327587516edb34d199c7",
+      "stage": 13
+    },
+    {
+      "configuration": "fdb5190ebe3276e2552dbb9acd9c4a71626b3ce37059c249d3bcc4e26a0d6ab0",
+      "stage": 14
+    },
+    {
+      "configuration": "a0e5177afbaf256cc4cdd8b8b67b08cf80e4ea29a0f46c673e7f4048e9ceda7e",
+      "stage": 15
+    },
+    {
+      "configuration": "cef0f43b3e33d9da742993627a2543fbe6f8358922ecff5065c06df663dadf3c",
+      "stage": 16
+    },
+    {
+      "configuration": "7941cc3b15cca04a50247e27d70def054fc376ef1486a236631ed7ab9cb72d9f",
+      "stage": 17
+    },
+    {
+      "configuration": "266af75102b354bc1410569f86a31ef0c8b7438d7190a1025bbb9122437ea7ea",
+      "stage": 18
+    },
+    {
+      "configuration": "d94655f0b45283f316f0f648ffe8f188d73f57739bc0c85db8a93854100225da",
+      "stage": 19
+    },
+    {
+      "configuration": "eed4dab1325a822b2b2e3b5eb676ebe654b6a93ae2895c6139aee08d86cd79b7",
+      "stage": 20
+    },
+    {
+      "configuration": "b83ce5fe906ec1d0b44a7946fdf98aa9df1bb781401cca9f5c54c2ff664da064",
+      "stage": 21
+    },
+    {
+      "configuration": "5a7cf34124dd5aad3a27230915712a330115f7f2006ca239fd5f1813ec4bb578",
+      "stage": 22
+    },
+    {
+      "configuration": "4c9f0bded8716d7c7ccef524d6f36350bdac247fa14a1fad51174b0234a3606d",
+      "stage": 23
+    },
+    {
+      "configuration": "b4910e93e016c8ff2e13313a4e5ec4cb8b55434f49756da0f48feefa00bf7f10",
+      "stage": 24
+    },
+    {
+      "configuration": "bd1f76e64f5719831ceb2d13e16ba8a3738922ba8e29169e948d57f22ef1d490",
+      "stage": 25
+    },
+    {
+      "configuration": "99bd2d55e5421cfc19d1c175ee2eb064eb2c5ba10a97df543a11f7000c1f6be7",
+      "stage": 26
+    },
+    {
+      "configuration": "fda0c6389afbb1b5aea165979cc785e11c30b33530bc0dfabecdd53e7ebb7618",
+      "stage": 27
+    },
+    {
+      "configuration": "e2b26277dc50a20cd6564702c1c2a65eea7457819e6ebef1c1baa344775a7d75",
+      "stage": 28
+    },
+    {
+      "configuration": "131f89cde83c459d0543c7656657fc87f4113523d43ec5018f81d33bf58d45c5",
+      "stage": 29
+    },
+    {
+      "configuration": "11a632165a08793e6b292a5e3448cff02dc68727c67c46c3e22d1893ecf212e5",
+      "stage": 30
+    },
+    {
+      "configuration": "98abf394427b9004e9bf81635331c908dcdf653de21098d22ca879d257bfc5d1",
+      "stage": 31
+    },
+    {
+      "configuration": "7f2e1e4c042be43469272d5ce661d670ad2c68b83419e297ec7604830720a795",
+      "stage": 32
+    },
+    {
+      "configuration": "3599500179028289546bff0da0e4ddb73d5d157c64887a5f0a2d39c20db78616",
+      "stage": 33
+    },
+    {
+      "configuration": "1cb85001e0809e406fea145cde7128e966135eae2040de33b0a0a7391bdb6889",
+      "stage": 34
+    },
+    {
+      "configuration": "e5853f79811c8323680fd25627ed6be431dc549ac1ec0bcbf306dec57f3cb6a1",
+      "stage": 35
+    },
+    {
+      "configuration": "4c515b0a4ca92fe27a38f8374f76d10bd0adb5ff5c4e5005a4950af32600a764",
+      "stage": 36
+    },
+    {
+      "configuration": "53df5813b9686b2269e88268d2d19c743f923b443b9c475b981d653bf709bfba",
+      "stage": 37
+    },
+    {
+      "configuration": "9a2bc512a4cf7bd4e2fc3acb4210f834525a1bff9134faa177908cce140ca5e7",
+      "stage": 38
+    },
+    {
+      "configuration": "3e57053b4e42a8c74a1b1737d55d124b0fd0c8e8af4e411d8fe9e4fb0a05b9bd",
+      "stage": 39
+    },
+    {
+      "configuration": "03bc6d4b46941900ac8d43e75460c0c7211d6977b6e7ded4a935322ea97e5d48",
+      "stage": 40
+    },
+    {
+      "configuration": "6b351b6249dac9d7431630a14a5b81a72a635506889b12de2bd672612dd8938d",
+      "stage": 41
+    },
+    {
+      "configuration": "27246225db2ab941e92bcdd6fc438d24682d1fbd5ff91cf3002b1b0129e6ac7f",
+      "stage": 42
+    },
+    {
+      "configuration": "d56e0888e5d8ea82722c3ebffbdb72d99a22f0f62b404241f9a08dca97f93fea",
+      "stage": 43
+    },
+    {
+      "configuration": "a9365533f5fab37650bd79c73900d4c465ba86d54038ffca337af40b7c1ad185",
+      "stage": 44
+    },
+    {
+      "configuration": "24765f2c8c9e3fce86eae1fa3c7767c18535d2a0c9c4d4d546ba1153d8cad52f",
+      "stage": 45
+    },
+    {
+      "configuration": "101c02a69d4a78180909c16b926740e08da8832ccd378096c77d03c8d6ed69f6",
+      "stage": 46
+    },
+    {
+      "configuration": "2bef2ce82c3835907f85d5910c262bfd633d9473ece065417c90d4817eadc12e",
+      "stage": 47
+    },
+    {
+      "configuration": "9066aab77ed5332806d197c5674c671f9d3bb4abf8859dc45e7bb1a34dae67f8",
+      "stage": 48
+    },
+    {
+      "configuration": "48b21255072ce6440569cc15a07269e1118b271e96dcae8af204f87f5bc497a6",
+      "stage": 49
+    },
+    {
+      "configuration": "fbeaafabdcd5020d92aa3cde3c12e5bf93df5d41cc27cfeb57d65a5aa2f49acc",
+      "stage": 50
+    },
+    {
+      "configuration": "40768ba1ecb8240d66497ac3972314dc43462031d3c09bb8c15d32b084329d88",
+      "stage": 51
+    },
+    {
+      "configuration": "ba66c96c1ab2eaaacbfd4bf9e5202c0b0e036db5f872117ca415b4b08145c6c9",
+      "stage": 52
+    },
+    {
+      "configuration": "fefeec6786d849d7e5aae4adaf26a6b20df5842222fe4e70e7862f93ca8273ab",
+      "stage": 53
+    },
+    {
+      "configuration": "1555c896b9e404c704c962e7307fd906d27d97067d54331016019a0c349c2368",
+      "stage": 54
+    },
+    {
+      "configuration": "1a69ec3cad940df6f91d18fc20206aa1b715fcd923b701412c3cb9511e49f5d2",
+      "stage": 55
+    },
+    {
+      "configuration": "dc132a44feaf050225820bf3ba4bbd56a5474700407a8ab9ebd9a20bc1d5b2ce",
+      "stage": 56
+    },
+    {
+      "configuration": "b9542f69d61e0f76fa6435dfdebf4e578f93a05435b95954a9f437f7f3cb0113",
+      "stage": 57
+    },
+    {
+      "configuration": "67f2a7e4d4a4ec913d3cb7eb44a2234f06cb501266a11e2913b4bfbeb493021f",
+      "stage": 58
+    },
+    {
+      "configuration": "c1d9df3b6f531d3669f3eac3a6a6a9d46bdcbd6f358d0ecc4b7d1c0891403e20",
+      "stage": 59
+    },
+    {
+      "configuration": "56d9a891b951bda49cf2ba91bcfcc110ee54ceb905fd42a237b90ace73342a5e",
+      "stage": 60
+    },
+    {
+      "configuration": "edf0c2df2040b4ee08dcad3c83e0f006431c6ac9e50ded89f0fd93448443afdb",
+      "stage": 61
+    },
+    {
+      "configuration": "9baea4ad5064d1408c9deac517a32f6d488b53cf0efc5ebcf08199d9ef7a7f4f",
+      "stage": 62
+    },
+    {
+      "configuration": "964149640b44177de23a155415d1963374607207476a26f0ae34d3b8b40e6b20",
+      "stage": 63
+    },
+    {
+      "configuration": "de5a7977c717d127acae422c0c54b2cbd67a8c94c56a2d63c88e1f70803f0421",
+      "stage": 64
+    }
+  ]
+}

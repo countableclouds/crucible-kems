@@ -1,0 +1,1550 @@
+{
+  "configurations": [
+    {
+      "alias": "csidh-n11",
+      "correctness": {
+        "claim": "Completed honest exchanges agree under the class action. Bounded sampling, validation and action can abort.",
+        "status": "conditional-action-agreement"
+      },
+      "id": "fe742058bd1bdaeae82aab1d14d289e7ef2e153920bcde3e212d2297ad7ef87d",
+      "parameters": {
+        "n": 11
+      },
+      "private_key_representation": "One signed byte per exponent, followed by the public coefficient.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Field and primes determined by the selected configuration.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Fixed-width little-endian Montgomery coefficients and a 32-byte SHA3-256 output.",
+      "sizes": {
+        "ciphertext": 6,
+        "private_key": 17,
+        "public_key": 6,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "csidh-n12",
+      "correctness": {
+        "claim": "Completed honest exchanges agree under the class action. Bounded sampling, validation and action can abort.",
+        "status": "conditional-action-agreement"
+      },
+      "id": "1efb37b97025a4d9a1ee738c27642a3a3aac4a80ec3b5ac2867390f17462294d",
+      "parameters": {
+        "n": 12
+      },
+      "private_key_representation": "One signed byte per exponent, followed by the public coefficient.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Field and primes determined by the selected configuration.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Fixed-width little-endian Montgomery coefficients and a 32-byte SHA3-256 output.",
+      "sizes": {
+        "ciphertext": 7,
+        "private_key": 19,
+        "public_key": 7,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "csidh-n13",
+      "correctness": {
+        "claim": "Completed honest exchanges agree under the class action. Bounded sampling, validation and action can abort.",
+        "status": "conditional-action-agreement"
+      },
+      "id": "8b5834d2012e1bb4c6452b1498b368863c047485ec909b21d13f8a877527ca8b",
+      "parameters": {
+        "n": 13
+      },
+      "private_key_representation": "One signed byte per exponent, followed by the public coefficient.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Field and primes determined by the selected configuration.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Fixed-width little-endian Montgomery coefficients and a 32-byte SHA3-256 output.",
+      "sizes": {
+        "ciphertext": 7,
+        "private_key": 20,
+        "public_key": 7,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "csidh-n14",
+      "correctness": {
+        "claim": "Completed honest exchanges agree under the class action. Bounded sampling, validation and action can abort.",
+        "status": "conditional-action-agreement"
+      },
+      "id": "a817ede8f2a1154bce14ac4c944135b5b60572eea1686957161a40b2d0635be3",
+      "parameters": {
+        "n": 14
+      },
+      "private_key_representation": "One signed byte per exponent, followed by the public coefficient.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Field and primes determined by the selected configuration.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Fixed-width little-endian Montgomery coefficients and a 32-byte SHA3-256 output.",
+      "sizes": {
+        "ciphertext": 8,
+        "private_key": 22,
+        "public_key": 8,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "csidh-n15",
+      "correctness": {
+        "claim": "Completed honest exchanges agree under the class action. Bounded sampling, validation and action can abort.",
+        "status": "conditional-action-agreement"
+      },
+      "id": "382270287d2555ad0f19822c1469d041de29d691575366f20d514542d1a0f83a",
+      "parameters": {
+        "n": 15
+      },
+      "private_key_representation": "One signed byte per exponent, followed by the public coefficient.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Field and primes determined by the selected configuration.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Fixed-width little-endian Montgomery coefficients and a 32-byte SHA3-256 output.",
+      "sizes": {
+        "ciphertext": 9,
+        "private_key": 24,
+        "public_key": 9,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "csidh-n16",
+      "correctness": {
+        "claim": "Completed honest exchanges agree under the class action. Bounded sampling, validation and action can abort.",
+        "status": "conditional-action-agreement"
+      },
+      "id": "b448f536ea0f9f4b955e9b26951fd3ce25b80308d998b1fef0fce717403874e3",
+      "parameters": {
+        "n": 16
+      },
+      "private_key_representation": "One signed byte per exponent, followed by the public coefficient.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Field and primes determined by the selected configuration.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Fixed-width little-endian Montgomery coefficients and a 32-byte SHA3-256 output.",
+      "sizes": {
+        "ciphertext": 10,
+        "private_key": 26,
+        "public_key": 10,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "csidh-n17",
+      "correctness": {
+        "claim": "Completed honest exchanges agree under the class action. Bounded sampling, validation and action can abort.",
+        "status": "conditional-action-agreement"
+      },
+      "id": "463ef7b22b8dd3fc41e8e620474a6025a97590b274b7c995205b11e0fd7fa3e2",
+      "parameters": {
+        "n": 17
+      },
+      "private_key_representation": "One signed byte per exponent, followed by the public coefficient.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Field and primes determined by the selected configuration.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Fixed-width little-endian Montgomery coefficients and a 32-byte SHA3-256 output.",
+      "sizes": {
+        "ciphertext": 10,
+        "private_key": 27,
+        "public_key": 10,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "csidh-n18",
+      "correctness": {
+        "claim": "Completed honest exchanges agree under the class action. Bounded sampling, validation and action can abort.",
+        "status": "conditional-action-agreement"
+      },
+      "id": "674df7bf7093820d1795fc2f2e38891d8602f676b914c376cae0adcb4a45f6ca",
+      "parameters": {
+        "n": 18
+      },
+      "private_key_representation": "One signed byte per exponent, followed by the public coefficient.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Field and primes determined by the selected configuration.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Fixed-width little-endian Montgomery coefficients and a 32-byte SHA3-256 output.",
+      "sizes": {
+        "ciphertext": 11,
+        "private_key": 29,
+        "public_key": 11,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "csidh-n19",
+      "correctness": {
+        "claim": "Completed honest exchanges agree under the class action. Bounded sampling, validation and action can abort.",
+        "status": "conditional-action-agreement"
+      },
+      "id": "c31ed89e72e4ba4cb4d6e74dfebb76d60c153e30db4f634a54e38aa20f145dfb",
+      "parameters": {
+        "n": 19
+      },
+      "private_key_representation": "One signed byte per exponent, followed by the public coefficient.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Field and primes determined by the selected configuration.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Fixed-width little-endian Montgomery coefficients and a 32-byte SHA3-256 output.",
+      "sizes": {
+        "ciphertext": 12,
+        "private_key": 31,
+        "public_key": 12,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "csidh-n20",
+      "correctness": {
+        "claim": "Completed honest exchanges agree under the class action. Bounded sampling, validation and action can abort.",
+        "status": "conditional-action-agreement"
+      },
+      "id": "81ae47a02c2c17d74d75ffdb82d632c2dec43e8a27b7752b69616c28b1e56b02",
+      "parameters": {
+        "n": 20
+      },
+      "private_key_representation": "One signed byte per exponent, followed by the public coefficient.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Field and primes determined by the selected configuration.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Fixed-width little-endian Montgomery coefficients and a 32-byte SHA3-256 output.",
+      "sizes": {
+        "ciphertext": 13,
+        "private_key": 33,
+        "public_key": 13,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "csidh-n21",
+      "correctness": {
+        "claim": "Completed honest exchanges agree under the class action. Bounded sampling, validation and action can abort.",
+        "status": "conditional-action-agreement"
+      },
+      "id": "266150ca192274e0d4c8816baa5c758092be2b834c30788fcbfc0407bfff97d9",
+      "parameters": {
+        "n": 21
+      },
+      "private_key_representation": "One signed byte per exponent, followed by the public coefficient.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Field and primes determined by the selected configuration.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Fixed-width little-endian Montgomery coefficients and a 32-byte SHA3-256 output.",
+      "sizes": {
+        "ciphertext": 13,
+        "private_key": 34,
+        "public_key": 13,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "csidh-n22",
+      "correctness": {
+        "claim": "Completed honest exchanges agree under the class action. Bounded sampling, validation and action can abort.",
+        "status": "conditional-action-agreement"
+      },
+      "id": "45ed8376608ca025dbb17b614029a898dc370f7a9c3f05dbb15eb2a36e8d4f38",
+      "parameters": {
+        "n": 22
+      },
+      "private_key_representation": "One signed byte per exponent, followed by the public coefficient.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Field and primes determined by the selected configuration.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Fixed-width little-endian Montgomery coefficients and a 32-byte SHA3-256 output.",
+      "sizes": {
+        "ciphertext": 14,
+        "private_key": 36,
+        "public_key": 14,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "csidh-n23",
+      "correctness": {
+        "claim": "Completed honest exchanges agree under the class action. Bounded sampling, validation and action can abort.",
+        "status": "conditional-action-agreement"
+      },
+      "id": "751895093144e96c13211d4c67da25d9706401143f72327587516edb34d199c7",
+      "parameters": {
+        "n": 23
+      },
+      "private_key_representation": "One signed byte per exponent, followed by the public coefficient.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Field and primes determined by the selected configuration.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Fixed-width little-endian Montgomery coefficients and a 32-byte SHA3-256 output.",
+      "sizes": {
+        "ciphertext": 15,
+        "private_key": 38,
+        "public_key": 15,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "csidh-n24",
+      "correctness": {
+        "claim": "Completed honest exchanges agree under the class action. Bounded sampling, validation and action can abort.",
+        "status": "conditional-action-agreement"
+      },
+      "id": "fdb5190ebe3276e2552dbb9acd9c4a71626b3ce37059c249d3bcc4e26a0d6ab0",
+      "parameters": {
+        "n": 24
+      },
+      "private_key_representation": "One signed byte per exponent, followed by the public coefficient.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Field and primes determined by the selected configuration.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Fixed-width little-endian Montgomery coefficients and a 32-byte SHA3-256 output.",
+      "sizes": {
+        "ciphertext": 16,
+        "private_key": 40,
+        "public_key": 16,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "csidh-n25",
+      "correctness": {
+        "claim": "Completed honest exchanges agree under the class action. Bounded sampling, validation and action can abort.",
+        "status": "conditional-action-agreement"
+      },
+      "id": "a0e5177afbaf256cc4cdd8b8b67b08cf80e4ea29a0f46c673e7f4048e9ceda7e",
+      "parameters": {
+        "n": 25
+      },
+      "private_key_representation": "One signed byte per exponent, followed by the public coefficient.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Field and primes determined by the selected configuration.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Fixed-width little-endian Montgomery coefficients and a 32-byte SHA3-256 output.",
+      "sizes": {
+        "ciphertext": 17,
+        "private_key": 42,
+        "public_key": 17,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "csidh-n26",
+      "correctness": {
+        "claim": "Completed honest exchanges agree under the class action. Bounded sampling, validation and action can abort.",
+        "status": "conditional-action-agreement"
+      },
+      "id": "cef0f43b3e33d9da742993627a2543fbe6f8358922ecff5065c06df663dadf3c",
+      "parameters": {
+        "n": 26
+      },
+      "private_key_representation": "One signed byte per exponent, followed by the public coefficient.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Field and primes determined by the selected configuration.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Fixed-width little-endian Montgomery coefficients and a 32-byte SHA3-256 output.",
+      "sizes": {
+        "ciphertext": 17,
+        "private_key": 43,
+        "public_key": 17,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "csidh-n27",
+      "correctness": {
+        "claim": "Completed honest exchanges agree under the class action. Bounded sampling, validation and action can abort.",
+        "status": "conditional-action-agreement"
+      },
+      "id": "7941cc3b15cca04a50247e27d70def054fc376ef1486a236631ed7ab9cb72d9f",
+      "parameters": {
+        "n": 27
+      },
+      "private_key_representation": "One signed byte per exponent, followed by the public coefficient.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Field and primes determined by the selected configuration.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Fixed-width little-endian Montgomery coefficients and a 32-byte SHA3-256 output.",
+      "sizes": {
+        "ciphertext": 18,
+        "private_key": 45,
+        "public_key": 18,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "csidh-n28",
+      "correctness": {
+        "claim": "Completed honest exchanges agree under the class action. Bounded sampling, validation and action can abort.",
+        "status": "conditional-action-agreement"
+      },
+      "id": "266af75102b354bc1410569f86a31ef0c8b7438d7190a1025bbb9122437ea7ea",
+      "parameters": {
+        "n": 28
+      },
+      "private_key_representation": "One signed byte per exponent, followed by the public coefficient.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Field and primes determined by the selected configuration.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Fixed-width little-endian Montgomery coefficients and a 32-byte SHA3-256 output.",
+      "sizes": {
+        "ciphertext": 19,
+        "private_key": 47,
+        "public_key": 19,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "csidh-n29",
+      "correctness": {
+        "claim": "Completed honest exchanges agree under the class action. Bounded sampling, validation and action can abort.",
+        "status": "conditional-action-agreement"
+      },
+      "id": "d94655f0b45283f316f0f648ffe8f188d73f57739bc0c85db8a93854100225da",
+      "parameters": {
+        "n": 29
+      },
+      "private_key_representation": "One signed byte per exponent, followed by the public coefficient.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Field and primes determined by the selected configuration.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Fixed-width little-endian Montgomery coefficients and a 32-byte SHA3-256 output.",
+      "sizes": {
+        "ciphertext": 20,
+        "private_key": 49,
+        "public_key": 20,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "csidh-n30",
+      "correctness": {
+        "claim": "Completed honest exchanges agree under the class action. Bounded sampling, validation and action can abort.",
+        "status": "conditional-action-agreement"
+      },
+      "id": "eed4dab1325a822b2b2e3b5eb676ebe654b6a93ae2895c6139aee08d86cd79b7",
+      "parameters": {
+        "n": 30
+      },
+      "private_key_representation": "One signed byte per exponent, followed by the public coefficient.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Field and primes determined by the selected configuration.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Fixed-width little-endian Montgomery coefficients and a 32-byte SHA3-256 output.",
+      "sizes": {
+        "ciphertext": 21,
+        "private_key": 51,
+        "public_key": 21,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "csidh-n31",
+      "correctness": {
+        "claim": "Completed honest exchanges agree under the class action. Bounded sampling, validation and action can abort.",
+        "status": "conditional-action-agreement"
+      },
+      "id": "b83ce5fe906ec1d0b44a7946fdf98aa9df1bb781401cca9f5c54c2ff664da064",
+      "parameters": {
+        "n": 31
+      },
+      "private_key_representation": "One signed byte per exponent, followed by the public coefficient.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Field and primes determined by the selected configuration.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Fixed-width little-endian Montgomery coefficients and a 32-byte SHA3-256 output.",
+      "sizes": {
+        "ciphertext": 22,
+        "private_key": 53,
+        "public_key": 22,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "csidh-n32",
+      "correctness": {
+        "claim": "Completed honest exchanges agree under the class action. Bounded sampling, validation and action can abort.",
+        "status": "conditional-action-agreement"
+      },
+      "id": "5a7cf34124dd5aad3a27230915712a330115f7f2006ca239fd5f1813ec4bb578",
+      "parameters": {
+        "n": 32
+      },
+      "private_key_representation": "One signed byte per exponent, followed by the public coefficient.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Field and primes determined by the selected configuration.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Fixed-width little-endian Montgomery coefficients and a 32-byte SHA3-256 output.",
+      "sizes": {
+        "ciphertext": 23,
+        "private_key": 55,
+        "public_key": 23,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "csidh-n33",
+      "correctness": {
+        "claim": "Completed honest exchanges agree under the class action. Bounded sampling, validation and action can abort.",
+        "status": "conditional-action-agreement"
+      },
+      "id": "4c9f0bded8716d7c7ccef524d6f36350bdac247fa14a1fad51174b0234a3606d",
+      "parameters": {
+        "n": 33
+      },
+      "private_key_representation": "One signed byte per exponent, followed by the public coefficient.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Field and primes determined by the selected configuration.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Fixed-width little-endian Montgomery coefficients and a 32-byte SHA3-256 output.",
+      "sizes": {
+        "ciphertext": 24,
+        "private_key": 57,
+        "public_key": 24,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "csidh-n34",
+      "correctness": {
+        "claim": "Completed honest exchanges agree under the class action. Bounded sampling, validation and action can abort.",
+        "status": "conditional-action-agreement"
+      },
+      "id": "b4910e93e016c8ff2e13313a4e5ec4cb8b55434f49756da0f48feefa00bf7f10",
+      "parameters": {
+        "n": 34
+      },
+      "private_key_representation": "One signed byte per exponent, followed by the public coefficient.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Field and primes determined by the selected configuration.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Fixed-width little-endian Montgomery coefficients and a 32-byte SHA3-256 output.",
+      "sizes": {
+        "ciphertext": 24,
+        "private_key": 58,
+        "public_key": 24,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "csidh-n35",
+      "correctness": {
+        "claim": "Completed honest exchanges agree under the class action. Bounded sampling, validation and action can abort.",
+        "status": "conditional-action-agreement"
+      },
+      "id": "bd1f76e64f5719831ceb2d13e16ba8a3738922ba8e29169e948d57f22ef1d490",
+      "parameters": {
+        "n": 35
+      },
+      "private_key_representation": "One signed byte per exponent, followed by the public coefficient.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Field and primes determined by the selected configuration.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Fixed-width little-endian Montgomery coefficients and a 32-byte SHA3-256 output.",
+      "sizes": {
+        "ciphertext": 25,
+        "private_key": 60,
+        "public_key": 25,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "csidh-n36",
+      "correctness": {
+        "claim": "Completed honest exchanges agree under the class action. Bounded sampling, validation and action can abort.",
+        "status": "conditional-action-agreement"
+      },
+      "id": "99bd2d55e5421cfc19d1c175ee2eb064eb2c5ba10a97df543a11f7000c1f6be7",
+      "parameters": {
+        "n": 36
+      },
+      "private_key_representation": "One signed byte per exponent, followed by the public coefficient.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Field and primes determined by the selected configuration.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Fixed-width little-endian Montgomery coefficients and a 32-byte SHA3-256 output.",
+      "sizes": {
+        "ciphertext": 26,
+        "private_key": 62,
+        "public_key": 26,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "csidh-n37",
+      "correctness": {
+        "claim": "Completed honest exchanges agree under the class action. Bounded sampling, validation and action can abort.",
+        "status": "conditional-action-agreement"
+      },
+      "id": "fda0c6389afbb1b5aea165979cc785e11c30b33530bc0dfabecdd53e7ebb7618",
+      "parameters": {
+        "n": 37
+      },
+      "private_key_representation": "One signed byte per exponent, followed by the public coefficient.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Field and primes determined by the selected configuration.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Fixed-width little-endian Montgomery coefficients and a 32-byte SHA3-256 output.",
+      "sizes": {
+        "ciphertext": 27,
+        "private_key": 64,
+        "public_key": 27,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "csidh-n38",
+      "correctness": {
+        "claim": "Completed honest exchanges agree under the class action. Bounded sampling, validation and action can abort.",
+        "status": "conditional-action-agreement"
+      },
+      "id": "e2b26277dc50a20cd6564702c1c2a65eea7457819e6ebef1c1baa344775a7d75",
+      "parameters": {
+        "n": 38
+      },
+      "private_key_representation": "One signed byte per exponent, followed by the public coefficient.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Field and primes determined by the selected configuration.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Fixed-width little-endian Montgomery coefficients and a 32-byte SHA3-256 output.",
+      "sizes": {
+        "ciphertext": 28,
+        "private_key": 66,
+        "public_key": 28,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "csidh-n39",
+      "correctness": {
+        "claim": "Completed honest exchanges agree under the class action. Bounded sampling, validation and action can abort.",
+        "status": "conditional-action-agreement"
+      },
+      "id": "131f89cde83c459d0543c7656657fc87f4113523d43ec5018f81d33bf58d45c5",
+      "parameters": {
+        "n": 39
+      },
+      "private_key_representation": "One signed byte per exponent, followed by the public coefficient.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Field and primes determined by the selected configuration.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Fixed-width little-endian Montgomery coefficients and a 32-byte SHA3-256 output.",
+      "sizes": {
+        "ciphertext": 29,
+        "private_key": 68,
+        "public_key": 29,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "csidh-n40",
+      "correctness": {
+        "claim": "Completed honest exchanges agree under the class action. Bounded sampling, validation and action can abort.",
+        "status": "conditional-action-agreement"
+      },
+      "id": "11a632165a08793e6b292a5e3448cff02dc68727c67c46c3e22d1893ecf212e5",
+      "parameters": {
+        "n": 40
+      },
+      "private_key_representation": "One signed byte per exponent, followed by the public coefficient.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Field and primes determined by the selected configuration.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Fixed-width little-endian Montgomery coefficients and a 32-byte SHA3-256 output.",
+      "sizes": {
+        "ciphertext": 30,
+        "private_key": 70,
+        "public_key": 30,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "csidh-n41",
+      "correctness": {
+        "claim": "Completed honest exchanges agree under the class action. Bounded sampling, validation and action can abort.",
+        "status": "conditional-action-agreement"
+      },
+      "id": "98abf394427b9004e9bf81635331c908dcdf653de21098d22ca879d257bfc5d1",
+      "parameters": {
+        "n": 41
+      },
+      "private_key_representation": "One signed byte per exponent, followed by the public coefficient.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Field and primes determined by the selected configuration.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Fixed-width little-endian Montgomery coefficients and a 32-byte SHA3-256 output.",
+      "sizes": {
+        "ciphertext": 31,
+        "private_key": 72,
+        "public_key": 31,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "csidh-n42",
+      "correctness": {
+        "claim": "Completed honest exchanges agree under the class action. Bounded sampling, validation and action can abort.",
+        "status": "conditional-action-agreement"
+      },
+      "id": "7f2e1e4c042be43469272d5ce661d670ad2c68b83419e297ec7604830720a795",
+      "parameters": {
+        "n": 42
+      },
+      "private_key_representation": "One signed byte per exponent, followed by the public coefficient.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Field and primes determined by the selected configuration.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Fixed-width little-endian Montgomery coefficients and a 32-byte SHA3-256 output.",
+      "sizes": {
+        "ciphertext": 32,
+        "private_key": 74,
+        "public_key": 32,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "csidh-n43",
+      "correctness": {
+        "claim": "Completed honest exchanges agree under the class action. Bounded sampling, validation and action can abort.",
+        "status": "conditional-action-agreement"
+      },
+      "id": "3599500179028289546bff0da0e4ddb73d5d157c64887a5f0a2d39c20db78616",
+      "parameters": {
+        "n": 43
+      },
+      "private_key_representation": "One signed byte per exponent, followed by the public coefficient.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Field and primes determined by the selected configuration.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Fixed-width little-endian Montgomery coefficients and a 32-byte SHA3-256 output.",
+      "sizes": {
+        "ciphertext": 33,
+        "private_key": 76,
+        "public_key": 33,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "csidh-n44",
+      "correctness": {
+        "claim": "Completed honest exchanges agree under the class action. Bounded sampling, validation and action can abort.",
+        "status": "conditional-action-agreement"
+      },
+      "id": "1cb85001e0809e406fea145cde7128e966135eae2040de33b0a0a7391bdb6889",
+      "parameters": {
+        "n": 44
+      },
+      "private_key_representation": "One signed byte per exponent, followed by the public coefficient.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Field and primes determined by the selected configuration.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Fixed-width little-endian Montgomery coefficients and a 32-byte SHA3-256 output.",
+      "sizes": {
+        "ciphertext": 34,
+        "private_key": 78,
+        "public_key": 34,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "csidh-n45",
+      "correctness": {
+        "claim": "Completed honest exchanges agree under the class action. Bounded sampling, validation and action can abort.",
+        "status": "conditional-action-agreement"
+      },
+      "id": "e5853f79811c8323680fd25627ed6be431dc549ac1ec0bcbf306dec57f3cb6a1",
+      "parameters": {
+        "n": 45
+      },
+      "private_key_representation": "One signed byte per exponent, followed by the public coefficient.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Field and primes determined by the selected configuration.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Fixed-width little-endian Montgomery coefficients and a 32-byte SHA3-256 output.",
+      "sizes": {
+        "ciphertext": 35,
+        "private_key": 80,
+        "public_key": 35,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "csidh-n46",
+      "correctness": {
+        "claim": "Completed honest exchanges agree under the class action. Bounded sampling, validation and action can abort.",
+        "status": "conditional-action-agreement"
+      },
+      "id": "4c515b0a4ca92fe27a38f8374f76d10bd0adb5ff5c4e5005a4950af32600a764",
+      "parameters": {
+        "n": 46
+      },
+      "private_key_representation": "One signed byte per exponent, followed by the public coefficient.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Field and primes determined by the selected configuration.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Fixed-width little-endian Montgomery coefficients and a 32-byte SHA3-256 output.",
+      "sizes": {
+        "ciphertext": 36,
+        "private_key": 82,
+        "public_key": 36,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "csidh-n47",
+      "correctness": {
+        "claim": "Completed honest exchanges agree under the class action. Bounded sampling, validation and action can abort.",
+        "status": "conditional-action-agreement"
+      },
+      "id": "53df5813b9686b2269e88268d2d19c743f923b443b9c475b981d653bf709bfba",
+      "parameters": {
+        "n": 47
+      },
+      "private_key_representation": "One signed byte per exponent, followed by the public coefficient.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Field and primes determined by the selected configuration.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Fixed-width little-endian Montgomery coefficients and a 32-byte SHA3-256 output.",
+      "sizes": {
+        "ciphertext": 37,
+        "private_key": 84,
+        "public_key": 37,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "csidh-n48",
+      "correctness": {
+        "claim": "Completed honest exchanges agree under the class action. Bounded sampling, validation and action can abort.",
+        "status": "conditional-action-agreement"
+      },
+      "id": "9a2bc512a4cf7bd4e2fc3acb4210f834525a1bff9134faa177908cce140ca5e7",
+      "parameters": {
+        "n": 48
+      },
+      "private_key_representation": "One signed byte per exponent, followed by the public coefficient.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Field and primes determined by the selected configuration.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Fixed-width little-endian Montgomery coefficients and a 32-byte SHA3-256 output.",
+      "sizes": {
+        "ciphertext": 38,
+        "private_key": 86,
+        "public_key": 38,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "csidh-n49",
+      "correctness": {
+        "claim": "Completed honest exchanges agree under the class action. Bounded sampling, validation and action can abort.",
+        "status": "conditional-action-agreement"
+      },
+      "id": "3e57053b4e42a8c74a1b1737d55d124b0fd0c8e8af4e411d8fe9e4fb0a05b9bd",
+      "parameters": {
+        "n": 49
+      },
+      "private_key_representation": "One signed byte per exponent, followed by the public coefficient.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Field and primes determined by the selected configuration.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Fixed-width little-endian Montgomery coefficients and a 32-byte SHA3-256 output.",
+      "sizes": {
+        "ciphertext": 39,
+        "private_key": 88,
+        "public_key": 39,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "csidh-n50",
+      "correctness": {
+        "claim": "Completed honest exchanges agree under the class action. Bounded sampling, validation and action can abort.",
+        "status": "conditional-action-agreement"
+      },
+      "id": "03bc6d4b46941900ac8d43e75460c0c7211d6977b6e7ded4a935322ea97e5d48",
+      "parameters": {
+        "n": 50
+      },
+      "private_key_representation": "One signed byte per exponent, followed by the public coefficient.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Field and primes determined by the selected configuration.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Fixed-width little-endian Montgomery coefficients and a 32-byte SHA3-256 output.",
+      "sizes": {
+        "ciphertext": 40,
+        "private_key": 90,
+        "public_key": 40,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "csidh-n51",
+      "correctness": {
+        "claim": "Completed honest exchanges agree under the class action. Bounded sampling, validation and action can abort.",
+        "status": "conditional-action-agreement"
+      },
+      "id": "6b351b6249dac9d7431630a14a5b81a72a635506889b12de2bd672612dd8938d",
+      "parameters": {
+        "n": 51
+      },
+      "private_key_representation": "One signed byte per exponent, followed by the public coefficient.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Field and primes determined by the selected configuration.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Fixed-width little-endian Montgomery coefficients and a 32-byte SHA3-256 output.",
+      "sizes": {
+        "ciphertext": 41,
+        "private_key": 92,
+        "public_key": 41,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "csidh-n52",
+      "correctness": {
+        "claim": "Completed honest exchanges agree under the class action. Bounded sampling, validation and action can abort.",
+        "status": "conditional-action-agreement"
+      },
+      "id": "27246225db2ab941e92bcdd6fc438d24682d1fbd5ff91cf3002b1b0129e6ac7f",
+      "parameters": {
+        "n": 52
+      },
+      "private_key_representation": "One signed byte per exponent, followed by the public coefficient.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Field and primes determined by the selected configuration.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Fixed-width little-endian Montgomery coefficients and a 32-byte SHA3-256 output.",
+      "sizes": {
+        "ciphertext": 42,
+        "private_key": 94,
+        "public_key": 42,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "csidh-n53",
+      "correctness": {
+        "claim": "Completed honest exchanges agree under the class action. Bounded sampling, validation and action can abort.",
+        "status": "conditional-action-agreement"
+      },
+      "id": "d56e0888e5d8ea82722c3ebffbdb72d99a22f0f62b404241f9a08dca97f93fea",
+      "parameters": {
+        "n": 53
+      },
+      "private_key_representation": "One signed byte per exponent, followed by the public coefficient.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Field and primes determined by the selected configuration.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Fixed-width little-endian Montgomery coefficients and a 32-byte SHA3-256 output.",
+      "sizes": {
+        "ciphertext": 43,
+        "private_key": 96,
+        "public_key": 43,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "csidh-n54",
+      "correctness": {
+        "claim": "Completed honest exchanges agree under the class action. Bounded sampling, validation and action can abort.",
+        "status": "conditional-action-agreement"
+      },
+      "id": "a9365533f5fab37650bd79c73900d4c465ba86d54038ffca337af40b7c1ad185",
+      "parameters": {
+        "n": 54
+      },
+      "private_key_representation": "One signed byte per exponent, followed by the public coefficient.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Field and primes determined by the selected configuration.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Fixed-width little-endian Montgomery coefficients and a 32-byte SHA3-256 output.",
+      "sizes": {
+        "ciphertext": 44,
+        "private_key": 98,
+        "public_key": 44,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "csidh-n55",
+      "correctness": {
+        "claim": "Completed honest exchanges agree under the class action. Bounded sampling, validation and action can abort.",
+        "status": "conditional-action-agreement"
+      },
+      "id": "24765f2c8c9e3fce86eae1fa3c7767c18535d2a0c9c4d4d546ba1153d8cad52f",
+      "parameters": {
+        "n": 55
+      },
+      "private_key_representation": "One signed byte per exponent, followed by the public coefficient.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Field and primes determined by the selected configuration.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Fixed-width little-endian Montgomery coefficients and a 32-byte SHA3-256 output.",
+      "sizes": {
+        "ciphertext": 45,
+        "private_key": 100,
+        "public_key": 45,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "csidh-n56",
+      "correctness": {
+        "claim": "Completed honest exchanges agree under the class action. Bounded sampling, validation and action can abort.",
+        "status": "conditional-action-agreement"
+      },
+      "id": "101c02a69d4a78180909c16b926740e08da8832ccd378096c77d03c8d6ed69f6",
+      "parameters": {
+        "n": 56
+      },
+      "private_key_representation": "One signed byte per exponent, followed by the public coefficient.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Field and primes determined by the selected configuration.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Fixed-width little-endian Montgomery coefficients and a 32-byte SHA3-256 output.",
+      "sizes": {
+        "ciphertext": 46,
+        "private_key": 102,
+        "public_key": 46,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "csidh-n57",
+      "correctness": {
+        "claim": "Completed honest exchanges agree under the class action. Bounded sampling, validation and action can abort.",
+        "status": "conditional-action-agreement"
+      },
+      "id": "2bef2ce82c3835907f85d5910c262bfd633d9473ece065417c90d4817eadc12e",
+      "parameters": {
+        "n": 57
+      },
+      "private_key_representation": "One signed byte per exponent, followed by the public coefficient.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Field and primes determined by the selected configuration.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Fixed-width little-endian Montgomery coefficients and a 32-byte SHA3-256 output.",
+      "sizes": {
+        "ciphertext": 47,
+        "private_key": 104,
+        "public_key": 47,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "csidh-n58",
+      "correctness": {
+        "claim": "Completed honest exchanges agree under the class action. Bounded sampling, validation and action can abort.",
+        "status": "conditional-action-agreement"
+      },
+      "id": "9066aab77ed5332806d197c5674c671f9d3bb4abf8859dc45e7bb1a34dae67f8",
+      "parameters": {
+        "n": 58
+      },
+      "private_key_representation": "One signed byte per exponent, followed by the public coefficient.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Field and primes determined by the selected configuration.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Fixed-width little-endian Montgomery coefficients and a 32-byte SHA3-256 output.",
+      "sizes": {
+        "ciphertext": 48,
+        "private_key": 106,
+        "public_key": 48,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "csidh-n59",
+      "correctness": {
+        "claim": "Completed honest exchanges agree under the class action. Bounded sampling, validation and action can abort.",
+        "status": "conditional-action-agreement"
+      },
+      "id": "48b21255072ce6440569cc15a07269e1118b271e96dcae8af204f87f5bc497a6",
+      "parameters": {
+        "n": 59
+      },
+      "private_key_representation": "One signed byte per exponent, followed by the public coefficient.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Field and primes determined by the selected configuration.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Fixed-width little-endian Montgomery coefficients and a 32-byte SHA3-256 output.",
+      "sizes": {
+        "ciphertext": 49,
+        "private_key": 108,
+        "public_key": 49,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "csidh-n60",
+      "correctness": {
+        "claim": "Completed honest exchanges agree under the class action. Bounded sampling, validation and action can abort.",
+        "status": "conditional-action-agreement"
+      },
+      "id": "fbeaafabdcd5020d92aa3cde3c12e5bf93df5d41cc27cfeb57d65a5aa2f49acc",
+      "parameters": {
+        "n": 60
+      },
+      "private_key_representation": "One signed byte per exponent, followed by the public coefficient.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Field and primes determined by the selected configuration.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Fixed-width little-endian Montgomery coefficients and a 32-byte SHA3-256 output.",
+      "sizes": {
+        "ciphertext": 50,
+        "private_key": 110,
+        "public_key": 50,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "csidh-n61",
+      "correctness": {
+        "claim": "Completed honest exchanges agree under the class action. Bounded sampling, validation and action can abort.",
+        "status": "conditional-action-agreement"
+      },
+      "id": "40768ba1ecb8240d66497ac3972314dc43462031d3c09bb8c15d32b084329d88",
+      "parameters": {
+        "n": 61
+      },
+      "private_key_representation": "One signed byte per exponent, followed by the public coefficient.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Field and primes determined by the selected configuration.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Fixed-width little-endian Montgomery coefficients and a 32-byte SHA3-256 output.",
+      "sizes": {
+        "ciphertext": 51,
+        "private_key": 112,
+        "public_key": 51,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "csidh-n62",
+      "correctness": {
+        "claim": "Completed honest exchanges agree under the class action. Bounded sampling, validation and action can abort.",
+        "status": "conditional-action-agreement"
+      },
+      "id": "ba66c96c1ab2eaaacbfd4bf9e5202c0b0e036db5f872117ca415b4b08145c6c9",
+      "parameters": {
+        "n": 62
+      },
+      "private_key_representation": "One signed byte per exponent, followed by the public coefficient.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Field and primes determined by the selected configuration.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Fixed-width little-endian Montgomery coefficients and a 32-byte SHA3-256 output.",
+      "sizes": {
+        "ciphertext": 52,
+        "private_key": 114,
+        "public_key": 52,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "csidh-n63",
+      "correctness": {
+        "claim": "Completed honest exchanges agree under the class action. Bounded sampling, validation and action can abort.",
+        "status": "conditional-action-agreement"
+      },
+      "id": "fefeec6786d849d7e5aae4adaf26a6b20df5842222fe4e70e7862f93ca8273ab",
+      "parameters": {
+        "n": 63
+      },
+      "private_key_representation": "One signed byte per exponent, followed by the public coefficient.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Field and primes determined by the selected configuration.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Fixed-width little-endian Montgomery coefficients and a 32-byte SHA3-256 output.",
+      "sizes": {
+        "ciphertext": 53,
+        "private_key": 116,
+        "public_key": 53,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "csidh-n64",
+      "correctness": {
+        "claim": "Completed honest exchanges agree under the class action. Bounded sampling, validation and action can abort.",
+        "status": "conditional-action-agreement"
+      },
+      "id": "1555c896b9e404c704c962e7307fd906d27d97067d54331016019a0c349c2368",
+      "parameters": {
+        "n": 64
+      },
+      "private_key_representation": "One signed byte per exponent, followed by the public coefficient.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Field and primes determined by the selected configuration.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Fixed-width little-endian Montgomery coefficients and a 32-byte SHA3-256 output.",
+      "sizes": {
+        "ciphertext": 54,
+        "private_key": 118,
+        "public_key": 54,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "csidh-n65",
+      "correctness": {
+        "claim": "Completed honest exchanges agree under the class action. Bounded sampling, validation and action can abort.",
+        "status": "conditional-action-agreement"
+      },
+      "id": "1a69ec3cad940df6f91d18fc20206aa1b715fcd923b701412c3cb9511e49f5d2",
+      "parameters": {
+        "n": 65
+      },
+      "private_key_representation": "One signed byte per exponent, followed by the public coefficient.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Field and primes determined by the selected configuration.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Fixed-width little-endian Montgomery coefficients and a 32-byte SHA3-256 output.",
+      "sizes": {
+        "ciphertext": 55,
+        "private_key": 120,
+        "public_key": 55,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "csidh-n66",
+      "correctness": {
+        "claim": "Completed honest exchanges agree under the class action. Bounded sampling, validation and action can abort.",
+        "status": "conditional-action-agreement"
+      },
+      "id": "dc132a44feaf050225820bf3ba4bbd56a5474700407a8ab9ebd9a20bc1d5b2ce",
+      "parameters": {
+        "n": 66
+      },
+      "private_key_representation": "One signed byte per exponent, followed by the public coefficient.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Field and primes determined by the selected configuration.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Fixed-width little-endian Montgomery coefficients and a 32-byte SHA3-256 output.",
+      "sizes": {
+        "ciphertext": 56,
+        "private_key": 122,
+        "public_key": 56,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "csidh-n67",
+      "correctness": {
+        "claim": "Completed honest exchanges agree under the class action. Bounded sampling, validation and action can abort.",
+        "status": "conditional-action-agreement"
+      },
+      "id": "b9542f69d61e0f76fa6435dfdebf4e578f93a05435b95954a9f437f7f3cb0113",
+      "parameters": {
+        "n": 67
+      },
+      "private_key_representation": "One signed byte per exponent, followed by the public coefficient.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Field and primes determined by the selected configuration.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Fixed-width little-endian Montgomery coefficients and a 32-byte SHA3-256 output.",
+      "sizes": {
+        "ciphertext": 57,
+        "private_key": 124,
+        "public_key": 57,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "csidh-n68",
+      "correctness": {
+        "claim": "Completed honest exchanges agree under the class action. Bounded sampling, validation and action can abort.",
+        "status": "conditional-action-agreement"
+      },
+      "id": "67f2a7e4d4a4ec913d3cb7eb44a2234f06cb501266a11e2913b4bfbeb493021f",
+      "parameters": {
+        "n": 68
+      },
+      "private_key_representation": "One signed byte per exponent, followed by the public coefficient.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Field and primes determined by the selected configuration.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Fixed-width little-endian Montgomery coefficients and a 32-byte SHA3-256 output.",
+      "sizes": {
+        "ciphertext": 58,
+        "private_key": 126,
+        "public_key": 58,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "csidh-n69",
+      "correctness": {
+        "claim": "Completed honest exchanges agree under the class action. Bounded sampling, validation and action can abort.",
+        "status": "conditional-action-agreement"
+      },
+      "id": "c1d9df3b6f531d3669f3eac3a6a6a9d46bdcbd6f358d0ecc4b7d1c0891403e20",
+      "parameters": {
+        "n": 69
+      },
+      "private_key_representation": "One signed byte per exponent, followed by the public coefficient.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Field and primes determined by the selected configuration.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Fixed-width little-endian Montgomery coefficients and a 32-byte SHA3-256 output.",
+      "sizes": {
+        "ciphertext": 59,
+        "private_key": 128,
+        "public_key": 59,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "csidh-n70",
+      "correctness": {
+        "claim": "Completed honest exchanges agree under the class action. Bounded sampling, validation and action can abort.",
+        "status": "conditional-action-agreement"
+      },
+      "id": "56d9a891b951bda49cf2ba91bcfcc110ee54ceb905fd42a237b90ace73342a5e",
+      "parameters": {
+        "n": 70
+      },
+      "private_key_representation": "One signed byte per exponent, followed by the public coefficient.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Field and primes determined by the selected configuration.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Fixed-width little-endian Montgomery coefficients and a 32-byte SHA3-256 output.",
+      "sizes": {
+        "ciphertext": 60,
+        "private_key": 130,
+        "public_key": 60,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "csidh-n71",
+      "correctness": {
+        "claim": "Completed honest exchanges agree under the class action. Bounded sampling, validation and action can abort.",
+        "status": "conditional-action-agreement"
+      },
+      "id": "edf0c2df2040b4ee08dcad3c83e0f006431c6ac9e50ded89f0fd93448443afdb",
+      "parameters": {
+        "n": 71
+      },
+      "private_key_representation": "One signed byte per exponent, followed by the public coefficient.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Field and primes determined by the selected configuration.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Fixed-width little-endian Montgomery coefficients and a 32-byte SHA3-256 output.",
+      "sizes": {
+        "ciphertext": 61,
+        "private_key": 132,
+        "public_key": 61,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "csidh-n72",
+      "correctness": {
+        "claim": "Completed honest exchanges agree under the class action. Bounded sampling, validation and action can abort.",
+        "status": "conditional-action-agreement"
+      },
+      "id": "9baea4ad5064d1408c9deac517a32f6d488b53cf0efc5ebcf08199d9ef7a7f4f",
+      "parameters": {
+        "n": 72
+      },
+      "private_key_representation": "One signed byte per exponent, followed by the public coefficient.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Field and primes determined by the selected configuration.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Fixed-width little-endian Montgomery coefficients and a 32-byte SHA3-256 output.",
+      "sizes": {
+        "ciphertext": 62,
+        "private_key": 134,
+        "public_key": 62,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "csidh-n73",
+      "correctness": {
+        "claim": "Completed honest exchanges agree under the class action. Bounded sampling, validation and action can abort.",
+        "status": "conditional-action-agreement"
+      },
+      "id": "964149640b44177de23a155415d1963374607207476a26f0ae34d3b8b40e6b20",
+      "parameters": {
+        "n": 73
+      },
+      "private_key_representation": "One signed byte per exponent, followed by the public coefficient.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Field and primes determined by the selected configuration.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Fixed-width little-endian Montgomery coefficients and a 32-byte SHA3-256 output.",
+      "sizes": {
+        "ciphertext": 63,
+        "private_key": 136,
+        "public_key": 63,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "csidh-n74",
+      "correctness": {
+        "claim": "Completed honest exchanges agree under the class action. Bounded sampling, validation and action can abort.",
+        "status": "conditional-action-agreement"
+      },
+      "id": "de5a7977c717d127acae422c0c54b2cbd67a8c94c56a2d63c88e1f70803f0421",
+      "parameters": {
+        "n": 74
+      },
+      "private_key_representation": "One signed byte per exponent, followed by the public coefficient.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Field and primes determined by the selected configuration.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Fixed-width little-endian Montgomery coefficients and a 32-byte SHA3-256 output.",
+      "sizes": {
+        "ciphertext": 64,
+        "private_key": 138,
+        "public_key": 64,
+        "shared_secret": 32
+      }
+    }
+  ],
+  "format": "crucible-construction-v1",
+  "parameter_domain": {
+    "kind": "enumerated",
+    "meaning": "The number of odd primes determines the entire field, coefficient width and exponent distribution."
+  },
+  "release": "csidh-action-v1",
+  "scheme": "csidh-kem",
+  "specification_method": "file-sha256",
+  "specification_sha256": "5afee9a254c6735ecf2fdb69b667de91679214d8d71ac94b4ed8b1f70b46a9d0",
+  "specification_source": "specification.txt"
+}

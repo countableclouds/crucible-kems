@@ -36,6 +36,10 @@
     {
       "id": "mr39",
       "package": "schemes/mr39/package.json"
+    },
+    {
+      "id": "csidh-kem",
+      "package": "schemes/csidh-kem/package.json"
     }
   ]
 }
