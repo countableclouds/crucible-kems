@@ -12,6 +12,10 @@ Level 1 uses 11 odd primes. Each level adds one, up to 74 at level 64.
 The count measures the size of the parameter set. Some early levels are
 deliberately small. Concrete recovery costs across the route remain uncalibrated.
 
+[Distribution checks](DISTRIBUTION.md) show that every class occurs at the
+first three levels. At the final level there are fewer exponent vectors than
+classes. The analysis includes a reproducible count for each early level.
+
 ## Scope and credits
 
 This research profile builds on [CSIDH](https://joostrenes.nl/publications/csidh.pdf),

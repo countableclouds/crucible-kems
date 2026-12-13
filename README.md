@@ -79,9 +79,9 @@ through a PR. Preserve its specified behavior and include focused tests and evid
 for claimed gains. Practical improvements should justify their maintenance cost.
 
 See [contributing](CONTRIBUTING.md) and [the documentation index](docs/README.md).
-The catalogue covers finite-field
-DH, RSA, elliptic-curve DH, ML-KEM, FrodoKEM, Streamlined NTRU Prime, HQC, Classic
-McEliece and MR39, with separately identified published and research constructions.
+The catalogue covers finite-field DH, RSA, elliptic-curve DH, ML-KEM, FrodoKEM,
+Streamlined NTRU Prime, HQC, Classic McEliece, MR39 and [CSIDH-KEM](schemes/csidh-kem/README.md).
+The catalogue distinguishes published constructions from research variants.
 
 Run the source checks with the documented Clang toolchain and Node.js installed:
 
