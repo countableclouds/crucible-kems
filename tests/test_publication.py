@@ -12,12 +12,20 @@ from crucible_schemes import publication as p
 class PublicationTests(unittest.TestCase):
     def test_all_approved_bindings_resolve_to_complete_routes(self):
         entries = p.registry()
-        self.assertEqual(len(entries), 16)
-        self.assertEqual(sum(len(x['profiles']) for x in entries), 469)
+        self.assertEqual(len(entries), 17)
+        self.assertEqual(sum(len(x['profiles']) for x in entries), 501)
         for entry in entries:
             bound = p.resolve(entry)
             self.assertEqual(bound['scheme_id'], entry['website_scheme'])
             self.assertEqual(len(bound['implementation']['sha256']), 64)
+
+    def test_mr39_keeps_the_same_profile_mapping_as_more_bindings_join(self):
+        entry = next(x for x in p.registry() if x['scheme'] == 'mr39')
+        bound = p.resolve(entry)
+        self.assertEqual([x['profile_id'] for x in bound['profiles']],
+                         [f'mr39-m{m}' for m in (9, 11, 14, 18, 23, 30, 39, 50, 64, 81)])
+        self.assertEqual(p.c.digest(bound),
+                         '2126f1e4009d2bdedd48300167a6aacb0137bf65c0246a964d83d5e195f20d6f')
 
     def test_csidh_binds_the_complete_ordered_website_profile_list(self):
         entry = next(x for x in p.registry() if x['scheme'] == 'csidh-kem')
@@ -54,9 +62,9 @@ class PublicationTests(unittest.TestCase):
         expected = {x['website_scheme'] + '@' + x['website_version'] for x in p.registry()}
         with patch.object(p.subprocess, 'check_output', side_effect=AssertionError('all must not inspect a changed-only subset')):
             selected = p.changed_jobs('a' * 40, only='all')
-        self.assertEqual(len(selected), 16)
+        self.assertEqual(len(selected), 17)
         self.assertEqual({x['key'] for x in selected}, expected)
-        self.assertEqual(sum(len(x['profiles']) for x in p.registry()), 469)
+        self.assertEqual(sum(len(x['profiles']) for x in p.registry()), 501)
         self.assertEqual([x['key'] for x in p.changed_jobs(only='dhkem-x25519@1')], ['dhkem-x25519@1'])
         for selector in ('ALL', ' all ', 'all@1', 'unknown-scheme'):
             with self.subTest(selector=selector), self.assertRaisesRegex(ValueError, 'No approved'):
@@ -67,7 +75,7 @@ class PublicationTests(unittest.TestCase):
         with patch.object(p.subprocess, 'check_output', side_effect=['implementations/dh_research_adapter.c\n', old]):
             self.assertEqual([x['key'] for x in p.changed_jobs('a' * 40)], ['teaching-dh-kem@7'])
         with patch.object(p.subprocess, 'check_output', side_effect=['instruments/stack8m/runner.c\n', old]):
-            self.assertEqual(len(p.changed_jobs('a' * 40)), 16)
+            self.assertEqual(len(p.changed_jobs('a' * 40)), 17)
         for name in ('schemes/teaching-dh-kem/constructions/7/README.md', 'scripts/reproduce_hqc_attack.py'):
             with patch.object(p.subprocess, 'check_output', return_value=name + '\n'):
                 self.assertEqual(p.changed_jobs('a' * 40), [])

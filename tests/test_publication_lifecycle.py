@@ -48,7 +48,7 @@ class LifecycleTests(unittest.TestCase):
         self.assertIn('profiles/linux-massif-worker-v2.json',paths)
         old=json.dumps({'bindings':p.registry()}).encode()
         with patch.object(p.subprocess,'check_output',side_effect=['profiles/linux-massif-worker-v2.json\n',old]):
-            self.assertEqual(len(p.changed_jobs('a'*40)),16)
+            self.assertEqual(len(p.changed_jobs('a'*40)),17)
 
     def test_docs_only_source_change_preserves_fingerprints(self):
         another=p.desired(p.source_identity('d'*40,124,1))
@@ -73,7 +73,7 @@ class LifecycleTests(unittest.TestCase):
                 patch.object(cli,'upload_json',side_effect=[self.receipt(),{'accepted':True}]) as send:
             result=cli.plan_jobs(None,self.key,'https://crucible.invalid')
             self.assertEqual(len(result),1)
-            self.assertEqual(len(send.call_args_list[0].args[0]['bindings']),16)
+            self.assertEqual(len(send.call_args_list[0].args[0]['bindings']),17)
             self.assertEqual(send.call_args_list[1].args[0]['phase'],'queued')
         with patch.dict(os.environ,env),patch.object(cli,'github_json',return_value={'object':{'sha':'d'*40}}),\
                 patch.object(cli,'upload_json') as send,self.assertRaises(ValueError):
@@ -206,10 +206,10 @@ class LifecycleTests(unittest.TestCase):
     def test_explicit_all_planner_queues_each_binding_once_after_full_snapshot(self):
         env={'GITHUB_SHA':'a'*40,'GITHUB_RUN_ID':'123','GITHUB_RUN_ATTEMPT':'2'}
         with patch.dict(os.environ,env),patch.object(cli,'github_json',return_value={'object':{'sha':'a'*40}}),\
-                patch.object(cli,'upload_json',side_effect=[self.receipt()]+[{'accepted':True}]*16) as send:
+                patch.object(cli,'upload_json',side_effect=[self.receipt()]+[{'accepted':True}]*17) as send:
             result=cli.plan_jobs(None,'all','https://crucible.invalid')
-        self.assertEqual(len(result),16)
-        self.assertEqual(len(send.call_args_list),17)
+        self.assertEqual(len(result),17)
+        self.assertEqual(len(send.call_args_list),18)
         self.assertEqual(send.call_args_list[0].args[0]['format'],'crucible-resource-desired-v1')
         queued=[call.args[0] for call in send.call_args_list[1:]]
         self.assertEqual({row['scheme_id']+'@'+row['version'] for row in queued},{job['key'] for job in result})
@@ -228,8 +228,8 @@ class LifecycleTests(unittest.TestCase):
                 self.assertEqual(cli.main(),0)
             values=dict(line.split('=',1) for line in output.read_text().splitlines())
         jobs=json.loads(values['matrix'])['include']
-        self.assertEqual(values['count'],'16')
-        self.assertEqual(len(jobs),16)
+        self.assertEqual(values['count'],'17')
+        self.assertEqual(len(jobs),17)
         self.assertEqual({job['key'] for job in jobs},{row['website_scheme']+'@'+row['website_version'] for row in p.registry()})
 
     def test_job_evidence_is_exact_attempt_binding_and_source_not_matrix_aggregate(self):
@@ -298,7 +298,14 @@ class LifecycleTests(unittest.TestCase):
                 'configurations':[{'id':row['configuration']} for row in binding['profiles']]}
             outcomes={'status':'complete','outcomes':[{field:{'status':'measured'}
                 for field in ('native','rss','stack','massif')} for _ in binding['profiles']]}
-            docs={'plan.json':plan,'workflow.json':outcomes,'resources.json':{'configurations':[]}}
+            record={'status':'measured','profile':{'sampling':{'workers':5,'trials':20}},
+                'computation':{op:{'complete':True,'recorded':100,'planned':100,
+                                    'duration_ns':{'n':100,'median':1000},'worker_medians_ns':[1000]*5}
+                               for op in ('keygen','encapsulate','decapsulate')}}
+            docs={'plan.json':plan,'workflow.json':outcomes,'resources.json':{
+                'configurations':[{'scheme':binding['scheme'], 'release':binding['release'],
+                                    'configuration':row['id'],'native_evidence':[record]}
+                                  for row in plan['configurations']]}}
             for name,value in docs.items():(bundle/name).write_bytes(p.c.canonical(value))
             # Preserve explicit synthetic support bytes as a packaging fixture;
             # this bundle makes no KAT execution claim.
@@ -323,6 +330,52 @@ class LifecycleTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory,self.assertRaises(ValueError):
             p.package_failure(Path(directory)/'none',Path(directory)/'out.zip',key=self.key,source=self.source,
                 expected=self.expected,job={**self.job,'conclusion':'success'},outcome='timed_out',reason='measurement_timeout')
+
+    def test_timing_hold_retains_evidence_and_never_publishes_a_graph(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory)
+            bundle=root/'measurements'
+            bundle.mkdir()
+            (bundle/'resources.json').write_text('{"timing_review":{"flagged":[{"position":43}]}}')
+            job={**self.job,'conclusion':'success'}
+            with (patch.object(cli,'workflow_source',return_value=self.source),
+                  patch.object(cli,'measurement_job',return_value=job),
+                  patch.object(p,'package',side_effect=p.TimingReviewRequired('Timing review required')),
+                  patch.object(cli,'upload_json') as event,
+                  patch.object(cli,'upload',return_value={}) as upload):
+                result=cli.finalize(bundle,root/'report.zip',self.key,self.expected,origin='https://crucible.invalid')
+                self.assertEqual(result['outcome'],'failed')
+                self.assertEqual(event.call_args.args[0]['reason'],'timing_unstable')
+                upload.assert_called_once()
+                with zipfile.ZipFile(root/'report.zip') as archive:
+                    self.assertNotIn('bundle/resources.json',archive.namelist())
+                    self.assertEqual(archive.read('partial/resources.json'),(bundle/'resources.json').read_bytes())
+                    self.assertEqual(json.loads(archive.read('failure.json'))['reason'],'timing_unstable')
+                with self.assertRaises(p.TimingReviewRequired):
+                    cli.finalize(bundle,root/'collect.zip',self.key,None)
+                self.assertFalse((root/'collect.zip').exists())
+                upload.assert_called_once()
+
+    def test_archiving_and_status_delivery_are_independent(self):
+        for broken in ('archive','event','both'):
+            with self.subTest(broken=broken),tempfile.TemporaryDirectory() as folder:
+                target=Path(folder)/'report.zip'
+                calls=[]
+                def deliver(channel):
+                    def send(*args):
+                        calls.append(channel)
+                        if broken in (channel, 'both'):
+                            raise RuntimeError(channel+' failed')
+                        return {}
+                    return send
+                with (patch.object(cli,'workflow_source',return_value=self.source),
+                      patch.object(cli,'measurement_job',return_value=self.job),
+                      patch.object(cli,'upload',side_effect=deliver('archive')),
+                      patch.object(cli,'upload_json',side_effect=deliver('event')),
+                      self.assertRaises(RuntimeError)):
+                    cli.finalize(Path(folder)/'missing',target,self.key,self.expected,origin='https://crucible.invalid')
+                self.assertEqual(calls,['archive','event'])
+                self.assertTrue(zipfile.is_zipfile(target))
 
     def test_failure_finalizer_uses_observed_timeout_and_retains_archive(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -401,7 +454,7 @@ class LifecycleTests(unittest.TestCase):
         self.assertEqual(len(rows),1)
         self.assertEqual(rows[0]['shared_dependency'],'')
         rows=cli.plan_jobs(None,'all')
-        self.assertEqual(sum(row['shared_dependency']=='openssl' for row in rows),8)
+        self.assertEqual(sum(row['shared_dependency']=='openssl' for row in rows),9)
         self.assertEqual(sum(row['shared_dependency']=='liboqs' for row in rows),8)
         for filename,jobname in [('publish-resources.yml','measure'),('evaluate.yml','evaluate')]:
             text=(p.c.ROOT/'.github/workflows'/filename).read_text()
