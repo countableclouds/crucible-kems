@@ -2159,6 +2159,335 @@
           "protocol_sha256": "54bea33e36c73301988bbd5f4fdc3b4696edb004976e5472165b35710a77272b"
         }
       ]
+    },
+    {
+      "scheme": "csidh-kem",
+      "release": "csidh-action-v1",
+      "website_scheme": "csidh-kem",
+      "website_version": "csidh-action-v1",
+      "implementation": "native-v1",
+      "profiles": [
+        {
+          "profile_id": "csidh-n11",
+          "configuration": "fe742058bd1bdaeae82aab1d14d289e7ef2e153920bcde3e212d2297ad7ef87d",
+          "protocol_sha256": "4e40858fbc2ab0401f25b8e0c7cd25cdef868d1225b7b2b954c53adf06524d9f"
+        },
+        {
+          "profile_id": "csidh-n12",
+          "configuration": "1efb37b97025a4d9a1ee738c27642a3a3aac4a80ec3b5ac2867390f17462294d",
+          "protocol_sha256": "a5966e676daa89124e2c33393641ccdd1e224f01160132c6d6756d4321af5c47"
+        },
+        {
+          "profile_id": "csidh-n13",
+          "configuration": "8b5834d2012e1bb4c6452b1498b368863c047485ec909b21d13f8a877527ca8b",
+          "protocol_sha256": "40fa438129bd98990dee5a5e02e90bba3450c74ec22b2a613db06d79e6b8d3de"
+        },
+        {
+          "profile_id": "csidh-n14",
+          "configuration": "a817ede8f2a1154bce14ac4c944135b5b60572eea1686957161a40b2d0635be3",
+          "protocol_sha256": "5c67c682e9ea2a6a0db5a29490338a804a525a2647d83812b4c47cce8b37c3b5"
+        },
+        {
+          "profile_id": "csidh-n15",
+          "configuration": "382270287d2555ad0f19822c1469d041de29d691575366f20d514542d1a0f83a",
+          "protocol_sha256": "7a7cd2affdc693e7c3a5c7dadf9f24f771d2ba11f39fcdcbb4d82474e86dddd9"
+        },
+        {
+          "profile_id": "csidh-n16",
+          "configuration": "b448f536ea0f9f4b955e9b26951fd3ce25b80308d998b1fef0fce717403874e3",
+          "protocol_sha256": "dafa2891197f20350b8160d3271c88f30fc138070be23cecf4dc0560e7ef2754"
+        },
+        {
+          "profile_id": "csidh-n17",
+          "configuration": "463ef7b22b8dd3fc41e8e620474a6025a97590b274b7c995205b11e0fd7fa3e2",
+          "protocol_sha256": "ddb521491fb2df86c9335e365c7d530083dd41eb5346ad45deb5d82ad697de08"
+        },
+        {
+          "profile_id": "csidh-n18",
+          "configuration": "674df7bf7093820d1795fc2f2e38891d8602f676b914c376cae0adcb4a45f6ca",
+          "protocol_sha256": "3a7f138a50ec402198d8ce1d7ac6d70e4f5af8c33997731209ab4d343eb8fd51"
+        },
+        {
+          "profile_id": "csidh-n19",
+          "configuration": "c31ed89e72e4ba4cb4d6e74dfebb76d60c153e30db4f634a54e38aa20f145dfb",
+          "protocol_sha256": "2b82f3d5e1bbdb7c73690c9b12a595e8e5c4e0a3e48f0646e66e461e0b6284de"
+        },
+        {
+          "profile_id": "csidh-n20",
+          "configuration": "81ae47a02c2c17d74d75ffdb82d632c2dec43e8a27b7752b69616c28b1e56b02",
+          "protocol_sha256": "5ab0142565348cb417abdf326ab6c7038fdbeb19923eb76dedeb600ed76acd47"
+        },
+        {
+          "profile_id": "csidh-n21",
+          "configuration": "266150ca192274e0d4c8816baa5c758092be2b834c30788fcbfc0407bfff97d9",
+          "protocol_sha256": "ef0f088a91363a85385a15cd426fa6631dd311809a4c2287111be9d443ba96b8"
+        },
+        {
+          "profile_id": "csidh-n22",
+          "configuration": "45ed8376608ca025dbb17b614029a898dc370f7a9c3f05dbb15eb2a36e8d4f38",
+          "protocol_sha256": "4f8985219ee0a2c2759e7186770a88f2d5d2f7121e3258b6ce7860cf15900b1b"
+        },
+        {
+          "profile_id": "csidh-n23",
+          "configuration": "751895093144e96c13211d4c67da25d9706401143f72327587516edb34d199c7",
+          "protocol_sha256": "9b95a882de5159f5c33a4547d5d5d77627e83db7cd5b1ae4084c81a31f5a033b"
+        },
+        {
+          "profile_id": "csidh-n24",
+          "configuration": "fdb5190ebe3276e2552dbb9acd9c4a71626b3ce37059c249d3bcc4e26a0d6ab0",
+          "protocol_sha256": "12dadbef7b6b500e5d20acab001cbc37acf45ef90e0c20c12312425dc4e52b99"
+        },
+        {
+          "profile_id": "csidh-n25",
+          "configuration": "a0e5177afbaf256cc4cdd8b8b67b08cf80e4ea29a0f46c673e7f4048e9ceda7e",
+          "protocol_sha256": "9d6b97dae3bcc18b44e6ca5168a73167ecf9d3ed199644ab156dbf26d2a74172"
+        },
+        {
+          "profile_id": "csidh-n26",
+          "configuration": "cef0f43b3e33d9da742993627a2543fbe6f8358922ecff5065c06df663dadf3c",
+          "protocol_sha256": "117a7dfaa1bff3fdad63482429749e6c11b606ea53a1cb26136117db43b4c1b3"
+        },
+        {
+          "profile_id": "csidh-n27",
+          "configuration": "7941cc3b15cca04a50247e27d70def054fc376ef1486a236631ed7ab9cb72d9f",
+          "protocol_sha256": "6bb0337660ade5b2f28677ac739f397ace2b78cf7fc38a6b4546e1c2e452dadc"
+        },
+        {
+          "profile_id": "csidh-n28",
+          "configuration": "266af75102b354bc1410569f86a31ef0c8b7438d7190a1025bbb9122437ea7ea",
+          "protocol_sha256": "e978ebf754c1ed4619368784c4f2844778297e40f93df0fd7b4ee3542b0304fa"
+        },
+        {
+          "profile_id": "csidh-n29",
+          "configuration": "d94655f0b45283f316f0f648ffe8f188d73f57739bc0c85db8a93854100225da",
+          "protocol_sha256": "ae433013aa9c60cd2e97e674f3402788ee42ab53e78018bb08e9fe8dc2b03bc6"
+        },
+        {
+          "profile_id": "csidh-n30",
+          "configuration": "eed4dab1325a822b2b2e3b5eb676ebe654b6a93ae2895c6139aee08d86cd79b7",
+          "protocol_sha256": "d57b9cde003e4b8564ed8d8b367a25d651f9801a8e5e672f0d35176db897e070"
+        },
+        {
+          "profile_id": "csidh-n31",
+          "configuration": "b83ce5fe906ec1d0b44a7946fdf98aa9df1bb781401cca9f5c54c2ff664da064",
+          "protocol_sha256": "2373a7abad64d053ecbb210cd0a49e12db4a7a759321771fcd53fd0598202abf"
+        },
+        {
+          "profile_id": "csidh-n32",
+          "configuration": "5a7cf34124dd5aad3a27230915712a330115f7f2006ca239fd5f1813ec4bb578",
+          "protocol_sha256": "08adc39339b5ce1c001dee13803b66517ba129d069c8f153edd2fb424741ec6c"
+        },
+        {
+          "profile_id": "csidh-n33",
+          "configuration": "4c9f0bded8716d7c7ccef524d6f36350bdac247fa14a1fad51174b0234a3606d",
+          "protocol_sha256": "768c33f286cd743986e375b6eeff11e42a2c5fa02ad8ca55794b389eb8dd61bf"
+        },
+        {
+          "profile_id": "csidh-n34",
+          "configuration": "b4910e93e016c8ff2e13313a4e5ec4cb8b55434f49756da0f48feefa00bf7f10",
+          "protocol_sha256": "37d559dd426fb0bd8c9cdfcf4931975365539bd0c7bab636391459fa743b1921"
+        },
+        {
+          "profile_id": "csidh-n35",
+          "configuration": "bd1f76e64f5719831ceb2d13e16ba8a3738922ba8e29169e948d57f22ef1d490",
+          "protocol_sha256": "621ef66d142f64804662ffcb5f251005a3765707618128928da3444d2a014f0b"
+        },
+        {
+          "profile_id": "csidh-n36",
+          "configuration": "99bd2d55e5421cfc19d1c175ee2eb064eb2c5ba10a97df543a11f7000c1f6be7",
+          "protocol_sha256": "de7e42838e0e5278afe0163f6bf55499bfa32080c16978ff6c5064c7242afbfe"
+        },
+        {
+          "profile_id": "csidh-n37",
+          "configuration": "fda0c6389afbb1b5aea165979cc785e11c30b33530bc0dfabecdd53e7ebb7618",
+          "protocol_sha256": "6f711ec829e5e2ce1a3784c4701abbe648465ee6bb5acde7fedb910c533e8645"
+        },
+        {
+          "profile_id": "csidh-n38",
+          "configuration": "e2b26277dc50a20cd6564702c1c2a65eea7457819e6ebef1c1baa344775a7d75",
+          "protocol_sha256": "c309c9d95a1d3a2db5b395a888bac29b87f5c0187cb5a52aa3d501e6a382412d"
+        },
+        {
+          "profile_id": "csidh-n39",
+          "configuration": "131f89cde83c459d0543c7656657fc87f4113523d43ec5018f81d33bf58d45c5",
+          "protocol_sha256": "d55a6dd89d7a27b42e27e2b4c43b29b7f6c501739c9ae146c1a5b3ad41844157"
+        },
+        {
+          "profile_id": "csidh-n40",
+          "configuration": "11a632165a08793e6b292a5e3448cff02dc68727c67c46c3e22d1893ecf212e5",
+          "protocol_sha256": "c3b9000ef489cf3326295e072ba488c8eec1c9ca21482fc9041d4df6288f7fb0"
+        },
+        {
+          "profile_id": "csidh-n41",
+          "configuration": "98abf394427b9004e9bf81635331c908dcdf653de21098d22ca879d257bfc5d1",
+          "protocol_sha256": "8aa5bafa4c599e37c23703e6885d4d85bea2162c504cdbec1adb5a9d577b8650"
+        },
+        {
+          "profile_id": "csidh-n42",
+          "configuration": "7f2e1e4c042be43469272d5ce661d670ad2c68b83419e297ec7604830720a795",
+          "protocol_sha256": "f4849c5241c72c6315b43b00ec4d0cef2d92d6e8372ff54a577f84b7f7b158e1"
+        },
+        {
+          "profile_id": "csidh-n43",
+          "configuration": "3599500179028289546bff0da0e4ddb73d5d157c64887a5f0a2d39c20db78616",
+          "protocol_sha256": "8d2dca3d1f8ddf2f3facfa76e2b6aa1edd5717e791f8d6bfbac6a662323d1ef4"
+        },
+        {
+          "profile_id": "csidh-n44",
+          "configuration": "1cb85001e0809e406fea145cde7128e966135eae2040de33b0a0a7391bdb6889",
+          "protocol_sha256": "3f3a7f07849b5bbe62dfa410e15a43fdb6ecc441386ae3fc05f7dd8e92608fdb"
+        },
+        {
+          "profile_id": "csidh-n45",
+          "configuration": "e5853f79811c8323680fd25627ed6be431dc549ac1ec0bcbf306dec57f3cb6a1",
+          "protocol_sha256": "34b9999ce4f6a72679ef1f20aa7f8c9e7ce0ebca092115efaef6dbe9802099cc"
+        },
+        {
+          "profile_id": "csidh-n46",
+          "configuration": "4c515b0a4ca92fe27a38f8374f76d10bd0adb5ff5c4e5005a4950af32600a764",
+          "protocol_sha256": "334163d6a55c70f9d7aba73f44efe6bad9d9558082a8168b6a902c473adf6030"
+        },
+        {
+          "profile_id": "csidh-n47",
+          "configuration": "53df5813b9686b2269e88268d2d19c743f923b443b9c475b981d653bf709bfba",
+          "protocol_sha256": "8a1a3f7695c2b01d0e016c66a597ec85a4327ae08762cae4b31dc0fee4f65b19"
+        },
+        {
+          "profile_id": "csidh-n48",
+          "configuration": "9a2bc512a4cf7bd4e2fc3acb4210f834525a1bff9134faa177908cce140ca5e7",
+          "protocol_sha256": "c06b75ecc176018e0e27b22b5f01d7cfafaba9a202f7d60d46e442220f9874e1"
+        },
+        {
+          "profile_id": "csidh-n49",
+          "configuration": "3e57053b4e42a8c74a1b1737d55d124b0fd0c8e8af4e411d8fe9e4fb0a05b9bd",
+          "protocol_sha256": "5a8446776000c662d807eb762c0b89f94d1a2a4cabda2572f68040d26d0a284c"
+        },
+        {
+          "profile_id": "csidh-n50",
+          "configuration": "03bc6d4b46941900ac8d43e75460c0c7211d6977b6e7ded4a935322ea97e5d48",
+          "protocol_sha256": "07b21f331af8b1db7f52e1378ad81c77c744922dc12177c9e6fb4ba79772140f"
+        },
+        {
+          "profile_id": "csidh-n51",
+          "configuration": "6b351b6249dac9d7431630a14a5b81a72a635506889b12de2bd672612dd8938d",
+          "protocol_sha256": "dbb27985083029b452f1af2f4d7c5e5eda3b687cfdfe17c9040528006a164a7a"
+        },
+        {
+          "profile_id": "csidh-n52",
+          "configuration": "27246225db2ab941e92bcdd6fc438d24682d1fbd5ff91cf3002b1b0129e6ac7f",
+          "protocol_sha256": "b01d06b70d5ca16e7688086f96737b02972e44de74cd41f9816341b51ed39867"
+        },
+        {
+          "profile_id": "csidh-n53",
+          "configuration": "d56e0888e5d8ea82722c3ebffbdb72d99a22f0f62b404241f9a08dca97f93fea",
+          "protocol_sha256": "0ac2a815088215dcfb546fdf526c9aff49815211d699971340e1012491e2fd32"
+        },
+        {
+          "profile_id": "csidh-n54",
+          "configuration": "a9365533f5fab37650bd79c73900d4c465ba86d54038ffca337af40b7c1ad185",
+          "protocol_sha256": "167c9f70808071420dc34b32911dfc4fe776cbca8360ba87b2e33b94a45a3049"
+        },
+        {
+          "profile_id": "csidh-n55",
+          "configuration": "24765f2c8c9e3fce86eae1fa3c7767c18535d2a0c9c4d4d546ba1153d8cad52f",
+          "protocol_sha256": "64d4a1fc12b80a20f134de4324bbfcc7687c3448b3375ff8ac96cd95c32ed454"
+        },
+        {
+          "profile_id": "csidh-n56",
+          "configuration": "101c02a69d4a78180909c16b926740e08da8832ccd378096c77d03c8d6ed69f6",
+          "protocol_sha256": "bc576edf1efe11fcaa7d59f7b97b5a01e59b22af81de13c15787f622a32a270b"
+        },
+        {
+          "profile_id": "csidh-n57",
+          "configuration": "2bef2ce82c3835907f85d5910c262bfd633d9473ece065417c90d4817eadc12e",
+          "protocol_sha256": "7ad587c490d98c7735bab302ba453312c4e05c7cffe3f132db3a85503060d0f2"
+        },
+        {
+          "profile_id": "csidh-n58",
+          "configuration": "9066aab77ed5332806d197c5674c671f9d3bb4abf8859dc45e7bb1a34dae67f8",
+          "protocol_sha256": "7b3e4cf84b020cbcf279be3682d3fce372696aa7f22d6057fabd646e1f5441a5"
+        },
+        {
+          "profile_id": "csidh-n59",
+          "configuration": "48b21255072ce6440569cc15a07269e1118b271e96dcae8af204f87f5bc497a6",
+          "protocol_sha256": "960e75e2ffc325ad19663d62b59dedbbc6be743c48749f12ed49af7d15a61140"
+        },
+        {
+          "profile_id": "csidh-n60",
+          "configuration": "fbeaafabdcd5020d92aa3cde3c12e5bf93df5d41cc27cfeb57d65a5aa2f49acc",
+          "protocol_sha256": "2ae429b9c44969565272759a2d57bd0621069dfc6116030e7ce93ec00f80a3be"
+        },
+        {
+          "profile_id": "csidh-n61",
+          "configuration": "40768ba1ecb8240d66497ac3972314dc43462031d3c09bb8c15d32b084329d88",
+          "protocol_sha256": "cf119e9523581a4f34e16a2f5252a1c1799af5621ad554c958db117a6ddd5eac"
+        },
+        {
+          "profile_id": "csidh-n62",
+          "configuration": "ba66c96c1ab2eaaacbfd4bf9e5202c0b0e036db5f872117ca415b4b08145c6c9",
+          "protocol_sha256": "5367072b1e70ae1da81b7d081d19d2dc9e510533d79de6b20926098b3750f6ba"
+        },
+        {
+          "profile_id": "csidh-n63",
+          "configuration": "fefeec6786d849d7e5aae4adaf26a6b20df5842222fe4e70e7862f93ca8273ab",
+          "protocol_sha256": "d11ce1deffa2706f979f51835b618225b6ad4a6f7c100f9ae5baf2b26e2ce071"
+        },
+        {
+          "profile_id": "csidh-n64",
+          "configuration": "1555c896b9e404c704c962e7307fd906d27d97067d54331016019a0c349c2368",
+          "protocol_sha256": "ad9653edcf2b22b5c48da85cd00437b6232fd8449433ad4c91f6198af3d22546"
+        },
+        {
+          "profile_id": "csidh-n65",
+          "configuration": "1a69ec3cad940df6f91d18fc20206aa1b715fcd923b701412c3cb9511e49f5d2",
+          "protocol_sha256": "93f92c5a0697bb38e4c7699531cdf3c62b1bdef0ebd2e4843a563c2a389b3220"
+        },
+        {
+          "profile_id": "csidh-n66",
+          "configuration": "dc132a44feaf050225820bf3ba4bbd56a5474700407a8ab9ebd9a20bc1d5b2ce",
+          "protocol_sha256": "99cb1369e9056f497f6414191d2dbad29b2614a1ec57088f085db14e8ef86bd8"
+        },
+        {
+          "profile_id": "csidh-n67",
+          "configuration": "b9542f69d61e0f76fa6435dfdebf4e578f93a05435b95954a9f437f7f3cb0113",
+          "protocol_sha256": "4927a4aba96d4da7e1e5f3ca4c77c1c3d3c297cac16b749822a9d211965ef77d"
+        },
+        {
+          "profile_id": "csidh-n68",
+          "configuration": "67f2a7e4d4a4ec913d3cb7eb44a2234f06cb501266a11e2913b4bfbeb493021f",
+          "protocol_sha256": "60b3b53a025407c7ca912041d4edcff62a2d68d3666bb833f580b7dcf6999c9f"
+        },
+        {
+          "profile_id": "csidh-n69",
+          "configuration": "c1d9df3b6f531d3669f3eac3a6a6a9d46bdcbd6f358d0ecc4b7d1c0891403e20",
+          "protocol_sha256": "6b947af6c24f7fa2df2d79e07417727e5b13df83f35d6acfc0b8b97a29598580"
+        },
+        {
+          "profile_id": "csidh-n70",
+          "configuration": "56d9a891b951bda49cf2ba91bcfcc110ee54ceb905fd42a237b90ace73342a5e",
+          "protocol_sha256": "a649a53c6f182dbea894875a6dacbaf5a27118d2d1327a1229ece4893e869619"
+        },
+        {
+          "profile_id": "csidh-n71",
+          "configuration": "edf0c2df2040b4ee08dcad3c83e0f006431c6ac9e50ded89f0fd93448443afdb",
+          "protocol_sha256": "21f5e5fca6e8111f6daf9c0bd16e290e14f3529104e8f76f11711ee441b56f24"
+        },
+        {
+          "profile_id": "csidh-n72",
+          "configuration": "9baea4ad5064d1408c9deac517a32f6d488b53cf0efc5ebcf08199d9ef7a7f4f",
+          "protocol_sha256": "09c3ff4ad956d83603b169c862eaa2c95cc8cb2283b659984eec63b574fcf794"
+        },
+        {
+          "profile_id": "csidh-n73",
+          "configuration": "964149640b44177de23a155415d1963374607207476a26f0ae34d3b8b40e6b20",
+          "protocol_sha256": "bae17dfbb91a882069e3b53c0eb7bb8911e0275b0de8131442fc9d94dfc536d1"
+        },
+        {
+          "profile_id": "csidh-n74",
+          "configuration": "de5a7977c717d127acae422c0c54b2cbd67a8c94c56a2d63c88e1f70803f0421",
+          "protocol_sha256": "fec3981632acc978d6edadd1edd3324e9ea9e5dce260e8af008eaeb7ed72632f"
+        }
+      ]
     }
   ],
   "format": "crucible-website-bindings-v1"
