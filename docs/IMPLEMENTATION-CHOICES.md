@@ -20,6 +20,7 @@ for investigation. Their resource curves describe those particular constructions
 | HQC | Three published sets through liboqs; 66 specialized research tuples | `check_code_endpoints.py` can compare the complete research endpoint transcript against an upstream known answer. Independent conformance checks for reduced-tuple codecs remain an open priority; endpoint agreement does not prove their failure estimates. |
 | Classic McEliece | Five published sets through liboqs; a research route varying n from 840 to 3488 with m=12, t=64 | Endpoint checks are available. Independent reduced-tuple conformance, including sampler boundaries and duplicate handling, remains an open priority. Constant ciphertext length can follow from this parameterization. |
 | MR39 shared-support MinRank | Ten seeded profiles in `mr39-ladder-v1`, with binary matrix sides 9 through 81 | The native adapter reproduces the revision 4 transcript across all ten profiles. Concrete hardness is unestimated. See the [MR39 package](../schemes/mr39/README.md). |
+| CSIDH-KEM | One more odd prime at each of 64 levels in `csidh-action-v1` | The variable-time C adapter is checked against independent full-point Sage/PARI vectors. Passive research challenges only. See the [CSIDH package](../schemes/csidh-kem/README.md). |
 
 These checkers are supplied as reproducible tools; this source distribution does
 not include a historical results archive. Run the relevant checks against your

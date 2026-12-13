@@ -1,0 +1,21 @@
+{
+  "backend": {
+    "adapter": "implementations/csidh_adapter.c",
+    "dependency": "OpenSSL 3 libcrypto for field operations, SHA3-256 and private randomness",
+    "kind": "native",
+    "label": "Variable-time CSIDH group action with validation and bounded retries",
+    "status": "native-adapter"
+  },
+  "configurations": null,
+  "format": "crucible-implementation-v1",
+  "id": "native-v1",
+  "release": "csidh-action-v1",
+  "scheme": "csidh-kem",
+  "source_inventory": [
+    {
+      "path": "implementations/csidh_adapter.c",
+      "sha256": "28363a72e5b196d78c328318ccb5e3b12774c469d92f8456d633c84258a8d5d9"
+    }
+  ],
+  "specification_sha256": "5afee9a254c6735ecf2fdb69b667de91679214d8d71ac94b4ed8b1f70b46a9d0"
+}

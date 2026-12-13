@@ -1,0 +1,13 @@
+{
+  "constructions": [
+    {
+      "configuration_count": 64,
+      "id": "csidh-action-v1",
+      "kind": "research"
+    }
+  ],
+  "current_research": "csidh-action-v1",
+  "format": "crucible-scheme-family-v1",
+  "id": "csidh-kem",
+  "name": "CSIDH-KEM"
+}
