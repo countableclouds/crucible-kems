@@ -25,6 +25,8 @@ The public setup is stored once per configuration. See
 derivations trace [binary quotients and signs](QUOTIENT.md) and
 [ternary walks and encoding](WALK.md). The [independent checks](../../tests/fixtures/qfesta/README.md)
 include a replay of the norm searches using public integer witnesses.
+A [separate rate check](RATE-CHECK.md) lets a reviewer draw fresh
+randomness and verify a compact answer across all 64 searches.
 
 ## What belongs to this version
 

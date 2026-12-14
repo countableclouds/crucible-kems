@@ -221,6 +221,13 @@ of even one case with success below the floor passing this preselected
 test is below $2^{-211}$. This controls a sampling test's error rate.
 It does not turn any of the other 34 cases into deterministic bounds.
 
+A [short public-coin check](RATE-CHECK.md) lets a reviewer fix the
+inputs and draw fresh randomness, then verify 160 successful indices
+per row. The chance that any row at or below the required rate can pass
+is below $2^{-566}$, even for an answer chosen after seeing the draw.
+The saved example proves every search has some successful inputs.
+Its replay alone cannot prove the full rate floor.
+
 **Point slots.** A uniform x-coordinate with one sign bit gives $2p^2$
 slots. Each finite point has exactly one slot, including points of order
 two. Under multiplication by the odd cofactor, a fraction $3/4$ of group

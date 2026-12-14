@@ -80,6 +80,15 @@ ternary steps. These computations provide cross-implementation evidence.
 They share the mathematical model and do not constitute an independent
 human review, a proof of every chart, or an estimate of recovery cost.
 
+## A fresh verifier check
+
+[The rate check](../../../schemes/qfesta-kem/RATE-CHECK.md) describes a
+finite public-coin test, its soundness proof, the saved example and the
+separate native replay. A reviewer draws the vector. The answerer may see
+it and must return 160 distinct successful indices for each row.
+Use the saved example to check reproducibility. A new review needs a
+fresh draw after fixing the inputs.
+
 ## Checking the lower bound with independent disk samples
 
 The [integer witness check](check_witnesses.py) uses the same sufficient
