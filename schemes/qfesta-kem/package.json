@@ -1,0 +1,13 @@
+{
+  "constructions": [
+    {
+      "configuration_count": 32,
+      "id": "qfesta-split-v1",
+      "kind": "research"
+    }
+  ],
+  "current_research": "qfesta-split-v1",
+  "format": "crucible-scheme-family-v1",
+  "id": "qfesta-kem",
+  "name": "QFESTA"
+}

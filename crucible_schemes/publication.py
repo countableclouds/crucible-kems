@@ -11,7 +11,7 @@ import subprocess
 import tempfile
 import zipfile
 
-from . import catalogue as c, implementations, workflow
+from . import catalogue as c, implementations, projection, workflow
 
 FORMAT = "crucible-website-publication-v1"
 REGISTRY = "crucible-website-bindings-v1"
@@ -244,6 +244,25 @@ def check_archive_limits(path):
             raise ValueError("Publication exceeds the website's 192 MiB expanded or 15000-file limit")
 
 
+class TimingReviewRequired(ValueError):
+    """A fully collected run needs fresh evidence before publication."""
+
+
+def check_timings(resources, expected_ids):
+    # Recompute from the audited receipts even if resources has a summary.
+    rows = resources["configurations"]
+    if ([row["configuration"] for row in rows] != expected_ids
+            or any(len(row["native_evidence"]) != 1 for row in rows) or not rows):
+        raise ValueError("Timing evidence must cover the complete ordered route exactly once")
+    review = projection.timing_review(rows)
+    if review["checked"] != len(rows):
+        raise ValueError("Expected five timing workers with twenty measured calls each")
+    if review["flagged"]:
+        positions = ", ".join(str(flag["position"]) for flag in review["flagged"])
+        raise TimingReviewRequired(f"Unstable worker timings at route positions {positions}. "
+                                   "Retain the full attempt and review the worker medians before a fresh run.")
+
+
 def package(bundle, output, *, key, commit, run_id, run_attempt, audit=True, expected=None):
     entries = [x for x in registry() if x["website_scheme"] + "@" + x["website_version"] == key]
     if len(entries) != 1:
@@ -270,6 +289,7 @@ def package(bundle, output, *, key, commit, run_id, run_attempt, audit=True, exp
                 or outcomes["status"] != "complete"
                 or any(row[k]["status"] != "measured" for row in outcomes["outcomes"] for k in ("native", "rss", "stack", "massif"))):
             raise ValueError("Only complete full-memory measurements of the approved route can become the main website report")
+        check_timings(c.read(source / "resources.json", limit=128_000_000), expected_ids)
         manifest = c.read(source / "manifest.json")
         publication = {"format": FORMAT, "binding": binding,
                        "source": source_identity_value,
@@ -291,7 +311,7 @@ def package(bundle, output, *, key, commit, run_id, run_attempt, audit=True, exp
 
 
 REASONS = {"scheduled", "measurement_failed", "measurement_timeout", "measurement_cancelled",
-           "measurement_incomplete", "artifact_unavailable", "archive_audit_failed", "archive_capacity",
+           "measurement_incomplete", "artifact_unavailable", "archive_audit_failed", "archive_capacity", "timing_unstable",
            "publication_failed"}
 CONCLUSIONS = {"success", "failure", "cancelled", "timed_out", "skipped", "neutral", "action_required", "stale"}
 PARTIAL_SUFFIXES = {".json", ".gz", ".txt", ".log", ".md", ".c", ".h", ".py", ".html", ".massif"}
@@ -301,6 +321,8 @@ def event(key, expected, source, phase, reason):
     entries = [entry for entry in registry() if entry["website_scheme"] + "@" + entry["website_version"] == key]
     if len(entries) != 1 or phase not in {"queued", "failed", "cancelled", "timed_out"} or reason not in REASONS:
         raise ValueError("Invalid resource execution event")
+    if reason == "timing_unstable" and phase != "failed":
+        raise ValueError("Unstable timing must be recorded as a failed publication")
     binding = resolve(entries[0]); checked_expected(binding, expected)
     return {"format": "crucible-resource-event-v1", "source": source, "scheme_id": binding["scheme_id"],
             "version": binding["version"], "expected": expected, "phase": phase, "reason": reason}
@@ -324,10 +346,11 @@ def package_failure(bundle, output, *, key, source, expected, job, outcome, reas
         raise ValueError("Failure report names another repository")
     binding = resolve(entries[0]); checked_expected(binding, expected); checked_job(job, key, source)
     conclusion = job["conclusion"]
-    if ((outcome in {"timed_out", "cancelled"} and conclusion != outcome)
+    if ((reason == "timing_unstable" and (outcome != "failed" or conclusion != "success"))
+            or (outcome in {"timed_out", "cancelled"} and conclusion != outcome)
             or (outcome == "incomplete" and conclusion != "failure")
             or (outcome == "failed" and conclusion in {"timed_out", "cancelled"})
-            or (conclusion == "success" and reason not in {"artifact_unavailable", "archive_audit_failed", "archive_capacity"})):
+            or (conclusion == "success" and reason not in {"artifact_unavailable", "archive_audit_failed", "archive_capacity", "timing_unstable"})):
         raise ValueError("Failure outcome differs from the observed job conclusion")
     output, bundle = Path(output), Path(bundle)
     if output.exists(): raise ValueError("Publication output already exists")

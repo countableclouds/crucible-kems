@@ -1,0 +1,23 @@
+{
+  "certificates": [
+    {
+      "bound_units": 1125899925381243,
+      "bytes": 65373616,
+      "degree": "d",
+      "height": 12320642680210,
+      "positive_or_zero_pairs": 63547127,
+      "radius": 3510077,
+      "rows": 11396,
+      "scale": 48,
+      "sha256": "ae4a8ec10766002acf2a425977d54d6d9ade7fd3b2c7620047160ec607d384ff",
+      "signed_pairs": 508376008,
+      "unit_denominator": 18446744073709551616
+    }
+  ],
+  "inputs": {
+    "certify_disk.cpp": "b10d41ea2524d0db4944fea4e2edaf9055e03712380e9b0d868154e6d19b9b45",
+    "check_lower_bounds.py": "959c7cca6ab9b710ff902bf784c22dcb6578d726c042a8e2624c43fec8d84320",
+    "settings.json": "f76dfe5abf5e2c2f1fe62bf589e47ae6888d02f5ab95e935e38dc2b686019000",
+    "verify_disk.py": "f8936086bb16d29d00f33156e22ad5ada03e6466a3ae01173e046bee76c8fb03"
+  }
+}

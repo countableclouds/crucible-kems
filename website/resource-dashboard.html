@@ -6,6 +6,11 @@
 </style></head><body><main>
 <header><div class="brand">CRUCIBLE <span style="font-weight:400;letter-spacing:0;color:var(--muted)">/ resources</span></div><span class="badge">Consistency-checked · private preview</span></header>
 <h1>What does each configuration cost?</h1><p class="lead muted">Exact communication sizes and measured implementation costs, with the parameters, machine and evidence behind every point.</p><p id="measurement-settings-link" class="hidden"><a href="measurement-settings.html">Machine &amp; measurement settings</a></p>
+<section id="timing-review" class="panel" aria-labelledby="timing-review-title" hidden>
+<h2 id="timing-review-title">Timing measurements need review</h2>
+<p>Repeated measurements at the same setting varied widely between worker processes. The plots retain every sample. Publication is on hold for the affected run.</p>
+<details><summary>View affected configurations</summary><ul></ul></details>
+</section>
 <nav role="tablist" aria-label="Evaluation views"><button role="tab" data-view="communication" aria-selected="true">Communication</button><button role="tab" data-view="computation" aria-selected="false">Computation</button><button role="tab" data-view="correctness" aria-selected="false">Correctness</button><button role="tab" data-view="security" aria-selected="false">Security</button></nav>
 <div class="controls"><label>Construction<select id="construction"></select></label><label id="metric-label">View<select id="metric"></select></label><label>Configuration<select id="point"></select></label></div>
 <div id="evidence-controls" class="controls" style="grid-template-columns:1fr 1.5fr 1fr"><label>Implementation<select id="implementation"></select></label><label>Measurement profile<select id="profile"></select></label><label>Evidence record<select id="run-choice"></select></label></div>
@@ -28,6 +33,20 @@
 </main><script id="resource-data" type="application/json">__RESOURCE_DATA__</script><script>
 'use strict';
 const data=JSON.parse(document.getElementById('resource-data').textContent),$=id=>document.getElementById(id),colors=['#176a84','#c55e3e','#8062ab','#397e6c'];
+const review=data.timing_review;
+if(review?.flagged?.length){
+ const box=$('timing-review');
+ box.hidden=false;
+ for(const flag of review.flagged){
+  const line=document.createElement('li');
+  const id=document.createElement('code');
+  id.style.overflowWrap='anywhere';
+  id.textContent=flag.configuration;
+  line.textContent=flag.scheme+'@'+flag.release+', row '+flag.position+', run '+flag.run+'. '+flag.issues.join(' ');
+  line.append(document.createElement('br'),id);
+  box.querySelector('ul').append(line);
+ }
+}
 if(data.measurement_settings?.document==='measurement-settings.html')$('measurement-settings-link').classList.remove('hidden');
 const ops=['keygen','encapsulate','decapsulate'],opNames=['Key generation','Encapsulation','Decapsulation'];
 let view='communication',points=[],selected=0,series=[];

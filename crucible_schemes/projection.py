@@ -8,7 +8,7 @@ import json
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
-from crucible_schemes import catalogue as c
+from crucible_schemes import catalogue as c, timing_quality
 from crucible_schemes.evidence import audit_run,audit_package_binding,json_from
 from crucible_schemes.memory import audit as audit_memory
 from crucible_schemes.stack import audit as audit_stack
@@ -63,6 +63,25 @@ def comparison_environment(environment, reference_profile=None):
         observed["usable_ram_bytes"]=value
         del profile["memory"]
     return profile,observed
+
+
+def timing_review(rows):
+    """Assess repeated calls in the same run, independently of the level order."""
+    checked = unassessed = 0
+    flagged = []
+    for position, row in enumerate(rows, 1):
+        for index, record in enumerate(row["native_evidence"], 1):
+            if not timing_quality.standard_workers(record):
+                unassessed += 1
+                continue
+            issues = timing_quality.timing_issues(record["computation"])
+            checked += 1
+            if issues:
+                flagged.append({"scheme": row["scheme"], "release": row["release"],
+                                "configuration": row["configuration"], "position": position,
+                                "run": index, "issues": issues})
+    return {"format": "crucible-worker-timing-v1", "checked": checked,
+            "unassessed": unassessed, "flagged": flagged}
 
 
 def build(output, *, selections=None, evidence_root=None, link_root=None, metadata=None):
@@ -183,6 +202,8 @@ def build(output, *, selections=None, evidence_root=None, link_root=None, metada
         export.update(metadata)
         export["routes"]=[{"scheme":s["definition"]["scheme"],"release":s["definition"]["release"],
                            "sha256":c.digest(s["route"]),"stages":s["route"]["stages"]} for s in selections]
+    review = timing_review(rows)
+    export["timing_review"] = review
     (output/"resources.json").write_text(json.dumps(portable(export),indent=2,sort_keys=True)+"\n")
     lines=["# Coverage of the current packages","","Automatically derived from audited records. Counts refer to exact parameter configurations with at least one qualifying implementation record; they do not assert coverage for every registered implementation. Select an implementation and profile in the dashboard to see its actual coverage.","",
            "| Scheme | Construction | Configurations | Native observed | Standard v2 plan | Process RSS | 8 MiB stack probe | Complete heap + stack |","|---|---|---:|---:|---:|---:|---:|---:|"]
@@ -194,5 +215,11 @@ def build(output, *, selections=None, evidence_root=None, link_root=None, metada
               "Correctness claims and their assumptions are preserved. No numerical security estimate or negligible correctness-failure bound is inferred from these runs."]
     if any(x["profile"]["method"]["id"]=="serialized-native-honest-v3" for values in timings.values() for x in values):
         lines=[line.replace("Standard v2 plan", "Standard v2/v3 plan").replace("The standard v2 plan", "The standard v2/v3 sampling plan") for line in lines]
+    lines += ["", "## Timing repeatability", "",
+              f"Checked {review['checked']} runs across five workers. "
+              f"{len(review['flagged'])} need review. {review['unassessed']} were outside the standard check."]
+    for flag in review["flagged"]:
+        lines += ["", f"{flag['scheme']}@{flag['release']}, row {flag['position']}, run {flag['run']} (`{flag['configuration']}`)",
+                  *["- " + issue for issue in flag["issues"]]]
     (output/"COVERAGE.md").write_text("\n".join(lines)+"\n")
-    return {"configurations":len(rows),"native_runs":len(runs),"native_configurations":sum(x["native_configurations_measured"] for x in table),"massif_configurations":len(memory),"output":str(output)}
+    return {"timing_review":review,"configurations":len(rows),"native_runs":len(runs),"native_configurations":sum(x["native_configurations_measured"] for x in table),"massif_configurations":len(memory),"output":str(output)}

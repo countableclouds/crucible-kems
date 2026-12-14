@@ -1,0 +1,135 @@
+{
+  "description": "32 settings of the QFESTA parameter rule. The field grows from 44 to 398 bits. Level numbers give the order only.",
+  "format": "crucible-route-v1",
+  "id": "default",
+  "stages": [
+    {
+      "configuration": "22914e5aaa06fbe28781dd25adae7c69aef62ab597d7f639cc2268b182e0e315",
+      "stage": 1
+    },
+    {
+      "configuration": "89be03b312ac9efb7df5e7ec151215fd5c38b3a826fbc26ca7173e20f64ec720",
+      "stage": 2
+    },
+    {
+      "configuration": "8a33bdb523c18027c2d56bb3451ef1d1056c4f3ecf4da8f61128c8e80f087f0e",
+      "stage": 3
+    },
+    {
+      "configuration": "1671cac2b8538694a34c88b17b4dcc9333f51164cb4992e7a8f0b48498490af7",
+      "stage": 4
+    },
+    {
+      "configuration": "2de87676d225a1881b2fdbab52ff4f079c6c234286fb9371f03645809d5a4aba",
+      "stage": 5
+    },
+    {
+      "configuration": "b96efc222f57bf7ff00de0eb4582f5515d656c834262db4d20a3054659d136ce",
+      "stage": 6
+    },
+    {
+      "configuration": "4ad87ccaec5cd842482c97873386ef928481ff9d7b29c61307c3809b32e8332a",
+      "stage": 7
+    },
+    {
+      "configuration": "7d8aaa4ee373c783670fe60dbfb5eead0dbd326db7ed0f24a2914bf17d16b62d",
+      "stage": 8
+    },
+    {
+      "configuration": "86941d67610451268208ca622c0cd6af40151e691fb8fcf19a88239ee689478e",
+      "stage": 9
+    },
+    {
+      "configuration": "5986adfc982e48751f138f9c17ded02df2be9866759fd65efc625c8e7fbbed6d",
+      "stage": 10
+    },
+    {
+      "configuration": "10793ecd8c96f076930614784bb7318b3ca0339761ec67eb50dbd628e9da4760",
+      "stage": 11
+    },
+    {
+      "configuration": "74ff63304601f5dd0a3f33e8cf3dca5d372848bff71c12474f982a7d6268e9ce",
+      "stage": 12
+    },
+    {
+      "configuration": "63234803f1ad3711644bbe93dc5aba4db3eaf7de981b3fc79c653bfcb5d604cd",
+      "stage": 13
+    },
+    {
+      "configuration": "47d889452f7f2701b6c23b68464bd944fe024178f083ec7722c9fae9b9dfdda9",
+      "stage": 14
+    },
+    {
+      "configuration": "1425b19dc65e9d1362382265883c4c3d3573d1c07eaf6c4eb948fc7199653c60",
+      "stage": 15
+    },
+    {
+      "configuration": "46ba55b4e2db4d04e399c2a90bff7792f40442f3bd47b8962b5ad16313435059",
+      "stage": 16
+    },
+    {
+      "configuration": "8aff57388acf8a99eeb8a5f41da7c1a199900e05064ccd000e7b89f3c96167ef",
+      "stage": 17
+    },
+    {
+      "configuration": "f44abdacb89fdd106246b7e14ae628775f2180af6a2e62f01bee794710e346a1",
+      "stage": 18
+    },
+    {
+      "configuration": "4e630d5eb73c218503699d51e28d2707a1089f146149b85d650755792518887d",
+      "stage": 19
+    },
+    {
+      "configuration": "f6a4827bc83533eb004dc6060ec57c2f48c4b76f9e9b21031f4cacd9dd0a5f34",
+      "stage": 20
+    },
+    {
+      "configuration": "fe8101fcc571aa025cc0488cf74e8e157b08a81d158a59dc034532a86ce92702",
+      "stage": 21
+    },
+    {
+      "configuration": "ff0845a25cbbd789269f875eec7dff63febba533082de8bdccb27139ae46ff65",
+      "stage": 22
+    },
+    {
+      "configuration": "c3f6d7512f8bfb8ec2dd914b14b886112b217a761a8ba67c834da3d2693f08aa",
+      "stage": 23
+    },
+    {
+      "configuration": "6f7502bc79d8441dd36c28112aee6cb3f10594b8262963fd8e004301a731de66",
+      "stage": 24
+    },
+    {
+      "configuration": "79d97e7c512ddcae923708e010e0ab0015fa1b15db004f2bc3c699900acfdd8c",
+      "stage": 25
+    },
+    {
+      "configuration": "dc66758b54b3f1b9c31b04f46308d7099ef5487b0aad73ef3bd0d002dc9a78cf",
+      "stage": 26
+    },
+    {
+      "configuration": "24eb47d9d3018353c382961811e44ec1109d167360d6f91ba5f27aa79bf74ef1",
+      "stage": 27
+    },
+    {
+      "configuration": "288cbfd1ca49e7d1cb1041b4d9b359da5483b821020ce0e38de63ccc5bd9167a",
+      "stage": 28
+    },
+    {
+      "configuration": "2a3ede1c0550568b7b71e115ce9f9e37e9986937a99ef68d51d70418a56c7294",
+      "stage": 29
+    },
+    {
+      "configuration": "672f5f12fd9c9ffd1ab490e5686adce48a0caf81c0175525ecf167e660081a91",
+      "stage": 30
+    },
+    {
+      "configuration": "6972ce14479e634e7b436672516a918ae8b94da5f00e3c0a01cef163b149b8b6",
+      "stage": 31
+    },
+    {
+      "configuration": "e3e8527999ddc4c85676ca0eca79ac994b8248667959cb5094721f0e79e79ab8",
+      "stage": 32
+    }
+  ]
+}

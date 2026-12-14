@@ -169,7 +169,7 @@ def render(out):
     spec = batch["definition"]["specification_source"]
     source = out/batch["entries"][0]["bundle"]/"declaration"/spec
     target = declaration/spec; target.parent.mkdir(parents=True,exist_ok=True); shutil.copyfile(source,target)
-    projection.build(out,selections=[selection],evidence_root=out,link_root=out,
+    projection_result = projection.build(out,selections=[selection],evidence_root=out,link_root=out,
                      metadata={"link_mode":"relative","measurement_settings":settings,"reference_batch":{
                          "record":"batch.json","sha256":sha(out/"batch.json"),
                          "profile_sha256":batch["profile"]["sha256"],"status":batch["status"],
@@ -180,6 +180,7 @@ def render(out):
     dashboard.render(out/"resources.json",out/"dashboard.html")
     write(out/"inventory.json",file_inventory(out))
     return {"output":str(out),"dashboard":str(out/"dashboard.html"),"status":batch["status"],
+        "timing_review":projection_result["timing_review"],
         "measured":sum(not x["reused"] for x in batch["entries"]),"reused":sum(x["reused"] for x in batch["entries"]),
         "profile_sha256":batch["profile"]["sha256"],"elapsed_ns":batch["elapsed_ns"]}
 

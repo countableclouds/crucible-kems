@@ -97,6 +97,49 @@ binaries for memory. Instrumented elapsed times never enter the performance view
 All randomness and private fixtures remain inside native processes and anonymous
 pipes; durable records contain numeric outcomes and source/build identities.
 
+## Repeatability of a single timing measurement
+
+The standard run uses five worker processes with 20 measured exchanges
+apiece. Each exchange times key generation, encapsulation and decapsulation.
+[The worker check](../crucible_schemes/timing_quality.py) compares the
+three sets of five medians at the **same parameter setting**. Worker
+indices identify the same process across all three operations.
+
+A completed run needs review if any of these conditions holds.
+
+* One worker takes at least twice as long as another on two or more
+  operations. Both the slow worker and the fast worker must be the same
+  for the affected operations.
+* In a single operation, the fourth-smallest worker median is at least
+  twice the second-smallest. Two slow workers and two fast workers then
+  corroborate the difference even if the other operations are stable.
+* The timing source reports a zero worker or pooled median.
+
+The twofold threshold is a conservative review policy. It has no
+statistical confidence interpretation. One costly observation or a
+single slow worker on only one variable-cost operation cannot by itself
+trigger the ratio rules. Malformed timing evidence fails validation.
+In particular the median over all 100 calls must lie between the smallest
+and largest worker medians. To see the upper bound, all five lower middle
+values are at most the largest group median. If the pooled 51st value
+exceeds that bound, each worker has exactly ten samples below it. Pair
+the largest worker tenth value with that worker's eleventh value, which
+is at least the pooled 51st. The lower bound follows by symmetry.
+
+The dashboard, coverage file and resource JSON identify affected rows.
+The displayed times retain all 100 observations, including slow ones.
+The check never replaces a level or combines selected workers. It does
+not compare neighbouring levels. A genuine implementation cost may
+jump at a machine-word boundary. Conversely a uniform slowdown across
+all five workers can escape this check. Investigate surprising shapes by
+repeating the affected range in different orders with the same binaries,
+then collect a separate complete run under documented conditions.
+
+Only the standard timing profile is eligible for automatic publication.
+Other sample plans remain available for local investigation. See
+[publication and retention](PUBLICATION.md#timing-review-before-publication)
+for the release procedure.
+
 ## Platform interpretation
 
 The local Linux matrix uses a dedicated two-vCPU, 4-GiB ARM virtual machine with

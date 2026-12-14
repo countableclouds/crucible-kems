@@ -229,6 +229,11 @@ def finalize(bundle, output, key, expected, *, origin=None):
             try:
                 result = publication.package(bundle, temporary, key=key, commit=source['commit'],
                     run_id=source['run_id'], run_attempt=source['run_attempt'], expected=expected)
+            except publication.TimingReviewRequired as error:
+                if expected is None:
+                    raise
+                reason = 'timing_unstable'
+                print(str(error), file=sys.stderr)
             except (ValueError, KeyError, TypeError, OSError) as error:
                 reason = 'artifact_unavailable' if not Path(bundle).is_dir() else 'archive_capacity' if 'limit' in str(error) else 'archive_audit_failed'
             else:
@@ -251,11 +256,14 @@ def finalize(bundle, output, key, expected, *, origin=None):
     result = publication.package_failure(bundle, output, key=key, source=source, expected=expected,
         job=job, outcome=outcome, reason=reason)
     if origin:
-        # A report carries immutable terminal evidence. Event delivery does not
-        # turn missing numeric observations into a completed measurement.
+        # Retain the archive first. A delivery failure on either channel
+        # must not suppress the other transfer or report success to CI.
         phase = outcome if outcome in {'cancelled', 'timed_out'} else 'failed'
-        upload_json(publication.event(key, expected, source, phase, reason), origin)
-        result['receipt'] = upload(output, origin)
+        event = publication.event(key, expected, source, phase, reason)
+        try:
+            result['receipt'] = upload(output, origin)
+        finally:
+            upload_json(event, origin)
     return result
 
 

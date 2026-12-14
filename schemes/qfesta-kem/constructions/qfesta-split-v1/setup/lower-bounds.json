@@ -1,0 +1,350 @@
+{
+  "unit_denominator": 18446744073709551616,
+  "target_units": 1125899906842624,
+  "excluded": {
+    "scale": 9,
+    "degree": "d",
+    "prime": 1262720385023,
+    "signed": 109,
+    "residuals": 18,
+    "sampler_support": 0
+  },
+  "certificates": [
+    {
+      "scale": 10,
+      "degree": "d",
+      "visited": 2,
+      "signed": 12,
+      "witnesses": 8,
+      "last": [
+        6,
+        1
+      ],
+      "bound_units": 623727610269131077
+    },
+    {
+      "scale": 10,
+      "degree": "D",
+      "visited": 48,
+      "signed": 376,
+      "witnesses": 40,
+      "last": [
+        858,
+        6
+      ],
+      "bound_units": 1230577236696879
+    },
+    {
+      "scale": 11,
+      "degree": "d",
+      "visited": 27,
+      "signed": 200,
+      "witnesses": 8,
+      "last": [
+        14,
+        1
+      ],
+      "bound_units": 75947553240472332
+    },
+    {
+      "scale": 11,
+      "degree": "D",
+      "visited": 155,
+      "signed": 1228,
+      "witnesses": 156,
+      "last": [
+        2186,
+        35
+      ],
+      "bound_units": 1133040450888053
+    },
+    {
+      "scale": 12,
+      "degree": "d",
+      "visited": 17,
+      "signed": 128,
+      "witnesses": 8,
+      "last": [
+        33,
+        10
+      ],
+      "bound_units": 33441765880461883
+    },
+    {
+      "scale": 12,
+      "degree": "D",
+      "visited": 1875,
+      "signed": 14964,
+      "witnesses": 1472,
+      "last": [
+        7118,
+        232
+      ],
+      "bound_units": 1127054812689742
+    },
+    {
+      "scale": 13,
+      "degree": "d",
+      "visited": 12,
+      "signed": 88,
+      "witnesses": 8,
+      "last": [
+        16,
+        5
+      ],
+      "bound_units": 100390443938555382
+    },
+    {
+      "scale": 13,
+      "degree": "D",
+      "visited": 3861,
+      "signed": 30832,
+      "witnesses": 1968,
+      "last": [
+        7132,
+        210
+      ],
+      "bound_units": 1127977417921691
+    },
+    {
+      "scale": 14,
+      "degree": "d",
+      "visited": 11,
+      "signed": 80,
+      "witnesses": 8,
+      "last": [
+        31,
+        6
+      ],
+      "bound_units": 42397170894110870
+    },
+    {
+      "scale": 14,
+      "degree": "D",
+      "visited": 8798,
+      "signed": 70304,
+      "witnesses": 5072,
+      "last": [
+        11598,
+        398
+      ],
+      "bound_units": 1125971378469170
+    },
+    {
+      "scale": 15,
+      "degree": "d",
+      "visited": 9,
+      "signed": 64,
+      "witnesses": 8,
+      "last": [
+        116,
+        2
+      ],
+      "bound_units": 5425438535746776
+    },
+    {
+      "scale": 15,
+      "degree": "D",
+      "visited": 516373,
+      "signed": 4130340,
+      "witnesses": 221124,
+      "last": [
+        73397,
+        426
+      ],
+      "bound_units": 1125923420060704
+    },
+    {
+      "scale": 16,
+      "degree": "d",
+      "visited": 5,
+      "signed": 36,
+      "witnesses": 8,
+      "last": [
+        38,
+        4
+      ],
+      "bound_units": 49780385424077049
+    },
+    {
+      "scale": 16,
+      "degree": "D",
+      "visited": 152075,
+      "signed": 1216276,
+      "witnesses": 89292,
+      "last": [
+        50293,
+        1958
+      ],
+      "bound_units": 1125936207242536
+    },
+    {
+      "scale": 17,
+      "degree": "d",
+      "visited": 8,
+      "signed": 56,
+      "witnesses": 8,
+      "last": [
+        164,
+        5
+      ],
+      "bound_units": 3351237350839444
+    },
+    {
+      "scale": 17,
+      "degree": "D",
+      "visited": 4188226,
+      "signed": 33503880,
+      "witnesses": 1422280,
+      "last": [
+        176450,
+        11119
+      ],
+      "bound_units": 1125903679922833
+    },
+    {
+      "scale": 18,
+      "degree": "d",
+      "visited": 19,
+      "signed": 144,
+      "witnesses": 8,
+      "last": [
+        148,
+        11
+      ],
+      "bound_units": 3750307023727278
+    },
+    {
+      "scale": 18,
+      "degree": "D",
+      "visited": 6545859,
+      "signed": 52364668,
+      "witnesses": 3200580,
+      "last": [
+        288251,
+        15296
+      ],
+      "bound_units": 1125900339991681
+    },
+    {
+      "scale": 20,
+      "degree": "d",
+      "visited": 25,
+      "signed": 192,
+      "witnesses": 8,
+      "last": [
+        241,
+        10
+      ],
+      "bound_units": 1648393352798770
+    },
+    {
+      "scale": 20,
+      "degree": "D",
+      "visited": 62841533,
+      "signed": 502725112,
+      "witnesses": 25445936,
+      "last": [
+        776754,
+        17260
+      ],
+      "bound_units": 1125900091583893
+    },
+    {
+      "scale": 22,
+      "degree": "d",
+      "visited": 21,
+      "signed": 164,
+      "witnesses": 24,
+      "last": [
+        609,
+        20
+      ],
+      "bound_units": 1471347408733197
+    },
+    {
+      "scale": 24,
+      "degree": "d",
+      "visited": 75,
+      "signed": 588,
+      "witnesses": 24,
+      "last": [
+        929,
+        8
+      ],
+      "bound_units": 1258267478806141
+    },
+    {
+      "scale": 26,
+      "degree": "d",
+      "visited": 335,
+      "signed": 2664,
+      "witnesses": 216,
+      "last": [
+        2444,
+        69
+      ],
+      "bound_units": 1130126678368365
+    },
+    {
+      "scale": 28,
+      "degree": "d",
+      "visited": 1414,
+      "signed": 11276,
+      "witnesses": 552,
+      "last": [
+        3439,
+        180
+      ],
+      "bound_units": 1133174747059887
+    },
+    {
+      "scale": 30,
+      "degree": "d",
+      "visited": 3385,
+      "signed": 27024,
+      "witnesses": 1200,
+      "last": [
+        5178,
+        316
+      ],
+      "bound_units": 1126662314383286
+    },
+    {
+      "scale": 32,
+      "degree": "d",
+      "visited": 125546,
+      "signed": 1004024,
+      "witnesses": 39248,
+      "last": [
+        28454,
+        1352
+      ],
+      "bound_units": 1125928400881613
+    },
+    {
+      "scale": 36,
+      "degree": "d",
+      "visited": 647592,
+      "signed": 5179932,
+      "witnesses": 173020,
+      "last": [
+        58058,
+        3087
+      ],
+      "bound_units": 1125907444605361
+    },
+    {
+      "scale": 40,
+      "degree": "d",
+      "visited": 17828135,
+      "signed": 142620904,
+      "witnesses": 4964692,
+      "last": [
+        313593,
+        15632
+      ],
+      "bound_units": 1125900798058201
+    }
+  ]
+}

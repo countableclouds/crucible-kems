@@ -111,6 +111,9 @@ class WorkflowTests(unittest.TestCase):
         point=data["configurations"][0]
         self.assertEqual(point["sizes_bytes"]["public_key"],3)
         self.assertEqual(point["native_evidence"][0]["computation"]["encapsulate"]["duration_ns"]["n"],100)
+        self.assertEqual(result["timing_review"],data["timing_review"])
+        self.assertEqual(result["timing_review"]["checked"],1)
+        self.assertIn('"timing_review"', (out/"dashboard.html").read_text())
         self.assertTrue(point["native_evidence"][0]["memory_components"]["keygen:rss"]["complete"])
         self.assertEqual(data["routes"][0]["stages"][0]["configuration"],point["configuration"])
         self.assertEqual(data["link_mode"],"relative")

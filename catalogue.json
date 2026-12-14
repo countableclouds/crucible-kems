@@ -40,6 +40,10 @@
     {
       "id": "csidh-kem",
       "package": "schemes/csidh-kem/package.json"
+    },
+    {
+      "id": "qfesta-kem",
+      "package": "schemes/qfesta-kem/package.json"
     }
   ]
 }

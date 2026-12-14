@@ -265,7 +265,7 @@ def reports(out):
     if state["status"]!=expected_status:raise ValueError("Evaluation completeness differs from outcomes")
     selection={"definition":definition,"configurations":plan["configurations"],"route":plan["route"],
         "implementations":[snapshot],"default":snapshot["id"],"definition_path":"declaration/definition.json"}
-    projection.build(out,selections=[selection],evidence_root=out,link_root=out,
+    projection_result = projection.build(out,selections=[selection],evidence_root=out,link_root=out,
         metadata={"link_mode":"relative","workflow":state})
     dashboard.render(out/"resources.json",out/"dashboard.html")
     files=[]
@@ -276,10 +276,11 @@ def reports(out):
         if path.is_symlink():raise ValueError("Evaluation archive cannot contain symlinks")
         files.append({"path":str(path.relative_to(out)),"sha256":sha(path),"bytes":path.stat().st_size})
     manifest={"format":"crucible-evaluation-bundle-v1","plan_sha256":plan["sha256"],"files":files,
-        "producers":{str(p.relative_to(CODE_ROOT)):sha(p) for p in (Path(__file__),Path(projection.__file__),Path(dashboard.__file__),CODE_ROOT/"website/resource-dashboard.html")},
+        "producers":{str(p.relative_to(CODE_ROOT)):sha(p) for p in (Path(__file__),Path(projection.__file__),Path(projection.timing_quality.__file__),Path(dashboard.__file__),CODE_ROOT/"website/resource-dashboard.html")},
         "scope":"Local resource evidence; no independent execution attestation, security estimate or side-channel assessment. Build binaries are excluded from the portable inventory."}
     write(out/"manifest.json",manifest)
-    return {"output":str(out),"dashboard":str(out/"dashboard.html"),"configurations":len(expected),"status":state["status"]}
+    return {"output":str(out),"dashboard":str(out/"dashboard.html"),"configurations":len(expected),"status":state["status"],
+            "timing_review":projection_result["timing_review"]}
 
 
 def rebuild(source, output):

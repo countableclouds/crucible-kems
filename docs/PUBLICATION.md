@@ -9,8 +9,8 @@ to its existing website scheme and profiles. It chooses exactly one main
 implementation revision and maps every parameter configuration to a website
 profile. The protocol identity covers parameters, distributions, algorithms,
 encodings and KDF; an implementation improvement cannot quietly rename a different
-protocol as the old one. The registry currently connects all 15 registered construction
-releases, covering 405 configurations.
+protocol as the old one. The registry currently connects all 17 registered construction
+releases, covering 501 configurations.
 
 “Approved” here means approved for resource publication by review/merge into the
 trusted repository's `main` branch. It does not certify security, negligible
@@ -73,26 +73,48 @@ The manual workflow can select `scheme@release`, a whole scheme, or the exact
 reserved selector `all` for all approved bindings. Do not leave the input blank
 to request everything: GitHub can substitute the safe default for a blank input.
 Before treating a run as a full catalogue run, check the planner matrix contains
-all 15 approved release bindings (currently 405 configurations).
+all 17 approved release bindings (currently 501 configurations).
 The manual default remains a collection-only DHKEM(X25519) run. Collection-only
 runs measure the requested route without website access. Publishing runs skip
 compatible completed reports and known terminal attempts by default;
 `force=true` overrides that choice without deleting previous outcomes.
 
-MinRank's `mr39@mr39-ladder-v1` binding covers all ten registered dimensions
-(9, 11, 14, 18, 23, 30, 39, 50, 64, 81), with exact website protocol hashes and
-the `native-v1` implementation. After this binding reaches main, the ordinary
-manual cycle is:
+CSIDH uses `csidh-kem@csidh-action-v1`. Its 64 identifiers run from
+`csidh-n11` through `csidh-n74` in order of prime count. MinRank uses
+`mr39@mr39-ladder-v1` for dimensions 9, 11, 14, 18, 23, 30, 39, 50, 64 and 81.
+QFESTA Split uses `qfesta-kem@qfesta-split-v1`. Its 32 scale values start at
+10 and end at 128. The gaps increase from one to two, four and eight.
+All three bindings pin the website protocol digest for each profile and
+use the `native-v1` implementation. The QFESTA entry must exactly match
+the construction's `website-binding.json`.
+
+### First refresh with CSIDH and QFESTA Split
+
+Deploy the receiver for both schemes before merging the registry additions.
+The updated OpenSSL dependency selection changes a shared producer input.
+The MR39 profile mapping stays the same, but its measurement fingerprint
+changes along with the other releases. Even a single-release publishing
+request announces the full desired catalogue. The previous reports become
+historical when the new activations take effect.
+
+For a one-scheme rehearsal, set `publish=false`. For the first published
+refresh, select `all` and verify the 17 entries and 501 configurations in
+the plan. Check the results per release, including any terminal failures.
+A scheduled full run may already have started after the merge.
 
 ```sh
 gh workflow run publish-resources.yml --repo countableclouds/crucible-kems \
-  --ref main -f binding=mr39@mr39-ladder-v1 -f publish=true
+  --ref main -f binding=all -f publish=true
 ```
 
-This performs real measurements and publishes only after the complete report
-passes audit. The website then reads the report dynamically; it needs no asset
-rebuild to show MinRank's time and memory graphs. Registering the binding does
-not run measurements, invent security estimates, or enable the daily schedule.
+Once the full refresh has completed, individual selectors include
+`mr39@mr39-ladder-v1`, `csidh-kem@csidh-action-v1` and
+`qfesta-kem@qfesta-split-v1`. Measurement and hosted challenge admission
+are separate decisions.
+
+The website reads a successful audited publication dynamically and displays
+the time and memory graphs without an asset rebuild. Challenge availability,
+security estimates and the daily schedule each have separate controls.
 
 The scheduled run selects `all`, publishes after audit, and never forces a rerun.
 Manual and scheduled runs share a concurrency group and do not cancel an active
@@ -108,6 +130,37 @@ The daily check does not prove that an unchanged implementation was remeasured
 on today's runner, normalize different CPUs, or upgrade the controlled local
 reference-worker evidence. Use a deliberate matched-machine comparison for small
 performance claims.
+
+## Timing review before publication
+
+Install the receiver that understands the five-worker profile and the
+`timing_unstable` reason **before** enabling this producer. The small
+`timing_quality.py` module is shared as identical source in the two
+repositories. Review both copies together. New graph submissions must
+carry a measured profile and the five worker medians for each operation.
+
+The clean publisher rebuilds the numeric report from the receipts. It
+applies the [repeatability rules](MEASUREMENT-PROFILES.md#repeatability-of-a-single-timing-measurement)
+to the complete ordered route. The website also applies them at ingest.
+Both compute the decision from the evidence regardless of any supplied
+dashboard summary. The check applies to new reports. Stored archives
+and the separate reference catalogue keep their original values.
+
+A timing hold keeps the entire binding out of the current graph. The
+run is retained as a failed publication with reason `timing_unstable`.
+The measurement job itself can have succeeded. The failure archive
+follows the ordinary size cap and records whether partial evidence
+could be included. The archive transfer and the lifecycle notice are
+both attempted. Delivery failures remain visible in CI. The workflow
+also retains the original collection and the final ZIP as artifacts.
+
+For a hold, inspect the run's `COVERAGE.md`, `resources.json` and original
+receipts. Record the configuration IDs and worker medians, investigate
+the environment and keep the original evidence. A deliberate refresh
+collects the complete route after the cause has been investigated.
+Automatic checks retain the terminal outcome. A collection-only
+rehearsal stops with the diagnostic and sends nothing to the website.
+A lifecycle notice is not proof that the evidence archive arrived.
 
 ## Publication and retention
 

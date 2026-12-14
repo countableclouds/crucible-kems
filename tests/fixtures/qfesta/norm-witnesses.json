@@ -1,0 +1,373 @@
+{
+  "plan": {
+    "version": 1,
+    "trials": 65536,
+    "required": 96,
+    "scales": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      20,
+      22,
+      24,
+      26,
+      28,
+      30,
+      32,
+      36,
+      40,
+      44,
+      48,
+      52,
+      56,
+      60,
+      64,
+      72,
+      80,
+      88,
+      96,
+      104,
+      112,
+      120,
+      128
+    ],
+    "degrees": [
+      "d",
+      "D"
+    ],
+    "sha256": {
+      "check_witnesses.py": "ad9ff4f9e9d74a98590adc5aa24c2783a0f169fd86a7403428daba6d6b65e536",
+      "settings.json": "f76dfe5abf5e2c2f1fe62bf589e47ae6888d02f5ab95e935e38dc2b686019000",
+      "check_lower_bounds.py": "959c7cca6ab9b710ff902bf784c22dcb6578d726c042a8e2624c43fec8d84320"
+    }
+  },
+  "sample_id": "000b68198d8228510b2d1a65bf956afda03afd057e126656f3da0abfe476ee49b5ac7554fc9cc4726e7d82d1635af05065d165d6bdfe0ee55ea8674cb95d0229",
+  "rows": [
+    {
+      "scale": 10,
+      "degree": "d",
+      "witnesses": 5947
+    },
+    {
+      "scale": 10,
+      "degree": "D",
+      "witnesses": 5924
+    },
+    {
+      "scale": 11,
+      "degree": "d",
+      "witnesses": 6852
+    },
+    {
+      "scale": 11,
+      "degree": "D",
+      "witnesses": 4046
+    },
+    {
+      "scale": 12,
+      "degree": "d",
+      "witnesses": 4037
+    },
+    {
+      "scale": 12,
+      "degree": "D",
+      "witnesses": 5483
+    },
+    {
+      "scale": 13,
+      "degree": "d",
+      "witnesses": 3575
+    },
+    {
+      "scale": 13,
+      "degree": "D",
+      "witnesses": 3907
+    },
+    {
+      "scale": 14,
+      "degree": "d",
+      "witnesses": 5039
+    },
+    {
+      "scale": 14,
+      "degree": "D",
+      "witnesses": 4101
+    },
+    {
+      "scale": 15,
+      "degree": "d",
+      "witnesses": 5452
+    },
+    {
+      "scale": 15,
+      "degree": "D",
+      "witnesses": 3120
+    },
+    {
+      "scale": 16,
+      "degree": "d",
+      "witnesses": 6743
+    },
+    {
+      "scale": 16,
+      "degree": "D",
+      "witnesses": 4182
+    },
+    {
+      "scale": 17,
+      "degree": "d",
+      "witnesses": 4675
+    },
+    {
+      "scale": 17,
+      "degree": "D",
+      "witnesses": 2587
+    },
+    {
+      "scale": 18,
+      "degree": "d",
+      "witnesses": 4213
+    },
+    {
+      "scale": 18,
+      "degree": "D",
+      "witnesses": 3701
+    },
+    {
+      "scale": 20,
+      "degree": "d",
+      "witnesses": 3948
+    },
+    {
+      "scale": 20,
+      "degree": "D",
+      "witnesses": 3167
+    },
+    {
+      "scale": 22,
+      "degree": "d",
+      "witnesses": 3837
+    },
+    {
+      "scale": 22,
+      "degree": "D",
+      "witnesses": 3393
+    },
+    {
+      "scale": 24,
+      "degree": "d",
+      "witnesses": 3505
+    },
+    {
+      "scale": 24,
+      "degree": "D",
+      "witnesses": 2527
+    },
+    {
+      "scale": 26,
+      "degree": "d",
+      "witnesses": 3093
+    },
+    {
+      "scale": 26,
+      "degree": "D",
+      "witnesses": 2280
+    },
+    {
+      "scale": 28,
+      "degree": "d",
+      "witnesses": 3432
+    },
+    {
+      "scale": 28,
+      "degree": "D",
+      "witnesses": 2401
+    },
+    {
+      "scale": 30,
+      "degree": "d",
+      "witnesses": 3064
+    },
+    {
+      "scale": 30,
+      "degree": "D",
+      "witnesses": 2060
+    },
+    {
+      "scale": 32,
+      "degree": "d",
+      "witnesses": 2388
+    },
+    {
+      "scale": 32,
+      "degree": "D",
+      "witnesses": 1881
+    },
+    {
+      "scale": 36,
+      "degree": "d",
+      "witnesses": 2079
+    },
+    {
+      "scale": 36,
+      "degree": "D",
+      "witnesses": 1786
+    },
+    {
+      "scale": 40,
+      "degree": "d",
+      "witnesses": 2170
+    },
+    {
+      "scale": 40,
+      "degree": "D",
+      "witnesses": 1880
+    },
+    {
+      "scale": 44,
+      "degree": "d",
+      "witnesses": 1709
+    },
+    {
+      "scale": 44,
+      "degree": "D",
+      "witnesses": 1622
+    },
+    {
+      "scale": 48,
+      "degree": "d",
+      "witnesses": 1840
+    },
+    {
+      "scale": 48,
+      "degree": "D",
+      "witnesses": 1194
+    },
+    {
+      "scale": 52,
+      "degree": "d",
+      "witnesses": 1835
+    },
+    {
+      "scale": 52,
+      "degree": "D",
+      "witnesses": 1447
+    },
+    {
+      "scale": 56,
+      "degree": "d",
+      "witnesses": 1685
+    },
+    {
+      "scale": 56,
+      "degree": "D",
+      "witnesses": 1337
+    },
+    {
+      "scale": 60,
+      "degree": "d",
+      "witnesses": 1399
+    },
+    {
+      "scale": 60,
+      "degree": "D",
+      "witnesses": 1128
+    },
+    {
+      "scale": 64,
+      "degree": "d",
+      "witnesses": 1287
+    },
+    {
+      "scale": 64,
+      "degree": "D",
+      "witnesses": 1051
+    },
+    {
+      "scale": 72,
+      "degree": "d",
+      "witnesses": 1266
+    },
+    {
+      "scale": 72,
+      "degree": "D",
+      "witnesses": 845
+    },
+    {
+      "scale": 80,
+      "degree": "d",
+      "witnesses": 970
+    },
+    {
+      "scale": 80,
+      "degree": "D",
+      "witnesses": 785
+    },
+    {
+      "scale": 88,
+      "degree": "d",
+      "witnesses": 957
+    },
+    {
+      "scale": 88,
+      "degree": "D",
+      "witnesses": 866
+    },
+    {
+      "scale": 96,
+      "degree": "d",
+      "witnesses": 1106
+    },
+    {
+      "scale": 96,
+      "degree": "D",
+      "witnesses": 700
+    },
+    {
+      "scale": 104,
+      "degree": "d",
+      "witnesses": 852
+    },
+    {
+      "scale": 104,
+      "degree": "D",
+      "witnesses": 760
+    },
+    {
+      "scale": 112,
+      "degree": "d",
+      "witnesses": 751
+    },
+    {
+      "scale": 112,
+      "degree": "D",
+      "witnesses": 596
+    },
+    {
+      "scale": 120,
+      "degree": "d",
+      "witnesses": 737
+    },
+    {
+      "scale": 120,
+      "degree": "D",
+      "witnesses": 528
+    },
+    {
+      "scale": 128,
+      "degree": "d",
+      "witnesses": 596
+    },
+    {
+      "scale": 128,
+      "degree": "D",
+      "witnesses": 488
+    }
+  ]
+}
