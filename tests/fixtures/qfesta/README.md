@@ -98,6 +98,22 @@ cc -O3 -std=c11 -Iimplementations "$F/norm_driver.c" $(pkg-config --cflags --lib
 python3 -B "$F/count_rates.py" --driver "$T/norm"
 ~~~
 
+## Comparison with the published sampler
+
+With the public revision 10 directory from the separate transcript check,
+run the following optional SageMath comparison. The script reads the saved
+Split example, checks the fingerprint of the original sampler before import
+and tests both swaps on each of the 320 reported endpoint pairs. Compare
+the result to [the saved counts](endpoint-replay.json). Only the two
+largest-setting rows have this correspondence. The
+[trial derivation](../../../schemes/qfesta-kem/NORM-RATE.md) states the
+common sufficient condition and the difference in the residual tests.
+
+~~~sh
+F=tests/fixtures/qfesta
+sage -python "$F/replay_endpoint.py" "$R10_DIR" "$F/rate-challenge.json" "$F/rate-response.json"
+~~~
+
 ## A fresh verifier check
 
 [The rate check](../../../schemes/qfesta-kem/RATE-CHECK.md) describes a

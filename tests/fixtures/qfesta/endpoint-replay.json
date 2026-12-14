@@ -1,0 +1,32 @@
+{
+  "cases": [
+    {
+      "accepted": 209,
+      "by_number_of_swaps": [
+        0,
+        111,
+        49
+      ],
+      "calls": 320,
+      "degree": "d",
+      "hits": 160,
+      "scale": 128
+    },
+    {
+      "accepted": 212,
+      "by_number_of_swaps": [
+        0,
+        108,
+        52
+      ],
+      "calls": 320,
+      "degree": "D",
+      "hits": 160,
+      "scale": 128
+    }
+  ],
+  "challenge_sha256": "d35f6fc647c5be50bf901d19809531983377c7a6ee2892c77541a0ac2d2899e7",
+  "response_sha256": "284f2db64ddbb4fafa9edde076ea50b3fbda2277e773bc83bd5380845d63c00c",
+  "revision": "https://crucible.fail/#notebook?note=070dcc3d-047a-4ac0-ad59-49339f267a76&revision=10&sha256=a13e049e25db0c410a044281b309c2e24f3e1750a9ac49183b474b7df06edc02",
+  "sampler_sha256": "caed833a8a9e03af73271559ca6619ce573c6fcd97c0abd6ccd1c05eb6e3c0e4"
+}

@@ -1,6 +1,7 @@
 """Check deterministic parts of the QFESTA one-trial rate argument."""
 from collections import Counter
 from fractions import Fraction
+from hashlib import sha256
 import json
 from math import comb, gcd, isqrt, prod
 from pathlib import Path
@@ -84,6 +85,35 @@ class RateLawTests(unittest.TestCase):
             if scale == 12 and degree == "d":
                 self.assertEqual(total, 32)
                 self.assertGreaterEqual(8192*total, (2*radius+1)**2)
+
+    def test_endpoint_receipt(self):
+        report = json.loads((HERE/"endpoint-replay.json").read_bytes())
+        pins = json.loads((HERE/"inputs.json").read_bytes())
+        self.assertEqual(report["revision"], pins["published_revision"])
+        self.assertEqual(report["sampler_sha256"], pins["published_files"]["bounded_sampler.py"])
+        for kind in ("challenge", "response"):
+            data = (HERE/f"rate-{kind}.json").read_bytes()
+            self.assertEqual(report[kind+"_sha256"], sha256(data).hexdigest())
+        check = law.rate_check
+        vector = check.read(HERE/"rate-challenge.json")
+        answers = check.read(HERE/"rate-response.json")
+        draws = list(check.sequence(vector))
+        cases = list(check.parameters())
+        self.assertEqual(len(report["cases"]), 2)
+        for case, answer, row in zip(cases[-2:], answers[-2:], report["cases"]):
+            scale, label, p, value, h, radius = case
+            self.assertEqual([scale,label], [128,row["degree"]])
+            self.assertEqual([scale,label], answer[:2])
+            self.assertEqual(row["scale"], scale)
+            self.assertEqual((row["hits"], row["calls"]), (160,320))
+            counts = [0,0,0]
+            for index in answer[2]:
+                z,w,half = check.decode(draws[index], h, radius)
+                halves = law.accepted_halves(value - p*(z*z+w*w))
+                self.assertLess(half, halves)
+                counts[halves] += 1
+            self.assertEqual(row["by_number_of_swaps"], counts)
+            self.assertEqual(row["accepted"], counts[1]+2*counts[2])
 
     def test_review_lower_tail(self):
         check = law.rate_check

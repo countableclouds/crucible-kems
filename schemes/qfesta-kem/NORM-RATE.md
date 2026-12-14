@@ -133,3 +133,30 @@ argument. A proof may instead use the exact sum,
 a different subset, or a verified bound covering many pairs at once.
 See the [randomized check](RATE-CHECK.md) for the distinct guarantee
 available without completing that count.
+
+## What transfers to the earlier proposal?
+
+The [published revision 10](https://crucible.fail/#notebook?note=070dcc3d-047a-4ac0-ad59-49339f267a76&revision=10&sha256=a13e049e25db0c410a044281b309c2e24f3e1750a9ac49183b474b7df06edc02)
+uses the same $N=2^{390}$, $p=165N-1$ and degrees as the largest Split
+setting. It has the same ordered intervals and parity rule. The same
+square exclusion applies. In its version of $G$, after removing the
+small factors, a remaining $m>1$ must be a proven prime congruent to 1
+modulo 4. Split instead checks the first eligible base and its modular
+power. The composite example above distinguishes the factor tests.
+It need not occur on either particular disk.
+
+One sufficient count would cover both algorithms. In the last sum keep
+only $n$ for which $v_n>541$ is prime. Then $v_n\equiv5\bmod8$ and
+the first base 2 works in Split. The published routine also accepts
+this prime for the sum of two squares. If that restricted count meets
+the same inequality for a degree, it certifies the one-trial minimum
+for both samplers at that degree.
+
+The [optional replay](../../tests/fixtures/qfesta/replay_endpoint.py)
+checked the same 160 reported hits per degree against the published
+routine, using its original primality check. In both implementations
+the number of successful swaps was one on 111 pairs and two on 49 pairs
+for key generation. For encryption the counts were 108 and 52.
+The multiplicities matched on each pair. This comparison uses the
+[saved draw](RATE-CHECK.md). It establishes neither equality of the two
+distributions nor a separate rate guarantee for the earlier proposal.
