@@ -102,16 +102,19 @@ parity. When the remainder is odd, swapping one odd factor interchanges the
 two parities for any fixed choices on the other factors. The norm is
 unchanged. See [the parity argument](../../../schemes/qfesta-kem/CORRECTNESS.md#5-sampling-and-finite-caps).
 
-Let $p$ denote the probability that one ordinary trial succeeds, conditional
-on successful interval draws. Let $q$ denote the probability of a qualifying
-pair. We have $q\le2p$. If $p\le2^{-14}$ then the expected witness count
+Let $p$ denote the probability that one trial succeeds with ideal uniform
+interval draws, before applying the finite rejection caps. The separate cap
+allowance in §5 covers integer draws that run out of attempts. Conditioning
+on completion of both bounded draws could reweight the first coordinate,
+since the second interval depends on it. Let $q$ denote the probability
+of a qualifying pair with those same ideal interval draws. We have $q\le2p$. If $p\le2^{-14}$ then the expected witness count
 is at most eight. Under independent uniform draws, the probability of
 observing at least 96 is at most $e^{88}/12^{96}$ by the multiplicative
 Chernoff bound. A union bound over 64 cases is below $2^{-211}$, checked
 using the rational inequality $e<2719/1000$. This is a bound on the
 chance that this test passes a low-rate row in that model. It does not
 assign a probability to any fixed sampler's being correct. It cannot
-replace the 36 outstanding deterministic bounds.
+replace the 34 outstanding deterministic bounds.
 
 All 64 cases passed. Of 4,194,304 pairs, 162,812 qualified. The smallest
 count was 488 at scale 128 for the encryption degree. The
