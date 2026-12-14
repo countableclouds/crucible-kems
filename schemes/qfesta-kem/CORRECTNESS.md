@@ -221,6 +221,11 @@ of even one case with success below the floor passing this preselected
 test is below $2^{-211}$. This controls a sampling test's error rate.
 It does not turn any of the other 34 cases into deterministic bounds.
 
+The [exact rate calculation](NORM-RATE.md) rules out a square with no
+orientation at every setting. It proves the parity weights and reduces
+the remaining problem to an explicit sum. A complete enumeration
+checks 13 small cases, all within the already certified set.
+
 A [short public-coin check](RATE-CHECK.md) lets a reviewer fix the
 inputs and draw fresh randomness, then verify 160 successful indices
 per row. The chance that any row at or below the required rate can pass

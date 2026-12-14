@@ -80,6 +80,24 @@ ternary steps. These computations provide cross-implementation evidence.
 They share the mathematical model and do not constitute an independent
 human review, a proof of every chart, or an estimate of recovery cost.
 
+## Exact small probabilities
+
+The [rate calculation](../../../schemes/qfesta-kem/NORM-RATE.md) and
+[counting program](count_rates.py) exclude an unorientable square for
+all 64 searches. They compute the entire signed disk for the 13 searches
+with height at most one million, including both coordinate orders.
+The [exact fractions](small-rates.json) include the number of representatives
+with zero, one or two successful choices of the first swap. The optional
+C check replays both swaps even for rejected pairs.
+
+~~~sh
+F=tests/fixtures/qfesta
+python3 -B "$F/count_rates.py"
+T=$(mktemp -d)
+cc -O3 -std=c11 -Iimplementations "$F/norm_driver.c" $(pkg-config --cflags --libs libcrypto) -o "$T/norm"
+python3 -B "$F/count_rates.py" --driver "$T/norm"
+~~~
+
 ## A fresh verifier check
 
 [The rate check](../../../schemes/qfesta-kem/RATE-CHECK.md) describes a

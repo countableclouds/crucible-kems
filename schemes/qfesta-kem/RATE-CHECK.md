@@ -144,6 +144,47 @@ the random review. It gives no bound on the conditional failure rate of
 a fixed release merely because one test result is already known. It also
 says nothing about recovery difficulty or hosted response times.
 
+## When a complete answer exists
+
+A high probability of a complete answer requires a margin above the
+minimum. If every true rate is at least $1/256$, the chance that even one row has fewer than 160 hits is
+below $2^{-22}$. If every rate is at least $1/160$, it is below
+$2^{-134}$. These are conditional design guarantees. The saved run does
+not establish either rate.
+
+The [exact orientation calculation](NORM-RATE.md) shows that the
+predicate and parity labels account for the entire trial probability.
+Only field-slot rounding is lost. Thus $s-2^{-258}<q\le s$.
+In either example take $b$ equal to 257 or 161, respectively, so that
+$q\ge1/b$. In the proof, independently keep each hit with probability
+$1/(bq)$. This can only reduce the count. The retained indicators $Z_i$
+are 128-wise independent, each with mean $1/b$.
+
+Let $Y=\sum_i Z_i$ and take $k\le64$. Write $P_k(y)$ for the coefficient
+of $t^k$ in
+
+$$
+(1-(b-1)t)^y (1+t)^{n-y}.
+$$
+
+Then $P_k(Y)$ is the sum over $k$-element subsets of the products of
+$1-bZ_i$ on those subsets. This is the elementary symmetric form of the
+Krawtchouk polynomial, up to normalization. See
+[Griffiths, Theorem 1](https://arxiv.org/pdf/1603.00196#page=4).
+In its square, any two distinct subsets leave a factor of mean zero.
+At most $2k$ indicators occur, so their expectations factor. Identical
+subsets contribute $(b-1)^k$. Consequently
+
+$$
+\Pr[X<160]\le\Pr[Y<160]\le
+\frac{\binom nk(b-1)^k}{\min_{0\le j<160} P_k(j)^2}.
+$$
+
+The [integer tests](../../tests/test_qfesta_rate_law.py) evaluate all
+160 denominator candidates at $(b,k)=(257,12)$ and $(161,64)$ and
+multiply by 64 for the simultaneous claims. This bounds the chance of
+insufficient hits. A responder could still decline to answer.
+
 ## What a saved transcript proves
 
 Distinct random indices can select the same pair. At the first level,
