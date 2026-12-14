@@ -161,12 +161,23 @@ inputs. Repeated inputs replay exactly. First analyze draws from the
 intended uniform intervals, then separately charge any failure of a
 bounded integer draw.
 
-**Norm stage.** For each $r\in\{d,D\}$ assume a single independent
-trial of the specified integer algorithm succeeds with probability
-at least $2^{-14}$. This is a statement about the exact distribution,
-including the first 100 small primes, residual test, signs and parity.
-At most $2^{21}$ trials are allowed per search. Thus one search
-fails with probability at most $(1-2^{-14})^{2^{21}}\le e^{-128}$.
+**One-trial success rate.** Key generation and encryption each search
+for a representation of an integer as a norm. One try samples two
+coordinates and tests whether it can complete the other two. The
+two searches use different degrees, so 32 levels give 64 rates.
+
+**Sampling assumption.** At each of Levels 21–32 for key generation
+and Levels 12–32 for encryption, a single try succeeds with probability
+at least $2^{-14}$ (one in 16,384). The bound applies separately to
+each of these 33 searches, with the exact interval distribution, first
+100 small primes, residual test, signs and parity. The counts below
+establish the same bound for the other 31 searches.
+
+Each search stops at the first success or after $2^{21}$ tries.
+Under independent ideal draws, exhausting the limit requires every
+try to fail. Its probability is at most $(1-2^{-14})^{2^{21}}\le e^{-128}$.
+This calculation concerns an honest exchange. It gives no estimate of
+the work needed to recover the key.
 
 The [integer check](constructions/qfesta-split-v1/setup/check_lower_bounds.py)
 certifies this premise for both degrees at levels 1–10 and for $d$ through
@@ -205,7 +216,7 @@ A [larger count](../../tests/fixtures/qfesta/extended-bounds.json) verifies
 63,547,127 pairs for key generation at Level 20. This brings the total
 to 31 of 64 searches.
 
-The other 33 cases use a conjectural floor. [Nakagawa and Onuki,
+[Nakagawa and Onuki,
 §2.3, Algorithm 1](https://opencryptology.org/2023/1468/versions/20260428T172000Z.pdf#page=7)
 discuss the fraction of norm representations their search might reach.
 That fraction alone gives no bound on the probability mass of successful
