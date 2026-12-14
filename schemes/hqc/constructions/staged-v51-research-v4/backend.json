@@ -1,0 +1,10 @@
+{
+  "adapter": "implementations/hqc_v51_adapter.c",
+  "dependency": "Pinned HQC v5.1 source and OpenSSL 3.6.3; build one exact tuple with scripts/build_hqc_staged.py",
+  "kind": "native",
+  "label": "Pinned HQC v5.1 reference core with exact staged tuples and serialized private-seed decapsulation",
+  "sources": [
+    "implementations/hqc_openssl_randombytes.c"
+  ],
+  "status": "native-adapter"
+}

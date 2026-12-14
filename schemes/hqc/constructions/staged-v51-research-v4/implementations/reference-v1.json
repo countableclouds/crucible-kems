@@ -1,0 +1,28 @@
+{
+  "backend": {
+    "adapter": "implementations/hqc_v51_adapter.c",
+    "dependency": "Pinned HQC v5.1 source and OpenSSL 3.6.3; build one exact tuple with scripts/build_hqc_staged.py",
+    "kind": "native",
+    "label": "Pinned HQC v5.1 reference core with exact staged tuples and serialized private-seed decapsulation",
+    "sources": [
+      "implementations/hqc_openssl_randombytes.c"
+    ],
+    "status": "native-adapter"
+  },
+  "configurations": null,
+  "format": "crucible-implementation-v1",
+  "id": "reference-v1",
+  "release": "staged-v51-research-v4",
+  "scheme": "hqc",
+  "source_inventory": [
+    {
+      "path": "implementations/hqc_openssl_randombytes.c",
+      "sha256": "6880c65f00f2af5b0f0d38a1ca5905adb97a4d9b6cef68870d5c2e7b4712a5d9"
+    },
+    {
+      "path": "implementations/hqc_v51_adapter.c",
+      "sha256": "05638b8186e958c079e9c90c535e43640d2815afe39dc1db07c6c4abd7dc96bc"
+    }
+  ],
+  "specification_sha256": "8e9d605be03ef6b3a8c2caa60a25cd994ad6d65b7a3d0f9cdc486f5b7a2969ea"
+}

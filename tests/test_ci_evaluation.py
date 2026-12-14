@@ -124,5 +124,28 @@ class CIEvaluationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             self.run_sntrup_dispatch(Path(directory),"3","native",["build_openssl.py","build_sntrup_research.py"],"sntrup")
 
+    def test_rsa_v5_receives_openssl_for_every_registered_configuration(self):
+        # This previously reached evaluation with fifty None dependencies.
+        # Use the real release and route; stub only downloads/builds/collection.
+        definition=c.construction("rsa-kem","5")
+        rows,_=cli.workflow.choose(definition)
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory)
+            with patch.object(cli,"ROOT",root),\
+                    patch.object(cli.urllib.request,"urlopen",side_effect=lambda *a,**k:io.BytesIO(b"download fixture")),\
+                    patch.object(cli.subprocess,"run") as build,\
+                    patch.object(cli.workflow,"evaluate",return_value={"status":"complete"}) as evaluate,\
+                    patch.object(sys,"argv",["evaluate_on_ci.py","--scheme","rsa-kem","--release","5",
+                        "--configurations","","--output",str(root/"evaluation")]),patch("builtins.print"):
+                cli.main()
+            self.assertEqual([Path(call.args[0][1]).name for call in build.call_args_list],["build_openssl.py"])
+            options=evaluate.call_args.kwargs
+            self.assertEqual(options["implementation"],"native-reference-v1")
+            self.assertEqual(options["release"],"5")
+            self.assertEqual(options["memory_mode"],"full")
+            self.assertEqual(json.loads(options["dependency_map"].read_text()),
+                {row["id"]:str(root/".local/dispatch-dependencies/openssl/artifact.json") for row in rows})
+            self.assertFalse((root/".local/dispatch-dependencies/ntruprime.tar.gz").exists())
+
 
 if __name__=="__main__":unittest.main()

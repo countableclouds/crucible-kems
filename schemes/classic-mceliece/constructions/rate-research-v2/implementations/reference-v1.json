@@ -1,0 +1,31 @@
+{
+  "backend": {
+    "adapter": "implementations/mceliece_rate_adapter.c",
+    "compiled_parameters": [
+      "extension_coefficients_low_first"
+    ],
+    "dependency": "Pinned liboqs component source, exact generalized core and OpenSSL3.6.3; build one exact tuple using scripts/build_mceliece_rate.py.",
+    "kind": "native",
+    "label": "Portable rate-scaled Classic McEliece with canonical expanded private encoding and fresh decoding",
+    "sources": [
+      "implementations/mceliece_openssl_randombytes.c"
+    ],
+    "status": "native-adapter"
+  },
+  "configurations": null,
+  "format": "crucible-implementation-v1",
+  "id": "reference-v1",
+  "release": "rate-research-v2",
+  "scheme": "classic-mceliece",
+  "source_inventory": [
+    {
+      "path": "implementations/mceliece_openssl_randombytes.c",
+      "sha256": "687eeb964e7996793d0f34a7ccd55cf9110eb741da04b1acccf7f1d09c8296bc"
+    },
+    {
+      "path": "implementations/mceliece_rate_adapter.c",
+      "sha256": "9c479c8d94b244838c1ca508e9ff8b4661f538a71de6d9c22b1f80683ed6cdca"
+    }
+  ],
+  "specification_sha256": "9f51ab2ab8acce82f9a0fc73da542d8c5c1455e4b7f1d7b9556dff77df31e06b"
+}

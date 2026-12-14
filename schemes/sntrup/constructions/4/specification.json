@@ -1,0 +1,152 @@
+{
+  "algorithms": {
+    "decapsulate": "Recover r by mod-q/mod3 arithmetic, reencrypt and compare; valid ciphertext uses domain1, mismatch uses rho and domain0.",
+    "encapsulate": "Sample uniform weight-w r; round h*r, encode and confirm; apply the published HashSession domain 1.",
+    "keygen": "Sample g invertible mod3, uniform weight-w f; h=g/(3f) mod (q,x^p-x-1); append public key, uniform rho and Hash4(pk) to secret key."
+  },
+  "assumptions": "Quotient-NTRU problem for the exact non-cyclotomic ring and uniform small/fixed-weight distributions, plus the published KEM hash assumptions.",
+  "correctness": {
+    "argument": "NTRU Prime 2020 Theorem4: |3fm+gr| coefficientwise <=8w<q/2, so centered lifting loses no information; reducing mod3 and multiplying g^-1 recovers r exactly. Irreducibility guarantees nonzero f is invertible modq. The matching encoding/confirmation layer preserves agreement.",
+    "assumptions": "Correct arithmetic, entropy, encodings and faithful implementation. Each tuple checks prime p,q, irreducibility, 2p>=3w and q>=16w+1 plus implementation-domain restrictions.",
+    "failure_bound": "0",
+    "kind": "perfect",
+    "scope": "All pinned tuples, the exact specified samplers and successful generation; process aborts and invalid-ciphertext rejection are separate events."
+  },
+  "distribution": "Uniform ternary g conditioned only on required invertibility mod3; uniform weight-w f and r with independent signs and supports. OS-backed randomness with rejection sampling. Fresh secrets per challenge, no seed truncation, no key reuse and no correctness-conditioned retries. Worker resource exhaustion produces no instance.",
+  "encoding": {
+    "ciphertext": "Mixed-radix encoding of rounded R/q coefficients followed by 32-byte confirmation.",
+    "private_key": "Small(f) || Small(g^-1 modulo 3) || public key || rho || Hash4(public key); rho has ceil(p/4) uniformly sampled bytes. Each Small encoding is ceil(p/4) bytes.",
+    "public_key": "NTRU Prime 2020 mixed-radix encoding of centered R/q coefficients.",
+    "shared_secret": "32-byte SHA-512-derived HashSession output; exact published domain separation."
+  },
+  "format": "crucible-sntrup-natural-specification-v1",
+  "kdf": {
+    "confirmation": "Hash_2(Hash_3(Small_encode(r))||Hash_4(public_key))",
+    "framing": "Hash_b(x)=SHA512(one-byte b || x)[0:32]; key=Hash_b(Hash_3(y_bytes)||complete_ciphertext)",
+    "hash": "SHA-512 truncated to 32 bytes",
+    "implicit_rejection": "b=0; y_bytes=stored random fallback rho",
+    "name": "Streamlined NTRU Prime 2020 HashSession",
+    "valid_ciphertext": "b=1; y_bytes=Small_encode(recovered r)"
+  },
+  "parameter_rule": "Prime degrees p=5..653 with p=1 mod4; w=max(1,floor(288p/653)); first prime q=1 mod6 in [16w+1,16p] making x^p-x-1 irreducible. Skip a degree if no such q exists. Eighteen exact tuples end at published sntrup653 parameters; no attack estimate selects them.",
+  "parameters": [
+    {
+      "p": 5,
+      "polynomial": "x^5-x-1",
+      "q": 79,
+      "w": 2
+    },
+    {
+      "p": 29,
+      "polynomial": "x^29-x-1",
+      "q": 313,
+      "w": 12
+    },
+    {
+      "p": 73,
+      "polynomial": "x^73-x-1",
+      "q": 691,
+      "w": 32
+    },
+    {
+      "p": 97,
+      "polynomial": "x^97-x-1",
+      "q": 859,
+      "w": 42
+    },
+    {
+      "p": 101,
+      "polynomial": "x^101-x-1",
+      "q": 1543,
+      "w": 44
+    },
+    {
+      "p": 109,
+      "polynomial": "x^109-x-1",
+      "q": 1483,
+      "w": 48
+    },
+    {
+      "p": 137,
+      "polynomial": "x^137-x-1",
+      "q": 1237,
+      "w": 60
+    },
+    {
+      "p": 149,
+      "polynomial": "x^149-x-1",
+      "q": 1471,
+      "w": 65
+    },
+    {
+      "p": 193,
+      "polynomial": "x^193-x-1",
+      "q": 1753,
+      "w": 85
+    },
+    {
+      "p": 229,
+      "polynomial": "x^229-x-1",
+      "q": 3457,
+      "w": 100
+    },
+    {
+      "p": 233,
+      "polynomial": "x^233-x-1",
+      "q": 3529,
+      "w": 102
+    },
+    {
+      "p": 293,
+      "polynomial": "x^293-x-1",
+      "q": 3907,
+      "w": 129
+    },
+    {
+      "p": 353,
+      "polynomial": "x^353-x-1",
+      "q": 2719,
+      "w": 155
+    },
+    {
+      "p": 433,
+      "polynomial": "x^433-x-1",
+      "q": 3931,
+      "w": 190
+    },
+    {
+      "p": 457,
+      "polynomial": "x^457-x-1",
+      "q": 6037,
+      "w": 201
+    },
+    {
+      "p": 557,
+      "polynomial": "x^557-x-1",
+      "q": 4759,
+      "w": 245
+    },
+    {
+      "p": 613,
+      "polynomial": "x^613-x-1",
+      "q": 4363,
+      "w": 270
+    },
+    {
+      "p": 653,
+      "polynomial": "x^653-x-1",
+      "q": 4621,
+      "w": 288
+    }
+  ],
+  "reference": {
+    "title": "NTRU Prime specification 2020-10-07",
+    "url": "https://ntruprime.cr.yp.to/nist/ntruprime-20201007.pdf"
+  },
+  "release": "4",
+  "resource_abort_scope": "The mathematical generation distribution is separate from bounded worker completion. Abort outcomes and rates must be retained, not retried until success. Perfect all-input agreement survives conditioning, but hardness and availability do not inherit that conclusion.",
+  "sampling_qualification": "Exact rejection/partial-shuffle sampling under independent uniform random bytes. Published near-uniform 32-bit mappings are not retained. A finite test does not prove CSPRNG ideality or side-channel security.",
+  "scheme": "sntrup",
+  "scope": "Mathematical construction under explicit premises; admission, implementation qualification and measurements are separate decisions.",
+  "security_claim": "Research family selected by an arithmetic progression and published endpoint weight density. No optimized security level or communication minimum is claimed. The endpoint has published sntrup653 algebra and byte formats with ideal exact uniform sampling. Recovery is a passive single-encapsulation result, not full IND-CCA security."
+}

@@ -1,0 +1,26 @@
+{
+  "admission": false,
+  "format": "crucible-hqc-producer-local-checkpoint-v1",
+  "implementation_sha256": "02b41ca50c9626f61d65b142f4a9388123db26d02e11dd9593ca9969aeb1fb8e",
+  "linux_native_qualification": "pending source-only CI",
+  "measurement_ready": false,
+  "native_architecture": "arm64",
+  "native_configurations": 67,
+  "native_platform": "Darwin",
+  "native_receipt_sha256": "1a22a6b8dbad59cc76f21118aa32b7ce07e58076ad1e0403159af41fdd21cc0f",
+  "native_sanitizers": "undefined",
+  "portable_tests": 328,
+  "public_source_fetch": "28 pinned objects verified after fresh exact-SHA fetch",
+  "release": "staged-v51-research-v4",
+  "skips": [
+    {
+      "id": "test_native_v3_rss.LinuxCurrentExecutableTests.test_native_peak_survives_free_even_with_larger_launcher",
+      "reason": "Linux current-mm regression; executed by Ubuntu CI"
+    },
+    {
+      "id": "test_native_v3_rss.LinuxCurrentExecutableTests.test_preexec_launcher_does_not_define_native_peak",
+      "reason": "Linux current-mm regression; executed by Ubuntu CI"
+    }
+  ],
+  "specification_sha256": "8e9d605be03ef6b3a8c2caa60a25cd994ad6d65b7a3d0f9cdc486f5b7a2969ea"
+}

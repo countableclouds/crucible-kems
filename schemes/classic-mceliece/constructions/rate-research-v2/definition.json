@@ -1,0 +1,4298 @@
+{
+  "configurations": [
+    {
+      "alias": "mceliece-v2-configuration-1",
+      "correctness": {
+        "claim": {
+          "argument": "A square-free degree-t binary Goppa code has minimum distance at least 2t+1. The decoder checks weight and syndrome; seeded generation selects an irreducible degree-t Goppa polynomial and distinct support with nonsingular systematic block.",
+          "failure_bound": "0",
+          "kind": "perfect",
+          "scope": "Mathematical honest completed operations; entropy failures, bounded sampler exhaustion and external resource aborts are separate. Implementation conformance is finite evidence, not a machine-checked program proof."
+        },
+        "status": "candidate mathematical claim; admission pending"
+      },
+      "id": "ec3f791978c8eb3ebec1af34ade98413c251e69621a7e88bd5f515e6cf32a49a",
+      "parameters": {
+        "extension_coefficients_low_first": [
+          11,
+          42,
+          1
+        ],
+        "field_modulus_bits": 67,
+        "m": 6,
+        "n": 56,
+        "t": 2
+      },
+      "private_key_representation": "32-byte successful seed; eight-byte little-endian 0xFFFFFFFF non-f marker; t little-endian GF coefficients of ceil(m/8) bytes; canonical Benes control bits in specification layer order; n/8-byte fallback string. No per-key state is cached.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact public base/extension fields and code parameters compiled into this implementation; software distribution/negotiation outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified canonical encoding; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 2,
+        "private_key": 93,
+        "public_key": 72,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "mceliece-v2-configuration-2",
+      "correctness": {
+        "claim": {
+          "argument": "A square-free degree-t binary Goppa code has minimum distance at least 2t+1. The decoder checks weight and syndrome; seeded generation selects an irreducible degree-t Goppa polynomial and distinct support with nonsingular systematic block.",
+          "failure_bound": "0",
+          "kind": "perfect",
+          "scope": "Mathematical honest completed operations; entropy failures, bounded sampler exhaustion and external resource aborts are separate. Implementation conformance is finite evidence, not a machine-checked program proof."
+        },
+        "status": "candidate mathematical claim; admission pending"
+      },
+      "id": "42474055ee0baebafdc294275716c8611dc2a1e5bfc8e178de11927c4a52a85c",
+      "parameters": {
+        "extension_coefficients_low_first": [
+          7,
+          77,
+          73,
+          1
+        ],
+        "field_modulus_bits": 131,
+        "m": 7,
+        "n": 96,
+        "t": 3
+      },
+      "private_key_representation": "32-byte successful seed; eight-byte little-endian 0xFFFFFFFF non-f marker; t little-endian GF coefficients of ceil(m/8) bytes; canonical Benes control bits in specification layer order; n/8-byte fallback string. No per-key state is cached.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact public base/extension fields and code parameters compiled into this implementation; software distribution/negotiation outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified canonical encoding; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 3,
+        "private_key": 159,
+        "public_key": 210,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "mceliece-v2-configuration-3",
+      "correctness": {
+        "claim": {
+          "argument": "A square-free degree-t binary Goppa code has minimum distance at least 2t+1. The decoder checks weight and syndrome; seeded generation selects an irreducible degree-t Goppa polynomial and distinct support with nonsingular systematic block.",
+          "failure_bound": "0",
+          "kind": "perfect",
+          "scope": "Mathematical honest completed operations; entropy failures, bounded sampler exhaustion and external resource aborts are separate. Implementation conformance is finite evidence, not a machine-checked program proof."
+        },
+        "status": "candidate mathematical claim; admission pending"
+      },
+      "id": "7b75922e4ee837ae70701e1619e05d83750ce935db3acff99d747a1a2ac379f4",
+      "parameters": {
+        "extension_coefficients_low_first": [
+          80,
+          18,
+          103,
+          40,
+          1
+        ],
+        "field_modulus_bits": 131,
+        "m": 7,
+        "n": 128,
+        "t": 4
+      },
+      "private_key_representation": "32-byte successful seed; eight-byte little-endian 0xFFFFFFFF non-f marker; t little-endian GF coefficients of ceil(m/8) bytes; canonical Benes control bits in specification layer order; n/8-byte fallback string. No per-key state is cached.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact public base/extension fields and code parameters compiled into this implementation; software distribution/negotiation outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified canonical encoding; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 4,
+        "private_key": 164,
+        "public_key": 364,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "mceliece-v2-configuration-4",
+      "correctness": {
+        "claim": {
+          "argument": "A square-free degree-t binary Goppa code has minimum distance at least 2t+1. The decoder checks weight and syndrome; seeded generation selects an irreducible degree-t Goppa polynomial and distinct support with nonsingular systematic block.",
+          "failure_bound": "0",
+          "kind": "perfect",
+          "scope": "Mathematical honest completed operations; entropy failures, bounded sampler exhaustion and external resource aborts are separate. Implementation conformance is finite evidence, not a machine-checked program proof."
+        },
+        "status": "candidate mathematical claim; admission pending"
+      },
+      "id": "8bb3ee14ad821b47b8d7cc3e7eb642add88abebb32f29cebbd5a3c9c76d44e2c",
+      "parameters": {
+        "extension_coefficients_low_first": [
+          56,
+          92,
+          69,
+          0,
+          70,
+          1
+        ],
+        "field_modulus_bits": 283,
+        "m": 8,
+        "n": 184,
+        "t": 5
+      },
+      "private_key_representation": "32-byte successful seed; eight-byte little-endian 0xFFFFFFFF non-f marker; t little-endian GF coefficients of ceil(m/8) bytes; canonical Benes control bits in specification layer order; n/8-byte fallback string. No per-key state is cached.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact public base/extension fields and code parameters compiled into this implementation; software distribution/negotiation outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified canonical encoding; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 5,
+        "private_key": 308,
+        "public_key": 720,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "mceliece-v2-configuration-5",
+      "correctness": {
+        "claim": {
+          "argument": "A square-free degree-t binary Goppa code has minimum distance at least 2t+1. The decoder checks weight and syndrome; seeded generation selects an irreducible degree-t Goppa polynomial and distinct support with nonsingular systematic block.",
+          "failure_bound": "0",
+          "kind": "perfect",
+          "scope": "Mathematical honest completed operations; entropy failures, bounded sampler exhaustion and external resource aborts are separate. Implementation conformance is finite evidence, not a machine-checked program proof."
+        },
+        "status": "candidate mathematical claim; admission pending"
+      },
+      "id": "c18faae5602bd0406de250f97cfa777732971eb2a92c2f7346dd93c02c925920",
+      "parameters": {
+        "extension_coefficients_low_first": [
+          131,
+          27,
+          192,
+          45,
+          217,
+          79,
+          1
+        ],
+        "field_modulus_bits": 283,
+        "m": 8,
+        "n": 224,
+        "t": 6
+      },
+      "private_key_representation": "32-byte successful seed; eight-byte little-endian 0xFFFFFFFF non-f marker; t little-endian GF coefficients of ceil(m/8) bytes; canonical Benes control bits in specification layer order; n/8-byte fallback string. No per-key state is cached.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact public base/extension fields and code parameters compiled into this implementation; software distribution/negotiation outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified canonical encoding; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 6,
+        "private_key": 314,
+        "public_key": 1056,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "mceliece-v2-configuration-6",
+      "correctness": {
+        "claim": {
+          "argument": "A square-free degree-t binary Goppa code has minimum distance at least 2t+1. The decoder checks weight and syndrome; seeded generation selects an irreducible degree-t Goppa polynomial and distinct support with nonsingular systematic block.",
+          "failure_bound": "0",
+          "kind": "perfect",
+          "scope": "Mathematical honest completed operations; entropy failures, bounded sampler exhaustion and external resource aborts are separate. Implementation conformance is finite evidence, not a machine-checked program proof."
+        },
+        "status": "candidate mathematical claim; admission pending"
+      },
+      "id": "974e084b8caef157b47812fd76641b31a4843e4041d45f99d7ec7c3cd9dddc20",
+      "parameters": {
+        "extension_coefficients_low_first": [
+          72,
+          118,
+          12,
+          43,
+          207,
+          121,
+          193,
+          1
+        ],
+        "field_modulus_bits": 283,
+        "m": 8,
+        "n": 256,
+        "t": 7
+      },
+      "private_key_representation": "32-byte successful seed; eight-byte little-endian 0xFFFFFFFF non-f marker; t little-endian GF coefficients of ceil(m/8) bytes; canonical Benes control bits in specification layer order; n/8-byte fallback string. No per-key state is cached.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact public base/extension fields and code parameters compiled into this implementation; software distribution/negotiation outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified canonical encoding; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 7,
+        "private_key": 319,
+        "public_key": 1400,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "mceliece-v2-configuration-7",
+      "correctness": {
+        "claim": {
+          "argument": "A square-free degree-t binary Goppa code has minimum distance at least 2t+1. The decoder checks weight and syndrome; seeded generation selects an irreducible degree-t Goppa polynomial and distinct support with nonsingular systematic block.",
+          "failure_bound": "0",
+          "kind": "perfect",
+          "scope": "Mathematical honest completed operations; entropy failures, bounded sampler exhaustion and external resource aborts are separate. Implementation conformance is finite evidence, not a machine-checked program proof."
+        },
+        "status": "candidate mathematical claim; admission pending"
+      },
+      "id": "52e09855b3ca520c8930f084d417337f7a2310a37e099bdf3f876aed24a774ed",
+      "parameters": {
+        "extension_coefficients_low_first": [
+          43,
+          416,
+          7,
+          49,
+          227,
+          178,
+          357,
+          192,
+          1
+        ],
+        "field_modulus_bits": 515,
+        "m": 9,
+        "n": 328,
+        "t": 8
+      },
+      "private_key_representation": "32-byte successful seed; eight-byte little-endian 0xFFFFFFFF non-f marker; t little-endian GF coefficients of ceil(m/8) bytes; canonical Benes control bits in specification layer order; n/8-byte fallback string. No per-key state is cached.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact public base/extension fields and code parameters compiled into this implementation; software distribution/negotiation outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified canonical encoding; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 9,
+        "private_key": 641,
+        "public_key": 2304,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "mceliece-v2-configuration-8",
+      "correctness": {
+        "claim": {
+          "argument": "A square-free degree-t binary Goppa code has minimum distance at least 2t+1. The decoder checks weight and syndrome; seeded generation selects an irreducible degree-t Goppa polynomial and distinct support with nonsingular systematic block.",
+          "failure_bound": "0",
+          "kind": "perfect",
+          "scope": "Mathematical honest completed operations; entropy failures, bounded sampler exhaustion and external resource aborts are separate. Implementation conformance is finite evidence, not a machine-checked program proof."
+        },
+        "status": "candidate mathematical claim; admission pending"
+      },
+      "id": "3984a60d3f4b24efb2229fd0080b3a6d3c873f9f122535de1631c6dd9c1cc9d2",
+      "parameters": {
+        "extension_coefficients_low_first": [
+          132,
+          303,
+          170,
+          179,
+          445,
+          210,
+          393,
+          290,
+          65,
+          1
+        ],
+        "field_modulus_bits": 515,
+        "m": 9,
+        "n": 368,
+        "t": 9
+      },
+      "private_key_representation": "32-byte successful seed; eight-byte little-endian 0xFFFFFFFF non-f marker; t little-endian GF coefficients of ceil(m/8) bytes; canonical Benes control bits in specification layer order; n/8-byte fallback string. No per-key state is cached.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact public base/extension fields and code parameters compiled into this implementation; software distribution/negotiation outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified canonical encoding; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 11,
+        "private_key": 648,
+        "public_key": 2916,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "mceliece-v2-configuration-9",
+      "correctness": {
+        "claim": {
+          "argument": "A square-free degree-t binary Goppa code has minimum distance at least 2t+1. The decoder checks weight and syndrome; seeded generation selects an irreducible degree-t Goppa polynomial and distinct support with nonsingular systematic block.",
+          "failure_bound": "0",
+          "kind": "perfect",
+          "scope": "Mathematical honest completed operations; entropy failures, bounded sampler exhaustion and external resource aborts are separate. Implementation conformance is finite evidence, not a machine-checked program proof."
+        },
+        "status": "candidate mathematical claim; admission pending"
+      },
+      "id": "214cf87d371c1db6b0a8f586c0c8ad9148e1063ca4063b71d66af3048abf6324",
+      "parameters": {
+        "extension_coefficients_low_first": [
+          481,
+          364,
+          29,
+          55,
+          345,
+          293,
+          217,
+          28,
+          91,
+          21,
+          1
+        ],
+        "field_modulus_bits": 515,
+        "m": 9,
+        "n": 416,
+        "t": 10
+      },
+      "private_key_representation": "32-byte successful seed; eight-byte little-endian 0xFFFFFFFF non-f marker; t little-endian GF coefficients of ceil(m/8) bytes; canonical Benes control bits in specification layer order; n/8-byte fallback string. No per-key state is cached.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact public base/extension fields and code parameters compiled into this implementation; software distribution/negotiation outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified canonical encoding; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 12,
+        "private_key": 656,
+        "public_key": 3690,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "mceliece-v2-configuration-10",
+      "correctness": {
+        "claim": {
+          "argument": "A square-free degree-t binary Goppa code has minimum distance at least 2t+1. The decoder checks weight and syndrome; seeded generation selects an irreducible degree-t Goppa polynomial and distinct support with nonsingular systematic block.",
+          "failure_bound": "0",
+          "kind": "perfect",
+          "scope": "Mathematical honest completed operations; entropy failures, bounded sampler exhaustion and external resource aborts are separate. Implementation conformance is finite evidence, not a machine-checked program proof."
+        },
+        "status": "candidate mathematical claim; admission pending"
+      },
+      "id": "61dd5585ef68b5f6fc1ec6620813e35b8b950d1756ae90558fe626a6c6db058a",
+      "parameters": {
+        "extension_coefficients_low_first": [
+          257,
+          307,
+          200,
+          170,
+          78,
+          191,
+          293,
+          255,
+          421,
+          290,
+          69,
+          1
+        ],
+        "field_modulus_bits": 515,
+        "m": 9,
+        "n": 456,
+        "t": 11
+      },
+      "private_key_representation": "32-byte successful seed; eight-byte little-endian 0xFFFFFFFF non-f marker; t little-endian GF coefficients of ceil(m/8) bytes; canonical Benes control bits in specification layer order; n/8-byte fallback string. No per-key state is cached.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact public base/extension fields and code parameters compiled into this implementation; software distribution/negotiation outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified canonical encoding; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 13,
+        "private_key": 663,
+        "public_key": 4455,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "mceliece-v2-configuration-11",
+      "correctness": {
+        "claim": {
+          "argument": "A square-free degree-t binary Goppa code has minimum distance at least 2t+1. The decoder checks weight and syndrome; seeded generation selects an irreducible degree-t Goppa polynomial and distinct support with nonsingular systematic block.",
+          "failure_bound": "0",
+          "kind": "perfect",
+          "scope": "Mathematical honest completed operations; entropy failures, bounded sampler exhaustion and external resource aborts are separate. Implementation conformance is finite evidence, not a machine-checked program proof."
+        },
+        "status": "candidate mathematical claim; admission pending"
+      },
+      "id": "c8834a04875e9eee8ccc8e60861767cc23f6d7b7cb174d8fc635bdefb0e574a8",
+      "parameters": {
+        "extension_coefficients_low_first": [
+          276,
+          17,
+          214,
+          115,
+          413,
+          486,
+          456,
+          77,
+          122,
+          142,
+          314,
+          345,
+          1
+        ],
+        "field_modulus_bits": 515,
+        "m": 9,
+        "n": 496,
+        "t": 12
+      },
+      "private_key_representation": "32-byte successful seed; eight-byte little-endian 0xFFFFFFFF non-f marker; t little-endian GF coefficients of ceil(m/8) bytes; canonical Benes control bits in specification layer order; n/8-byte fallback string. No per-key state is cached.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact public base/extension fields and code parameters compiled into this implementation; software distribution/negotiation outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified canonical encoding; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 14,
+        "private_key": 670,
+        "public_key": 5292,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "mceliece-v2-configuration-12",
+      "correctness": {
+        "claim": {
+          "argument": "A square-free degree-t binary Goppa code has minimum distance at least 2t+1. The decoder checks weight and syndrome; seeded generation selects an irreducible degree-t Goppa polynomial and distinct support with nonsingular systematic block.",
+          "failure_bound": "0",
+          "kind": "perfect",
+          "scope": "Mathematical honest completed operations; entropy failures, bounded sampler exhaustion and external resource aborts are separate. Implementation conformance is finite evidence, not a machine-checked program proof."
+        },
+        "status": "candidate mathematical claim; admission pending"
+      },
+      "id": "df643b0dccdab422203c3fd38b84230c2fb76ad3eeb7fa351e3fb3707ff5ef67",
+      "parameters": {
+        "extension_coefficients_low_first": [
+          781,
+          448,
+          914,
+          142,
+          827,
+          914,
+          509,
+          34,
+          225,
+          786,
+          178,
+          552,
+          513,
+          1
+        ],
+        "field_modulus_bits": 1033,
+        "m": 10,
+        "n": 592,
+        "t": 13
+      },
+      "private_key_representation": "32-byte successful seed; eight-byte little-endian 0xFFFFFFFF non-f marker; t little-endian GF coefficients of ceil(m/8) bytes; canonical Benes control bits in specification layer order; n/8-byte fallback string. No per-key state is cached.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact public base/extension fields and code parameters compiled into this implementation; software distribution/negotiation outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified canonical encoding; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 17,
+        "private_key": 1356,
+        "public_key": 7540,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "mceliece-v2-configuration-13",
+      "correctness": {
+        "claim": {
+          "argument": "A square-free degree-t binary Goppa code has minimum distance at least 2t+1. The decoder checks weight and syndrome; seeded generation selects an irreducible degree-t Goppa polynomial and distinct support with nonsingular systematic block.",
+          "failure_bound": "0",
+          "kind": "perfect",
+          "scope": "Mathematical honest completed operations; entropy failures, bounded sampler exhaustion and external resource aborts are separate. Implementation conformance is finite evidence, not a machine-checked program proof."
+        },
+        "status": "candidate mathematical claim; admission pending"
+      },
+      "id": "e8eae944823e5b8ceefe139ef46f431896bbe6dc85eedeeeb4d6a6b658603c5e",
+      "parameters": {
+        "extension_coefficients_low_first": [
+          128,
+          610,
+          88,
+          872,
+          1012,
+          341,
+          775,
+          709,
+          356,
+          149,
+          847,
+          24,
+          890,
+          523,
+          1
+        ],
+        "field_modulus_bits": 1033,
+        "m": 10,
+        "n": 640,
+        "t": 14
+      },
+      "private_key_representation": "32-byte successful seed; eight-byte little-endian 0xFFFFFFFF non-f marker; t little-endian GF coefficients of ceil(m/8) bytes; canonical Benes control bits in specification layer order; n/8-byte fallback string. No per-key state is cached.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact public base/extension fields and code parameters compiled into this implementation; software distribution/negotiation outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified canonical encoding; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 18,
+        "private_key": 1364,
+        "public_key": 8820,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "mceliece-v2-configuration-14",
+      "correctness": {
+        "claim": {
+          "argument": "A square-free degree-t binary Goppa code has minimum distance at least 2t+1. The decoder checks weight and syndrome; seeded generation selects an irreducible degree-t Goppa polynomial and distinct support with nonsingular systematic block.",
+          "failure_bound": "0",
+          "kind": "perfect",
+          "scope": "Mathematical honest completed operations; entropy failures, bounded sampler exhaustion and external resource aborts are separate. Implementation conformance is finite evidence, not a machine-checked program proof."
+        },
+        "status": "candidate mathematical claim; admission pending"
+      },
+      "id": "d35f5f09413b96a36a4c1e45f06fdcec62c1a5c9af1609bebbf2fd98a2e49ebd",
+      "parameters": {
+        "extension_coefficients_low_first": [
+          301,
+          818,
+          736,
+          32,
+          942,
+          341,
+          554,
+          53,
+          715,
+          880,
+          756,
+          855,
+          468,
+          213,
+          402,
+          1
+        ],
+        "field_modulus_bits": 1033,
+        "m": 10,
+        "n": 688,
+        "t": 15
+      },
+      "private_key_representation": "32-byte successful seed; eight-byte little-endian 0xFFFFFFFF non-f marker; t little-endian GF coefficients of ceil(m/8) bytes; canonical Benes control bits in specification layer order; n/8-byte fallback string. No per-key state is cached.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact public base/extension fields and code parameters compiled into this implementation; software distribution/negotiation outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified canonical encoding; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 19,
+        "private_key": 1372,
+        "public_key": 10200,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "mceliece-v2-configuration-15",
+      "correctness": {
+        "claim": {
+          "argument": "A square-free degree-t binary Goppa code has minimum distance at least 2t+1. The decoder checks weight and syndrome; seeded generation selects an irreducible degree-t Goppa polynomial and distinct support with nonsingular systematic block.",
+          "failure_bound": "0",
+          "kind": "perfect",
+          "scope": "Mathematical honest completed operations; entropy failures, bounded sampler exhaustion and external resource aborts are separate. Implementation conformance is finite evidence, not a machine-checked program proof."
+        },
+        "status": "candidate mathematical claim; admission pending"
+      },
+      "id": "478d5e18b0d221926e75667d22224e614e0e1b71db2252fcdd5b4d768a544aa6",
+      "parameters": {
+        "extension_coefficients_low_first": [
+          307,
+          445,
+          138,
+          639,
+          879,
+          473,
+          611,
+          384,
+          844,
+          3,
+          261,
+          189,
+          1023,
+          326,
+          836,
+          429,
+          1
+        ],
+        "field_modulus_bits": 1033,
+        "m": 10,
+        "n": 728,
+        "t": 16
+      },
+      "private_key_representation": "32-byte successful seed; eight-byte little-endian 0xFFFFFFFF non-f marker; t little-endian GF coefficients of ceil(m/8) bytes; canonical Benes control bits in specification layer order; n/8-byte fallback string. No per-key state is cached.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact public base/extension fields and code parameters compiled into this implementation; software distribution/negotiation outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified canonical encoding; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 20,
+        "private_key": 1379,
+        "public_key": 11360,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "mceliece-v2-configuration-16",
+      "correctness": {
+        "claim": {
+          "argument": "A square-free degree-t binary Goppa code has minimum distance at least 2t+1. The decoder checks weight and syndrome; seeded generation selects an irreducible degree-t Goppa polynomial and distinct support with nonsingular systematic block.",
+          "failure_bound": "0",
+          "kind": "perfect",
+          "scope": "Mathematical honest completed operations; entropy failures, bounded sampler exhaustion and external resource aborts are separate. Implementation conformance is finite evidence, not a machine-checked program proof."
+        },
+        "status": "candidate mathematical claim; admission pending"
+      },
+      "id": "3b6a8f2d55e3dd9f1f856f0ce0f06717f16d078a0ab96bb4071e7379927aa078",
+      "parameters": {
+        "extension_coefficients_low_first": [
+          710,
+          16,
+          463,
+          189,
+          102,
+          69,
+          690,
+          255,
+          548,
+          710,
+          858,
+          7,
+          549,
+          729,
+          1018,
+          986,
+          677,
+          1
+        ],
+        "field_modulus_bits": 1033,
+        "m": 10,
+        "n": 776,
+        "t": 17
+      },
+      "private_key_representation": "32-byte successful seed; eight-byte little-endian 0xFFFFFFFF non-f marker; t little-endian GF coefficients of ceil(m/8) bytes; canonical Benes control bits in specification layer order; n/8-byte fallback string. No per-key state is cached.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact public base/extension fields and code parameters compiled into this implementation; software distribution/negotiation outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified canonical encoding; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 22,
+        "private_key": 1387,
+        "public_key": 12920,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "mceliece-v2-configuration-17",
+      "correctness": {
+        "claim": {
+          "argument": "A square-free degree-t binary Goppa code has minimum distance at least 2t+1. The decoder checks weight and syndrome; seeded generation selects an irreducible degree-t Goppa polynomial and distinct support with nonsingular systematic block.",
+          "failure_bound": "0",
+          "kind": "perfect",
+          "scope": "Mathematical honest completed operations; entropy failures, bounded sampler exhaustion and external resource aborts are separate. Implementation conformance is finite evidence, not a machine-checked program proof."
+        },
+        "status": "candidate mathematical claim; admission pending"
+      },
+      "id": "db441e3c5b77a46f676a9ca3f9325e5f7ac393cff32a4e6cb41440cb09443682",
+      "parameters": {
+        "extension_coefficients_low_first": [
+          256,
+          570,
+          126,
+          388,
+          941,
+          247,
+          117,
+          426,
+          520,
+          762,
+          214,
+          760,
+          693,
+          574,
+          403,
+          477,
+          183,
+          951,
+          1
+        ],
+        "field_modulus_bits": 1033,
+        "m": 10,
+        "n": 824,
+        "t": 18
+      },
+      "private_key_representation": "32-byte successful seed; eight-byte little-endian 0xFFFFFFFF non-f marker; t little-endian GF coefficients of ceil(m/8) bytes; canonical Benes control bits in specification layer order; n/8-byte fallback string. No per-key state is cached.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact public base/extension fields and code parameters compiled into this implementation; software distribution/negotiation outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified canonical encoding; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 23,
+        "private_key": 1395,
+        "public_key": 14580,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "mceliece-v2-configuration-18",
+      "correctness": {
+        "claim": {
+          "argument": "A square-free degree-t binary Goppa code has minimum distance at least 2t+1. The decoder checks weight and syndrome; seeded generation selects an irreducible degree-t Goppa polynomial and distinct support with nonsingular systematic block.",
+          "failure_bound": "0",
+          "kind": "perfect",
+          "scope": "Mathematical honest completed operations; entropy failures, bounded sampler exhaustion and external resource aborts are separate. Implementation conformance is finite evidence, not a machine-checked program proof."
+        },
+        "status": "candidate mathematical claim; admission pending"
+      },
+      "id": "d201dddac83f7da7117e5460fa915102199f6e6b226e07d0194122ce3116feae",
+      "parameters": {
+        "extension_coefficients_low_first": [
+          477,
+          789,
+          44,
+          237,
+          1003,
+          963,
+          92,
+          803,
+          508,
+          243,
+          567,
+          848,
+          217,
+          846,
+          171,
+          428,
+          256,
+          937,
+          157,
+          1
+        ],
+        "field_modulus_bits": 1033,
+        "m": 10,
+        "n": 864,
+        "t": 19
+      },
+      "private_key_representation": "32-byte successful seed; eight-byte little-endian 0xFFFFFFFF non-f marker; t little-endian GF coefficients of ceil(m/8) bytes; canonical Benes control bits in specification layer order; n/8-byte fallback string. No per-key state is cached.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact public base/extension fields and code parameters compiled into this implementation; software distribution/negotiation outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified canonical encoding; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 24,
+        "private_key": 1402,
+        "public_key": 16150,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "mceliece-v2-configuration-19",
+      "correctness": {
+        "claim": {
+          "argument": "A square-free degree-t binary Goppa code has minimum distance at least 2t+1. The decoder checks weight and syndrome; seeded generation selects an irreducible degree-t Goppa polynomial and distinct support with nonsingular systematic block.",
+          "failure_bound": "0",
+          "kind": "perfect",
+          "scope": "Mathematical honest completed operations; entropy failures, bounded sampler exhaustion and external resource aborts are separate. Implementation conformance is finite evidence, not a machine-checked program proof."
+        },
+        "status": "candidate mathematical claim; admission pending"
+      },
+      "id": "9764741d2ceb0f4ecad4b57731cbf4f3bf2c5d498be69bd540ebd8de8eb3c130",
+      "parameters": {
+        "extension_coefficients_low_first": [
+          968,
+          210,
+          174,
+          220,
+          207,
+          696,
+          298,
+          635,
+          576,
+          848,
+          747,
+          237,
+          586,
+          438,
+          763,
+          71,
+          449,
+          980,
+          976,
+          222,
+          1
+        ],
+        "field_modulus_bits": 1033,
+        "m": 10,
+        "n": 912,
+        "t": 20
+      },
+      "private_key_representation": "32-byte successful seed; eight-byte little-endian 0xFFFFFFFF non-f marker; t little-endian GF coefficients of ceil(m/8) bytes; canonical Benes control bits in specification layer order; n/8-byte fallback string. No per-key state is cached.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact public base/extension fields and code parameters compiled into this implementation; software distribution/negotiation outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified canonical encoding; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 25,
+        "private_key": 1410,
+        "public_key": 17800,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "mceliece-v2-configuration-20",
+      "correctness": {
+        "claim": {
+          "argument": "A square-free degree-t binary Goppa code has minimum distance at least 2t+1. The decoder checks weight and syndrome; seeded generation selects an irreducible degree-t Goppa polynomial and distinct support with nonsingular systematic block.",
+          "failure_bound": "0",
+          "kind": "perfect",
+          "scope": "Mathematical honest completed operations; entropy failures, bounded sampler exhaustion and external resource aborts are separate. Implementation conformance is finite evidence, not a machine-checked program proof."
+        },
+        "status": "candidate mathematical claim; admission pending"
+      },
+      "id": "5d0db16b7ad562f8d250dd193db2ff89f7e08e1fe123e167f5cbe59fab3afdb6",
+      "parameters": {
+        "extension_coefficients_low_first": [
+          478,
+          495,
+          346,
+          956,
+          213,
+          509,
+          191,
+          121,
+          31,
+          825,
+          99,
+          219,
+          777,
+          697,
+          619,
+          41,
+          927,
+          233,
+          717,
+          670,
+          306,
+          1
+        ],
+        "field_modulus_bits": 1033,
+        "m": 10,
+        "n": 960,
+        "t": 21
+      },
+      "private_key_representation": "32-byte successful seed; eight-byte little-endian 0xFFFFFFFF non-f marker; t little-endian GF coefficients of ceil(m/8) bytes; canonical Benes control bits in specification layer order; n/8-byte fallback string. No per-key state is cached.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact public base/extension fields and code parameters compiled into this implementation; software distribution/negotiation outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified canonical encoding; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 27,
+        "private_key": 1418,
+        "public_key": 19740,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "mceliece-v2-configuration-21",
+      "correctness": {
+        "claim": {
+          "argument": "A square-free degree-t binary Goppa code has minimum distance at least 2t+1. The decoder checks weight and syndrome; seeded generation selects an irreducible degree-t Goppa polynomial and distinct support with nonsingular systematic block.",
+          "failure_bound": "0",
+          "kind": "perfect",
+          "scope": "Mathematical honest completed operations; entropy failures, bounded sampler exhaustion and external resource aborts are separate. Implementation conformance is finite evidence, not a machine-checked program proof."
+        },
+        "status": "candidate mathematical claim; admission pending"
+      },
+      "id": "178104ff2d380e86c2cc25f10ef243800a21ac99741e5bfc6ca91e5c01581aa5",
+      "parameters": {
+        "extension_coefficients_low_first": [
+          367,
+          175,
+          17,
+          155,
+          296,
+          599,
+          929,
+          362,
+          981,
+          85,
+          1005,
+          479,
+          158,
+          383,
+          649,
+          925,
+          860,
+          196,
+          153,
+          173,
+          662,
+          634,
+          1
+        ],
+        "field_modulus_bits": 1033,
+        "m": 10,
+        "n": 1000,
+        "t": 22
+      },
+      "private_key_representation": "32-byte successful seed; eight-byte little-endian 0xFFFFFFFF non-f marker; t little-endian GF coefficients of ceil(m/8) bytes; canonical Benes control bits in specification layer order; n/8-byte fallback string. No per-key state is cached.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact public base/extension fields and code parameters compiled into this implementation; software distribution/negotiation outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified canonical encoding; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 28,
+        "private_key": 1425,
+        "public_key": 21560,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "mceliece-v2-configuration-22",
+      "correctness": {
+        "claim": {
+          "argument": "A square-free degree-t binary Goppa code has minimum distance at least 2t+1. The decoder checks weight and syndrome; seeded generation selects an irreducible degree-t Goppa polynomial and distinct support with nonsingular systematic block.",
+          "failure_bound": "0",
+          "kind": "perfect",
+          "scope": "Mathematical honest completed operations; entropy failures, bounded sampler exhaustion and external resource aborts are separate. Implementation conformance is finite evidence, not a machine-checked program proof."
+        },
+        "status": "candidate mathematical claim; admission pending"
+      },
+      "id": "8711435470ba1710ab3865fdacff40575ffae7ded67fbc375d9a9f1faa81e7bb",
+      "parameters": {
+        "extension_coefficients_low_first": [
+          1377,
+          981,
+          771,
+          818,
+          436,
+          1495,
+          1449,
+          1121,
+          1771,
+          1612,
+          1469,
+          2041,
+          987,
+          1761,
+          376,
+          252,
+          1245,
+          1955,
+          1440,
+          985,
+          631,
+          766,
+          800,
+          1
+        ],
+        "field_modulus_bits": 2053,
+        "m": 11,
+        "n": 1152,
+        "t": 23
+      },
+      "private_key_representation": "32-byte successful seed; eight-byte little-endian 0xFFFFFFFF non-f marker; t little-endian GF coefficients of ceil(m/8) bytes; canonical Benes control bits in specification layer order; n/8-byte fallback string. No per-key state is cached.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact public base/extension fields and code parameters compiled into this implementation; software distribution/negotiation outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified canonical encoding; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 32,
+        "private_key": 2918,
+        "public_key": 28589,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "mceliece-v2-configuration-23",
+      "correctness": {
+        "claim": {
+          "argument": "A square-free degree-t binary Goppa code has minimum distance at least 2t+1. The decoder checks weight and syndrome; seeded generation selects an irreducible degree-t Goppa polynomial and distinct support with nonsingular systematic block.",
+          "failure_bound": "0",
+          "kind": "perfect",
+          "scope": "Mathematical honest completed operations; entropy failures, bounded sampler exhaustion and external resource aborts are separate. Implementation conformance is finite evidence, not a machine-checked program proof."
+        },
+        "status": "candidate mathematical claim; admission pending"
+      },
+      "id": "5367ab922f8150ff39358cbb3458516028624cd30c1379b945e35811e4990e81",
+      "parameters": {
+        "extension_coefficients_low_first": [
+          819,
+          334,
+          1895,
+          613,
+          98,
+          1554,
+          846,
+          1976,
+          159,
+          989,
+          1723,
+          194,
+          183,
+          1344,
+          1260,
+          1463,
+          1128,
+          1648,
+          1941,
+          1601,
+          467,
+          82,
+          1381,
+          773,
+          1
+        ],
+        "field_modulus_bits": 2053,
+        "m": 11,
+        "n": 1200,
+        "t": 24
+      },
+      "private_key_representation": "32-byte successful seed; eight-byte little-endian 0xFFFFFFFF non-f marker; t little-endian GF coefficients of ceil(m/8) bytes; canonical Benes control bits in specification layer order; n/8-byte fallback string. No per-key state is cached.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact public base/extension fields and code parameters compiled into this implementation; software distribution/negotiation outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified canonical encoding; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 33,
+        "private_key": 2926,
+        "public_key": 30888,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "mceliece-v2-configuration-24",
+      "correctness": {
+        "claim": {
+          "argument": "A square-free degree-t binary Goppa code has minimum distance at least 2t+1. The decoder checks weight and syndrome; seeded generation selects an irreducible degree-t Goppa polynomial and distinct support with nonsingular systematic block.",
+          "failure_bound": "0",
+          "kind": "perfect",
+          "scope": "Mathematical honest completed operations; entropy failures, bounded sampler exhaustion and external resource aborts are separate. Implementation conformance is finite evidence, not a machine-checked program proof."
+        },
+        "status": "candidate mathematical claim; admission pending"
+      },
+      "id": "4500810c2c902f646b5ec0962202bcbcd87d54a193690ac61e7ff912111a4d2e",
+      "parameters": {
+        "extension_coefficients_low_first": [
+          57,
+          1289,
+          1667,
+          1345,
+          606,
+          102,
+          592,
+          785,
+          316,
+          750,
+          432,
+          1652,
+          1217,
+          1313,
+          1553,
+          879,
+          1652,
+          1058,
+          676,
+          1437,
+          1835,
+          634,
+          416,
+          551,
+          1650,
+          1
+        ],
+        "field_modulus_bits": 2053,
+        "m": 11,
+        "n": 1256,
+        "t": 25
+      },
+      "private_key_representation": "32-byte successful seed; eight-byte little-endian 0xFFFFFFFF non-f marker; t little-endian GF coefficients of ceil(m/8) bytes; canonical Benes control bits in specification layer order; n/8-byte fallback string. No per-key state is cached.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact public base/extension fields and code parameters compiled into this implementation; software distribution/negotiation outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified canonical encoding; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 35,
+        "private_key": 2935,
+        "public_key": 33825,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "mceliece-v2-configuration-25",
+      "correctness": {
+        "claim": {
+          "argument": "A square-free degree-t binary Goppa code has minimum distance at least 2t+1. The decoder checks weight and syndrome; seeded generation selects an irreducible degree-t Goppa polynomial and distinct support with nonsingular systematic block.",
+          "failure_bound": "0",
+          "kind": "perfect",
+          "scope": "Mathematical honest completed operations; entropy failures, bounded sampler exhaustion and external resource aborts are separate. Implementation conformance is finite evidence, not a machine-checked program proof."
+        },
+        "status": "candidate mathematical claim; admission pending"
+      },
+      "id": "5a9e929c3315cac151273db6d3ce0edf87a120125d630d8f080024cb07ab797d",
+      "parameters": {
+        "extension_coefficients_low_first": [
+          1060,
+          156,
+          1436,
+          311,
+          439,
+          1010,
+          297,
+          1656,
+          1380,
+          1219,
+          403,
+          1676,
+          178,
+          810,
+          884,
+          1268,
+          746,
+          228,
+          437,
+          1079,
+          1200,
+          534,
+          1982,
+          1601,
+          1355,
+          1177,
+          1
+        ],
+        "field_modulus_bits": 2053,
+        "m": 11,
+        "n": 1304,
+        "t": 26
+      },
+      "private_key_representation": "32-byte successful seed; eight-byte little-endian 0xFFFFFFFF non-f marker; t little-endian GF coefficients of ceil(m/8) bytes; canonical Benes control bits in specification layer order; n/8-byte fallback string. No per-key state is cached.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact public base/extension fields and code parameters compiled into this implementation; software distribution/negotiation outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified canonical encoding; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 36,
+        "private_key": 2943,
+        "public_key": 36608,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "mceliece-v2-configuration-26",
+      "correctness": {
+        "claim": {
+          "argument": "A square-free degree-t binary Goppa code has minimum distance at least 2t+1. The decoder checks weight and syndrome; seeded generation selects an irreducible degree-t Goppa polynomial and distinct support with nonsingular systematic block.",
+          "failure_bound": "0",
+          "kind": "perfect",
+          "scope": "Mathematical honest completed operations; entropy failures, bounded sampler exhaustion and external resource aborts are separate. Implementation conformance is finite evidence, not a machine-checked program proof."
+        },
+        "status": "candidate mathematical claim; admission pending"
+      },
+      "id": "b6287dc93b05d4efa2a72517c8c64cba7ad17ba0244890458ffc95e79bafa238",
+      "parameters": {
+        "extension_coefficients_low_first": [
+          369,
+          1836,
+          1113,
+          1401,
+          1412,
+          1693,
+          1032,
+          1758,
+          723,
+          11,
+          446,
+          1471,
+          539,
+          1209,
+          1884,
+          837,
+          326,
+          1057,
+          1226,
+          1086,
+          133,
+          2041,
+          1970,
+          1207,
+          2044,
+          370,
+          310,
+          1
+        ],
+        "field_modulus_bits": 2053,
+        "m": 11,
+        "n": 1352,
+        "t": 27
+      },
+      "private_key_representation": "32-byte successful seed; eight-byte little-endian 0xFFFFFFFF non-f marker; t little-endian GF coefficients of ceil(m/8) bytes; canonical Benes control bits in specification layer order; n/8-byte fallback string. No per-key state is cached.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact public base/extension fields and code parameters compiled into this implementation; software distribution/negotiation outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified canonical encoding; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 38,
+        "private_key": 2951,
+        "public_key": 39204,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "mceliece-v2-configuration-27",
+      "correctness": {
+        "claim": {
+          "argument": "A square-free degree-t binary Goppa code has minimum distance at least 2t+1. The decoder checks weight and syndrome; seeded generation selects an irreducible degree-t Goppa polynomial and distinct support with nonsingular systematic block.",
+          "failure_bound": "0",
+          "kind": "perfect",
+          "scope": "Mathematical honest completed operations; entropy failures, bounded sampler exhaustion and external resource aborts are separate. Implementation conformance is finite evidence, not a machine-checked program proof."
+        },
+        "status": "candidate mathematical claim; admission pending"
+      },
+      "id": "3b6494629254eb62dac63213722a6580d7e24e26d4afbe59ca73d023a625d72a",
+      "parameters": {
+        "extension_coefficients_low_first": [
+          1746,
+          977,
+          1473,
+          55,
+          852,
+          112,
+          821,
+          644,
+          683,
+          471,
+          375,
+          1311,
+          37,
+          644,
+          1497,
+          435,
+          659,
+          1199,
+          262,
+          1313,
+          927,
+          1054,
+          1753,
+          1063,
+          953,
+          1902,
+          1112,
+          1366,
+          1
+        ],
+        "field_modulus_bits": 2053,
+        "m": 11,
+        "n": 1400,
+        "t": 28
+      },
+      "private_key_representation": "32-byte successful seed; eight-byte little-endian 0xFFFFFFFF non-f marker; t little-endian GF coefficients of ceil(m/8) bytes; canonical Benes control bits in specification layer order; n/8-byte fallback string. No per-key state is cached.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact public base/extension fields and code parameters compiled into this implementation; software distribution/negotiation outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified canonical encoding; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 39,
+        "private_key": 2959,
+        "public_key": 42196,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "mceliece-v2-configuration-28",
+      "correctness": {
+        "claim": {
+          "argument": "A square-free degree-t binary Goppa code has minimum distance at least 2t+1. The decoder checks weight and syndrome; seeded generation selects an irreducible degree-t Goppa polynomial and distinct support with nonsingular systematic block.",
+          "failure_bound": "0",
+          "kind": "perfect",
+          "scope": "Mathematical honest completed operations; entropy failures, bounded sampler exhaustion and external resource aborts are separate. Implementation conformance is finite evidence, not a machine-checked program proof."
+        },
+        "status": "candidate mathematical claim; admission pending"
+      },
+      "id": "9119c6fc975ea13bc9dd516dadb7b9ba9ab1653485150932fbf0329b42fa823a",
+      "parameters": {
+        "extension_coefficients_low_first": [
+          424,
+          1131,
+          275,
+          69,
+          1342,
+          646,
+          1975,
+          2011,
+          70,
+          1237,
+          2025,
+          121,
+          1137,
+          1630,
+          1519,
+          912,
+          1070,
+          1101,
+          1593,
+          1427,
+          424,
+          1213,
+          1692,
+          89,
+          788,
+          395,
+          787,
+          621,
+          1705,
+          1
+        ],
+        "field_modulus_bits": 2053,
+        "m": 11,
+        "n": 1456,
+        "t": 29
+      },
+      "private_key_representation": "32-byte successful seed; eight-byte little-endian 0xFFFFFFFF non-f marker; t little-endian GF coefficients of ceil(m/8) bytes; canonical Benes control bits in specification layer order; n/8-byte fallback string. No per-key state is cached.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact public base/extension fields and code parameters compiled into this implementation; software distribution/negotiation outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified canonical encoding; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 40,
+        "private_key": 2968,
+        "public_key": 45617,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "mceliece-v2-configuration-29",
+      "correctness": {
+        "claim": {
+          "argument": "A square-free degree-t binary Goppa code has minimum distance at least 2t+1. The decoder checks weight and syndrome; seeded generation selects an irreducible degree-t Goppa polynomial and distinct support with nonsingular systematic block.",
+          "failure_bound": "0",
+          "kind": "perfect",
+          "scope": "Mathematical honest completed operations; entropy failures, bounded sampler exhaustion and external resource aborts are separate. Implementation conformance is finite evidence, not a machine-checked program proof."
+        },
+        "status": "candidate mathematical claim; admission pending"
+      },
+      "id": "48c4c5acb7a962f2e07697aa29bcd5e9c29aa282303f45a90775e6a41974d81f",
+      "parameters": {
+        "extension_coefficients_low_first": [
+          788,
+          1405,
+          1739,
+          339,
+          675,
+          1063,
+          817,
+          454,
+          1415,
+          1447,
+          864,
+          309,
+          1018,
+          426,
+          1720,
+          1290,
+          1823,
+          1659,
+          1279,
+          1246,
+          1750,
+          137,
+          1900,
+          1232,
+          756,
+          1015,
+          389,
+          128,
+          2010,
+          45,
+          1
+        ],
+        "field_modulus_bits": 2053,
+        "m": 11,
+        "n": 1504,
+        "t": 30
+      },
+      "private_key_representation": "32-byte successful seed; eight-byte little-endian 0xFFFFFFFF non-f marker; t little-endian GF coefficients of ceil(m/8) bytes; canonical Benes control bits in specification layer order; n/8-byte fallback string. No per-key state is cached.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact public base/extension fields and code parameters compiled into this implementation; software distribution/negotiation outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified canonical encoding; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 42,
+        "private_key": 2976,
+        "public_key": 48510,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "mceliece-v2-configuration-30",
+      "correctness": {
+        "claim": {
+          "argument": "A square-free degree-t binary Goppa code has minimum distance at least 2t+1. The decoder checks weight and syndrome; seeded generation selects an irreducible degree-t Goppa polynomial and distinct support with nonsingular systematic block.",
+          "failure_bound": "0",
+          "kind": "perfect",
+          "scope": "Mathematical honest completed operations; entropy failures, bounded sampler exhaustion and external resource aborts are separate. Implementation conformance is finite evidence, not a machine-checked program proof."
+        },
+        "status": "candidate mathematical claim; admission pending"
+      },
+      "id": "c7ef9d2ea089eaff3a62dbeca7eb13b8eccf4456cbe3d4446756152627f2ef73",
+      "parameters": {
+        "extension_coefficients_low_first": [
+          447,
+          789,
+          718,
+          607,
+          439,
+          1254,
+          923,
+          252,
+          273,
+          78,
+          905,
+          427,
+          37,
+          1818,
+          481,
+          688,
+          182,
+          971,
+          1749,
+          117,
+          1860,
+          949,
+          1911,
+          1485,
+          1302,
+          66,
+          40,
+          1666,
+          1746,
+          194,
+          1879,
+          1
+        ],
+        "field_modulus_bits": 2053,
+        "m": 11,
+        "n": 1552,
+        "t": 31
+      },
+      "private_key_representation": "32-byte successful seed; eight-byte little-endian 0xFFFFFFFF non-f marker; t little-endian GF coefficients of ceil(m/8) bytes; canonical Benes control bits in specification layer order; n/8-byte fallback string. No per-key state is cached.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact public base/extension fields and code parameters compiled into this implementation; software distribution/negotiation outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified canonical encoding; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 43,
+        "private_key": 2984,
+        "public_key": 51832,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "mceliece-v2-configuration-31",
+      "correctness": {
+        "claim": {
+          "argument": "A square-free degree-t binary Goppa code has minimum distance at least 2t+1. The decoder checks weight and syndrome; seeded generation selects an irreducible degree-t Goppa polynomial and distinct support with nonsingular systematic block.",
+          "failure_bound": "0",
+          "kind": "perfect",
+          "scope": "Mathematical honest completed operations; entropy failures, bounded sampler exhaustion and external resource aborts are separate. Implementation conformance is finite evidence, not a machine-checked program proof."
+        },
+        "status": "candidate mathematical claim; admission pending"
+      },
+      "id": "8e2ce3c2bc185fc141a2e7daf4ca9cb049fdc6615f55a4445e6034509b7f948f",
+      "parameters": {
+        "extension_coefficients_low_first": [
+          1950,
+          546,
+          1107,
+          927,
+          1242,
+          1002,
+          443,
+          1699,
+          561,
+          790,
+          236,
+          1264,
+          516,
+          1216,
+          323,
+          1749,
+          1293,
+          571,
+          513,
+          68,
+          1253,
+          985,
+          319,
+          1172,
+          727,
+          2014,
+          1753,
+          1256,
+          1864,
+          1030,
+          845,
+          790,
+          1
+        ],
+        "field_modulus_bits": 2053,
+        "m": 11,
+        "n": 1600,
+        "t": 32
+      },
+      "private_key_representation": "32-byte successful seed; eight-byte little-endian 0xFFFFFFFF non-f marker; t little-endian GF coefficients of ceil(m/8) bytes; canonical Benes control bits in specification layer order; n/8-byte fallback string. No per-key state is cached.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact public base/extension fields and code parameters compiled into this implementation; software distribution/negotiation outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified canonical encoding; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 44,
+        "private_key": 2992,
+        "public_key": 54912,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "mceliece-v2-configuration-32",
+      "correctness": {
+        "claim": {
+          "argument": "A square-free degree-t binary Goppa code has minimum distance at least 2t+1. The decoder checks weight and syndrome; seeded generation selects an irreducible degree-t Goppa polynomial and distinct support with nonsingular systematic block.",
+          "failure_bound": "0",
+          "kind": "perfect",
+          "scope": "Mathematical honest completed operations; entropy failures, bounded sampler exhaustion and external resource aborts are separate. Implementation conformance is finite evidence, not a machine-checked program proof."
+        },
+        "status": "candidate mathematical claim; admission pending"
+      },
+      "id": "97c2585dc473dd36c6a9fdfecb2c95520cf5f1cee7c6c2e7c509863ec9edc9b4",
+      "parameters": {
+        "extension_coefficients_low_first": [
+          2010,
+          584,
+          517,
+          1974,
+          1744,
+          1092,
+          1924,
+          1605,
+          1306,
+          934,
+          888,
+          61,
+          1334,
+          638,
+          481,
+          1515,
+          1896,
+          8,
+          910,
+          1570,
+          1270,
+          979,
+          598,
+          1357,
+          1948,
+          525,
+          136,
+          1632,
+          1924,
+          1682,
+          1555,
+          110,
+          1672,
+          1
+        ],
+        "field_modulus_bits": 2053,
+        "m": 11,
+        "n": 1656,
+        "t": 33
+      },
+      "private_key_representation": "32-byte successful seed; eight-byte little-endian 0xFFFFFFFF non-f marker; t little-endian GF coefficients of ceil(m/8) bytes; canonical Benes control bits in specification layer order; n/8-byte fallback string. No per-key state is cached.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact public base/extension fields and code parameters compiled into this implementation; software distribution/negotiation outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified canonical encoding; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 46,
+        "private_key": 3001,
+        "public_key": 58806,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "mceliece-v2-configuration-33",
+      "correctness": {
+        "claim": {
+          "argument": "A square-free degree-t binary Goppa code has minimum distance at least 2t+1. The decoder checks weight and syndrome; seeded generation selects an irreducible degree-t Goppa polynomial and distinct support with nonsingular systematic block.",
+          "failure_bound": "0",
+          "kind": "perfect",
+          "scope": "Mathematical honest completed operations; entropy failures, bounded sampler exhaustion and external resource aborts are separate. Implementation conformance is finite evidence, not a machine-checked program proof."
+        },
+        "status": "candidate mathematical claim; admission pending"
+      },
+      "id": "b1b71c5358733c3702372ece2aa13c62f15a4bd32015c3d82fe49ccbe0fb6905",
+      "parameters": {
+        "extension_coefficients_low_first": [
+          1563,
+          288,
+          1404,
+          522,
+          1569,
+          1038,
+          282,
+          1420,
+          821,
+          168,
+          1034,
+          1253,
+          1338,
+          1195,
+          375,
+          95,
+          270,
+          1016,
+          942,
+          218,
+          319,
+          390,
+          58,
+          1904,
+          1396,
+          266,
+          78,
+          1901,
+          967,
+          650,
+          565,
+          1781,
+          1799,
+          804,
+          1
+        ],
+        "field_modulus_bits": 2053,
+        "m": 11,
+        "n": 1704,
+        "t": 34
+      },
+      "private_key_representation": "32-byte successful seed; eight-byte little-endian 0xFFFFFFFF non-f marker; t little-endian GF coefficients of ceil(m/8) bytes; canonical Benes control bits in specification layer order; n/8-byte fallback string. No per-key state is cached.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact public base/extension fields and code parameters compiled into this implementation; software distribution/negotiation outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified canonical encoding; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 47,
+        "private_key": 3009,
+        "public_key": 62458,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "mceliece-v2-configuration-34",
+      "correctness": {
+        "claim": {
+          "argument": "A square-free degree-t binary Goppa code has minimum distance at least 2t+1. The decoder checks weight and syndrome; seeded generation selects an irreducible degree-t Goppa polynomial and distinct support with nonsingular systematic block.",
+          "failure_bound": "0",
+          "kind": "perfect",
+          "scope": "Mathematical honest completed operations; entropy failures, bounded sampler exhaustion and external resource aborts are separate. Implementation conformance is finite evidence, not a machine-checked program proof."
+        },
+        "status": "candidate mathematical claim; admission pending"
+      },
+      "id": "7acd02a7d48f269aaabbf51cec24a98b218a3a1c45db7fff191daf45ca181e62",
+      "parameters": {
+        "extension_coefficients_low_first": [
+          552,
+          417,
+          1754,
+          1053,
+          1162,
+          970,
+          253,
+          1315,
+          1056,
+          569,
+          1042,
+          1299,
+          1383,
+          1619,
+          1663,
+          1119,
+          115,
+          337,
+          324,
+          1628,
+          904,
+          401,
+          1395,
+          1436,
+          23,
+          550,
+          426,
+          400,
+          1196,
+          1964,
+          1411,
+          371,
+          1116,
+          1338,
+          406,
+          1
+        ],
+        "field_modulus_bits": 2053,
+        "m": 11,
+        "n": 1752,
+        "t": 35
+      },
+      "private_key_representation": "32-byte successful seed; eight-byte little-endian 0xFFFFFFFF non-f marker; t little-endian GF coefficients of ceil(m/8) bytes; canonical Benes control bits in specification layer order; n/8-byte fallback string. No per-key state is cached.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact public base/extension fields and code parameters compiled into this implementation; software distribution/negotiation outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified canonical encoding; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 49,
+        "private_key": 3017,
+        "public_key": 65835,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "mceliece-v2-configuration-35",
+      "correctness": {
+        "claim": {
+          "argument": "A square-free degree-t binary Goppa code has minimum distance at least 2t+1. The decoder checks weight and syndrome; seeded generation selects an irreducible degree-t Goppa polynomial and distinct support with nonsingular systematic block.",
+          "failure_bound": "0",
+          "kind": "perfect",
+          "scope": "Mathematical honest completed operations; entropy failures, bounded sampler exhaustion and external resource aborts are separate. Implementation conformance is finite evidence, not a machine-checked program proof."
+        },
+        "status": "candidate mathematical claim; admission pending"
+      },
+      "id": "7f16343406a9b0502f6a0942378845674f02201e11a0e138944d04a7964f5497",
+      "parameters": {
+        "extension_coefficients_low_first": [
+          692,
+          209,
+          1209,
+          1945,
+          1928,
+          762,
+          857,
+          436,
+          601,
+          1715,
+          1598,
+          1065,
+          1984,
+          1821,
+          1356,
+          346,
+          1685,
+          1764,
+          616,
+          860,
+          929,
+          1745,
+          1850,
+          80,
+          119,
+          1848,
+          1321,
+          808,
+          794,
+          1554,
+          1354,
+          262,
+          975,
+          2000,
+          117,
+          729,
+          1
+        ],
+        "field_modulus_bits": 2053,
+        "m": 11,
+        "n": 1800,
+        "t": 36
+      },
+      "private_key_representation": "32-byte successful seed; eight-byte little-endian 0xFFFFFFFF non-f marker; t little-endian GF coefficients of ceil(m/8) bytes; canonical Benes control bits in specification layer order; n/8-byte fallback string. No per-key state is cached.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact public base/extension fields and code parameters compiled into this implementation; software distribution/negotiation outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified canonical encoding; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 50,
+        "private_key": 3025,
+        "public_key": 69696,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "mceliece-v2-configuration-36",
+      "correctness": {
+        "claim": {
+          "argument": "A square-free degree-t binary Goppa code has minimum distance at least 2t+1. The decoder checks weight and syndrome; seeded generation selects an irreducible degree-t Goppa polynomial and distinct support with nonsingular systematic block.",
+          "failure_bound": "0",
+          "kind": "perfect",
+          "scope": "Mathematical honest completed operations; entropy failures, bounded sampler exhaustion and external resource aborts are separate. Implementation conformance is finite evidence, not a machine-checked program proof."
+        },
+        "status": "candidate mathematical claim; admission pending"
+      },
+      "id": "7da8d14e6867595dd3fe2db1538f3d5c938ad755d8b6e594050a7f5e3ae9e1ea",
+      "parameters": {
+        "extension_coefficients_low_first": [
+          599,
+          629,
+          1645,
+          1398,
+          1663,
+          1973,
+          1051,
+          837,
+          1190,
+          175,
+          371,
+          1806,
+          396,
+          777,
+          1416,
+          1390,
+          1779,
+          2039,
+          2004,
+          1500,
+          1091,
+          1219,
+          329,
+          1793,
+          672,
+          1661,
+          235,
+          803,
+          140,
+          488,
+          256,
+          1362,
+          909,
+          252,
+          187,
+          1742,
+          119,
+          1
+        ],
+        "field_modulus_bits": 2053,
+        "m": 11,
+        "n": 1856,
+        "t": 37
+      },
+      "private_key_representation": "32-byte successful seed; eight-byte little-endian 0xFFFFFFFF non-f marker; t little-endian GF coefficients of ceil(m/8) bytes; canonical Benes control bits in specification layer order; n/8-byte fallback string. No per-key state is cached.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact public base/extension fields and code parameters compiled into this implementation; software distribution/negotiation outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified canonical encoding; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 51,
+        "private_key": 3034,
+        "public_key": 74074,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "mceliece-v2-configuration-37",
+      "correctness": {
+        "claim": {
+          "argument": "A square-free degree-t binary Goppa code has minimum distance at least 2t+1. The decoder checks weight and syndrome; seeded generation selects an irreducible degree-t Goppa polynomial and distinct support with nonsingular systematic block.",
+          "failure_bound": "0",
+          "kind": "perfect",
+          "scope": "Mathematical honest completed operations; entropy failures, bounded sampler exhaustion and external resource aborts are separate. Implementation conformance is finite evidence, not a machine-checked program proof."
+        },
+        "status": "candidate mathematical claim; admission pending"
+      },
+      "id": "70897e2116f05eb85d318a82d5b25bb71482b8dffadab6a16979c69a94417ed1",
+      "parameters": {
+        "extension_coefficients_low_first": [
+          814,
+          1325,
+          1651,
+          1563,
+          794,
+          151,
+          1858,
+          1363,
+          1042,
+          794,
+          1207,
+          1633,
+          180,
+          902,
+          1580,
+          1952,
+          64,
+          405,
+          932,
+          1730,
+          1350,
+          2042,
+          883,
+          189,
+          492,
+          306,
+          581,
+          133,
+          94,
+          867,
+          998,
+          884,
+          1327,
+          878,
+          1802,
+          899,
+          804,
+          1207,
+          1
+        ],
+        "field_modulus_bits": 2053,
+        "m": 11,
+        "n": 1904,
+        "t": 38
+      },
+      "private_key_representation": "32-byte successful seed; eight-byte little-endian 0xFFFFFFFF non-f marker; t little-endian GF coefficients of ceil(m/8) bytes; canonical Benes control bits in specification layer order; n/8-byte fallback string. No per-key state is cached.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact public base/extension fields and code parameters compiled into this implementation; software distribution/negotiation outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified canonical encoding; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 53,
+        "private_key": 3042,
+        "public_key": 77748,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "mceliece-v2-configuration-38",
+      "correctness": {
+        "claim": {
+          "argument": "A square-free degree-t binary Goppa code has minimum distance at least 2t+1. The decoder checks weight and syndrome; seeded generation selects an irreducible degree-t Goppa polynomial and distinct support with nonsingular systematic block.",
+          "failure_bound": "0",
+          "kind": "perfect",
+          "scope": "Mathematical honest completed operations; entropy failures, bounded sampler exhaustion and external resource aborts are separate. Implementation conformance is finite evidence, not a machine-checked program proof."
+        },
+        "status": "candidate mathematical claim; admission pending"
+      },
+      "id": "249a56480eed58023c8ad06c13fbe859aaf684f19114a6f4d1201acaba413f60",
+      "parameters": {
+        "extension_coefficients_low_first": [
+          1331,
+          1419,
+          789,
+          860,
+          775,
+          1498,
+          1018,
+          90,
+          1489,
+          1698,
+          1427,
+          906,
+          304,
+          1581,
+          967,
+          1317,
+          1198,
+          1549,
+          1623,
+          1585,
+          962,
+          158,
+          1906,
+          899,
+          42,
+          569,
+          1424,
+          1958,
+          1035,
+          1820,
+          164,
+          1698,
+          382,
+          55,
+          1441,
+          506,
+          1547,
+          497,
+          1828,
+          1
+        ],
+        "field_modulus_bits": 2053,
+        "m": 11,
+        "n": 1952,
+        "t": 39
+      },
+      "private_key_representation": "32-byte successful seed; eight-byte little-endian 0xFFFFFFFF non-f marker; t little-endian GF coefficients of ceil(m/8) bytes; canonical Benes control bits in specification layer order; n/8-byte fallback string. No per-key state is cached.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact public base/extension fields and code parameters compiled into this implementation; software distribution/negotiation outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified canonical encoding; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 54,
+        "private_key": 3050,
+        "public_key": 81939,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "mceliece-v2-configuration-39",
+      "correctness": {
+        "claim": {
+          "argument": "A square-free degree-t binary Goppa code has minimum distance at least 2t+1. The decoder checks weight and syndrome; seeded generation selects an irreducible degree-t Goppa polynomial and distinct support with nonsingular systematic block.",
+          "failure_bound": "0",
+          "kind": "perfect",
+          "scope": "Mathematical honest completed operations; entropy failures, bounded sampler exhaustion and external resource aborts are separate. Implementation conformance is finite evidence, not a machine-checked program proof."
+        },
+        "status": "candidate mathematical claim; admission pending"
+      },
+      "id": "822aedaedbbc9ff14e40911fba0f80a2803299bfc73b5d98adef2eb6490cbc7a",
+      "parameters": {
+        "extension_coefficients_low_first": [
+          138,
+          1798,
+          216,
+          1515,
+          1538,
+          1693,
+          1818,
+          1603,
+          23,
+          345,
+          1565,
+          1283,
+          824,
+          1656,
+          1400,
+          727,
+          1467,
+          1262,
+          1417,
+          1263,
+          586,
+          1959,
+          375,
+          1445,
+          829,
+          1845,
+          209,
+          204,
+          830,
+          1565,
+          37,
+          1857,
+          753,
+          872,
+          1523,
+          891,
+          584,
+          1029,
+          1288,
+          245,
+          1
+        ],
+        "field_modulus_bits": 2053,
+        "m": 11,
+        "n": 2000,
+        "t": 40
+      },
+      "private_key_representation": "32-byte successful seed; eight-byte little-endian 0xFFFFFFFF non-f marker; t little-endian GF coefficients of ceil(m/8) bytes; canonical Benes control bits in specification layer order; n/8-byte fallback string. No per-key state is cached.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact public base/extension fields and code parameters compiled into this implementation; software distribution/negotiation outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified canonical encoding; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 55,
+        "private_key": 3058,
+        "public_key": 85800,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "mceliece-v2-configuration-40",
+      "correctness": {
+        "claim": {
+          "argument": "A square-free degree-t binary Goppa code has minimum distance at least 2t+1. The decoder checks weight and syndrome; seeded generation selects an irreducible degree-t Goppa polynomial and distinct support with nonsingular systematic block.",
+          "failure_bound": "0",
+          "kind": "perfect",
+          "scope": "Mathematical honest completed operations; entropy failures, bounded sampler exhaustion and external resource aborts are separate. Implementation conformance is finite evidence, not a machine-checked program proof."
+        },
+        "status": "candidate mathematical claim; admission pending"
+      },
+      "id": "50a88ab0b5c0a80803262ddd978b765f00dd9f55906b87d8a187eb49da459bcf",
+      "parameters": {
+        "extension_coefficients_low_first": [
+          4054,
+          612,
+          2155,
+          3213,
+          1006,
+          945,
+          3925,
+          493,
+          2907,
+          3285,
+          1841,
+          1684,
+          1364,
+          3020,
+          347,
+          3740,
+          2723,
+          1005,
+          1396,
+          2771,
+          3158,
+          4095,
+          2054,
+          2849,
+          3920,
+          1023,
+          2300,
+          3169,
+          774,
+          2264,
+          1754,
+          288,
+          1673,
+          2676,
+          3912,
+          4066,
+          2719,
+          3945,
+          2767,
+          865,
+          1595,
+          1
+        ],
+        "field_modulus_bits": 4105,
+        "m": 12,
+        "n": 2240,
+        "t": 41
+      },
+      "private_key_representation": "32-byte successful seed; eight-byte little-endian 0xFFFFFFFF non-f marker; t little-endian GF coefficients of ceil(m/8) bytes; canonical Benes control bits in specification layer order; n/8-byte fallback string. No per-key state is cached.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact public base/extension fields and code parameters compiled into this implementation; software distribution/negotiation outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified canonical encoding; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 62,
+        "private_key": 6290,
+        "public_key": 107748,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "mceliece-v2-configuration-41",
+      "correctness": {
+        "claim": {
+          "argument": "A square-free degree-t binary Goppa code has minimum distance at least 2t+1. The decoder checks weight and syndrome; seeded generation selects an irreducible degree-t Goppa polynomial and distinct support with nonsingular systematic block.",
+          "failure_bound": "0",
+          "kind": "perfect",
+          "scope": "Mathematical honest completed operations; entropy failures, bounded sampler exhaustion and external resource aborts are separate. Implementation conformance is finite evidence, not a machine-checked program proof."
+        },
+        "status": "candidate mathematical claim; admission pending"
+      },
+      "id": "9bc3a2953c578100a023b79a16b87bc20f27d6519a7e01625d059eb674f15f14",
+      "parameters": {
+        "extension_coefficients_low_first": [
+          2091,
+          2450,
+          2604,
+          3970,
+          2427,
+          3343,
+          45,
+          964,
+          2234,
+          3702,
+          1789,
+          418,
+          1641,
+          2037,
+          1145,
+          1572,
+          640,
+          3613,
+          2400,
+          3903,
+          2538,
+          3843,
+          1323,
+          2381,
+          2957,
+          1772,
+          104,
+          429,
+          3678,
+          2099,
+          3322,
+          3258,
+          3728,
+          454,
+          2732,
+          1502,
+          3477,
+          3446,
+          3797,
+          3931,
+          3685,
+          491,
+          1
+        ],
+        "field_modulus_bits": 4105,
+        "m": 12,
+        "n": 2296,
+        "t": 42
+      },
+      "private_key_representation": "32-byte successful seed; eight-byte little-endian 0xFFFFFFFF non-f marker; t little-endian GF coefficients of ceil(m/8) bytes; canonical Benes control bits in specification layer order; n/8-byte fallback string. No per-key state is cached.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact public base/extension fields and code parameters compiled into this implementation; software distribution/negotiation outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified canonical encoding; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 63,
+        "private_key": 6299,
+        "public_key": 112896,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "mceliece-v2-configuration-42",
+      "correctness": {
+        "claim": {
+          "argument": "A square-free degree-t binary Goppa code has minimum distance at least 2t+1. The decoder checks weight and syndrome; seeded generation selects an irreducible degree-t Goppa polynomial and distinct support with nonsingular systematic block.",
+          "failure_bound": "0",
+          "kind": "perfect",
+          "scope": "Mathematical honest completed operations; entropy failures, bounded sampler exhaustion and external resource aborts are separate. Implementation conformance is finite evidence, not a machine-checked program proof."
+        },
+        "status": "candidate mathematical claim; admission pending"
+      },
+      "id": "7ed871a3a4bf87d5a7eecf8b7b559e5cf48a9dc94596573e2d9f812eb02700ef",
+      "parameters": {
+        "extension_coefficients_low_first": [
+          491,
+          2321,
+          2047,
+          511,
+          2012,
+          3074,
+          609,
+          154,
+          2956,
+          2884,
+          3142,
+          3916,
+          3055,
+          426,
+          936,
+          14,
+          3569,
+          2347,
+          1943,
+          1702,
+          3024,
+          216,
+          3252,
+          2876,
+          3659,
+          3998,
+          2127,
+          2542,
+          3047,
+          2724,
+          1020,
+          2657,
+          3193,
+          1634,
+          1969,
+          1157,
+          1999,
+          2302,
+          1850,
+          2738,
+          1912,
+          1644,
+          4033,
+          1
+        ],
+        "field_modulus_bits": 4105,
+        "m": 12,
+        "n": 2344,
+        "t": 43
+      },
+      "private_key_representation": "32-byte successful seed; eight-byte little-endian 0xFFFFFFFF non-f marker; t little-endian GF coefficients of ceil(m/8) bytes; canonical Benes control bits in specification layer order; n/8-byte fallback string. No per-key state is cached.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact public base/extension fields and code parameters compiled into this implementation; software distribution/negotiation outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified canonical encoding; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 65,
+        "private_key": 6307,
+        "public_key": 118164,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "mceliece-v2-configuration-43",
+      "correctness": {
+        "claim": {
+          "argument": "A square-free degree-t binary Goppa code has minimum distance at least 2t+1. The decoder checks weight and syndrome; seeded generation selects an irreducible degree-t Goppa polynomial and distinct support with nonsingular systematic block.",
+          "failure_bound": "0",
+          "kind": "perfect",
+          "scope": "Mathematical honest completed operations; entropy failures, bounded sampler exhaustion and external resource aborts are separate. Implementation conformance is finite evidence, not a machine-checked program proof."
+        },
+        "status": "candidate mathematical claim; admission pending"
+      },
+      "id": "a0fab7f6847f7d847ca130e7cda1c746b017c305a5b8aaf56b5aeb1e2212839c",
+      "parameters": {
+        "extension_coefficients_low_first": [
+          162,
+          1486,
+          3621,
+          394,
+          2381,
+          4075,
+          1123,
+          1512,
+          3869,
+          3450,
+          412,
+          2814,
+          138,
+          3537,
+          712,
+          3974,
+          3688,
+          3240,
+          3880,
+          3444,
+          2884,
+          1538,
+          3147,
+          1955,
+          3187,
+          1339,
+          3015,
+          3502,
+          1080,
+          1336,
+          3325,
+          212,
+          785,
+          4090,
+          1768,
+          1196,
+          2330,
+          2080,
+          1081,
+          435,
+          417,
+          3154,
+          2136,
+          2539,
+          1
+        ],
+        "field_modulus_bits": 4105,
+        "m": 12,
+        "n": 2400,
+        "t": 44
+      },
+      "private_key_representation": "32-byte successful seed; eight-byte little-endian 0xFFFFFFFF non-f marker; t little-endian GF coefficients of ceil(m/8) bytes; canonical Benes control bits in specification layer order; n/8-byte fallback string. No per-key state is cached.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact public base/extension fields and code parameters compiled into this implementation; software distribution/negotiation outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified canonical encoding; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 66,
+        "private_key": 6316,
+        "public_key": 123552,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "mceliece-v2-configuration-44",
+      "correctness": {
+        "claim": {
+          "argument": "A square-free degree-t binary Goppa code has minimum distance at least 2t+1. The decoder checks weight and syndrome; seeded generation selects an irreducible degree-t Goppa polynomial and distinct support with nonsingular systematic block.",
+          "failure_bound": "0",
+          "kind": "perfect",
+          "scope": "Mathematical honest completed operations; entropy failures, bounded sampler exhaustion and external resource aborts are separate. Implementation conformance is finite evidence, not a machine-checked program proof."
+        },
+        "status": "candidate mathematical claim; admission pending"
+      },
+      "id": "e315d162b912066f0e2d2c12362649d2b0f2cf9f432bbba8a394cc9e7336f73f",
+      "parameters": {
+        "extension_coefficients_low_first": [
+          198,
+          1213,
+          1088,
+          2379,
+          2928,
+          66,
+          1437,
+          2744,
+          1662,
+          1470,
+          3197,
+          803,
+          2206,
+          3468,
+          2142,
+          728,
+          2960,
+          1949,
+          2857,
+          3578,
+          2278,
+          3896,
+          1819,
+          542,
+          4064,
+          3977,
+          866,
+          261,
+          551,
+          3474,
+          3172,
+          2178,
+          1428,
+          680,
+          1782,
+          164,
+          117,
+          2280,
+          2236,
+          1026,
+          2648,
+          3866,
+          3523,
+          2993,
+          3032,
+          1
+        ],
+        "field_modulus_bits": 4105,
+        "m": 12,
+        "n": 2456,
+        "t": 45
+      },
+      "private_key_representation": "32-byte successful seed; eight-byte little-endian 0xFFFFFFFF non-f marker; t little-endian GF coefficients of ceil(m/8) bytes; canonical Benes control bits in specification layer order; n/8-byte fallback string. No per-key state is cached.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact public base/extension fields and code parameters compiled into this implementation; software distribution/negotiation outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified canonical encoding; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 68,
+        "private_key": 6325,
+        "public_key": 129600,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "mceliece-v2-configuration-45",
+      "correctness": {
+        "claim": {
+          "argument": "A square-free degree-t binary Goppa code has minimum distance at least 2t+1. The decoder checks weight and syndrome; seeded generation selects an irreducible degree-t Goppa polynomial and distinct support with nonsingular systematic block.",
+          "failure_bound": "0",
+          "kind": "perfect",
+          "scope": "Mathematical honest completed operations; entropy failures, bounded sampler exhaustion and external resource aborts are separate. Implementation conformance is finite evidence, not a machine-checked program proof."
+        },
+        "status": "candidate mathematical claim; admission pending"
+      },
+      "id": "340dd64eb0a25cfdadd3cc23b91e60c6678b7eba1fcc7cb8e51ed8129fecb378",
+      "parameters": {
+        "extension_coefficients_low_first": [
+          1461,
+          2848,
+          2542,
+          3289,
+          1780,
+          637,
+          842,
+          1277,
+          2301,
+          528,
+          1737,
+          2442,
+          416,
+          2960,
+          3968,
+          932,
+          3873,
+          2296,
+          298,
+          3515,
+          640,
+          557,
+          2129,
+          2606,
+          3683,
+          1106,
+          3060,
+          2120,
+          331,
+          2225,
+          2397,
+          979,
+          3449,
+          301,
+          3093,
+          849,
+          2396,
+          876,
+          3502,
+          351,
+          3701,
+          579,
+          834,
+          502,
+          1818,
+          2645,
+          1
+        ],
+        "field_modulus_bits": 4105,
+        "m": 12,
+        "n": 2512,
+        "t": 46
+      },
+      "private_key_representation": "32-byte successful seed; eight-byte little-endian 0xFFFFFFFF non-f marker; t little-endian GF coefficients of ceil(m/8) bytes; canonical Benes control bits in specification layer order; n/8-byte fallback string. No per-key state is cached.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact public base/extension fields and code parameters compiled into this implementation; software distribution/negotiation outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified canonical encoding; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 69,
+        "private_key": 6334,
+        "public_key": 135240,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "mceliece-v2-configuration-46",
+      "correctness": {
+        "claim": {
+          "argument": "A square-free degree-t binary Goppa code has minimum distance at least 2t+1. The decoder checks weight and syndrome; seeded generation selects an irreducible degree-t Goppa polynomial and distinct support with nonsingular systematic block.",
+          "failure_bound": "0",
+          "kind": "perfect",
+          "scope": "Mathematical honest completed operations; entropy failures, bounded sampler exhaustion and external resource aborts are separate. Implementation conformance is finite evidence, not a machine-checked program proof."
+        },
+        "status": "candidate mathematical claim; admission pending"
+      },
+      "id": "570994f937f2c182bd09a4cf03be0d31b61edfb82db45038574f2704c5051af6",
+      "parameters": {
+        "extension_coefficients_low_first": [
+          325,
+          1390,
+          201,
+          2372,
+          4089,
+          207,
+          124,
+          2272,
+          1305,
+          2449,
+          744,
+          751,
+          3705,
+          1716,
+          2601,
+          601,
+          3941,
+          818,
+          2131,
+          2164,
+          2856,
+          425,
+          67,
+          242,
+          3039,
+          3326,
+          2330,
+          3832,
+          1028,
+          1218,
+          1821,
+          3381,
+          3684,
+          1925,
+          1942,
+          1418,
+          2882,
+          2548,
+          898,
+          2452,
+          2505,
+          1489,
+          254,
+          3195,
+          2143,
+          1059,
+          4038,
+          1
+        ],
+        "field_modulus_bits": 4105,
+        "m": 12,
+        "n": 2568,
+        "t": 47
+      },
+      "private_key_representation": "32-byte successful seed; eight-byte little-endian 0xFFFFFFFF non-f marker; t little-endian GF coefficients of ceil(m/8) bytes; canonical Benes control bits in specification layer order; n/8-byte fallback string. No per-key state is cached.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact public base/extension fields and code parameters compiled into this implementation; software distribution/negotiation outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified canonical encoding; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 71,
+        "private_key": 6343,
+        "public_key": 141564,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "mceliece-v2-configuration-47",
+      "correctness": {
+        "claim": {
+          "argument": "A square-free degree-t binary Goppa code has minimum distance at least 2t+1. The decoder checks weight and syndrome; seeded generation selects an irreducible degree-t Goppa polynomial and distinct support with nonsingular systematic block.",
+          "failure_bound": "0",
+          "kind": "perfect",
+          "scope": "Mathematical honest completed operations; entropy failures, bounded sampler exhaustion and external resource aborts are separate. Implementation conformance is finite evidence, not a machine-checked program proof."
+        },
+        "status": "candidate mathematical claim; admission pending"
+      },
+      "id": "d7e8420b663f36a3da5055a5189d7a1da89dd9984aada4301a3af61a606163ec",
+      "parameters": {
+        "extension_coefficients_low_first": [
+          2368,
+          1669,
+          2707,
+          1218,
+          3066,
+          3674,
+          3980,
+          3046,
+          345,
+          70,
+          2779,
+          546,
+          3544,
+          310,
+          1015,
+          663,
+          3720,
+          553,
+          691,
+          2113,
+          518,
+          3272,
+          1800,
+          1630,
+          2925,
+          3966,
+          1142,
+          1815,
+          2669,
+          622,
+          3884,
+          3207,
+          3977,
+          237,
+          3266,
+          2292,
+          2588,
+          3709,
+          2465,
+          3067,
+          1699,
+          3459,
+          1075,
+          489,
+          3249,
+          3342,
+          188,
+          2897,
+          1
+        ],
+        "field_modulus_bits": 4105,
+        "m": 12,
+        "n": 2616,
+        "t": 48
+      },
+      "private_key_representation": "32-byte successful seed; eight-byte little-endian 0xFFFFFFFF non-f marker; t little-endian GF coefficients of ceil(m/8) bytes; canonical Benes control bits in specification layer order; n/8-byte fallback string. No per-key state is cached.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact public base/extension fields and code parameters compiled into this implementation; software distribution/negotiation outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified canonical encoding; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 72,
+        "private_key": 6351,
+        "public_key": 146880,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "mceliece-v2-configuration-48",
+      "correctness": {
+        "claim": {
+          "argument": "A square-free degree-t binary Goppa code has minimum distance at least 2t+1. The decoder checks weight and syndrome; seeded generation selects an irreducible degree-t Goppa polynomial and distinct support with nonsingular systematic block.",
+          "failure_bound": "0",
+          "kind": "perfect",
+          "scope": "Mathematical honest completed operations; entropy failures, bounded sampler exhaustion and external resource aborts are separate. Implementation conformance is finite evidence, not a machine-checked program proof."
+        },
+        "status": "candidate mathematical claim; admission pending"
+      },
+      "id": "de2e2111b1631a7ad18f6ccfa2939f122256a0ab6e1f2fe6569369e1fa8ac4cf",
+      "parameters": {
+        "extension_coefficients_low_first": [
+          2038,
+          2387,
+          3818,
+          1189,
+          2169,
+          1936,
+          1898,
+          1296,
+          1828,
+          1755,
+          2153,
+          237,
+          3214,
+          3216,
+          2943,
+          1727,
+          2355,
+          3908,
+          632,
+          4061,
+          3290,
+          845,
+          1098,
+          2446,
+          2045,
+          3764,
+          2562,
+          2978,
+          1354,
+          229,
+          568,
+          1613,
+          213,
+          894,
+          1648,
+          475,
+          349,
+          1005,
+          1366,
+          1112,
+          2057,
+          2256,
+          2928,
+          3191,
+          1734,
+          327,
+          1954,
+          130,
+          1090,
+          1
+        ],
+        "field_modulus_bits": 4105,
+        "m": 12,
+        "n": 2672,
+        "t": 49
+      },
+      "private_key_representation": "32-byte successful seed; eight-byte little-endian 0xFFFFFFFF non-f marker; t little-endian GF coefficients of ceil(m/8) bytes; canonical Benes control bits in specification layer order; n/8-byte fallback string. No per-key state is cached.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact public base/extension fields and code parameters compiled into this implementation; software distribution/negotiation outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified canonical encoding; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 74,
+        "private_key": 6360,
+        "public_key": 153468,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "mceliece-v2-configuration-49",
+      "correctness": {
+        "claim": {
+          "argument": "A square-free degree-t binary Goppa code has minimum distance at least 2t+1. The decoder checks weight and syndrome; seeded generation selects an irreducible degree-t Goppa polynomial and distinct support with nonsingular systematic block.",
+          "failure_bound": "0",
+          "kind": "perfect",
+          "scope": "Mathematical honest completed operations; entropy failures, bounded sampler exhaustion and external resource aborts are separate. Implementation conformance is finite evidence, not a machine-checked program proof."
+        },
+        "status": "candidate mathematical claim; admission pending"
+      },
+      "id": "c7eedce51b54a0f7ea2be5eef816be2bea8dffc9c40acab818b3f9157b7e259b",
+      "parameters": {
+        "extension_coefficients_low_first": [
+          1607,
+          2168,
+          2212,
+          3576,
+          644,
+          2521,
+          3365,
+          1817,
+          1924,
+          690,
+          3148,
+          39,
+          3257,
+          1891,
+          40,
+          2544,
+          2999,
+          3604,
+          152,
+          1748,
+          435,
+          3493,
+          2990,
+          4079,
+          886,
+          2383,
+          1505,
+          368,
+          2688,
+          510,
+          2005,
+          2216,
+          983,
+          3817,
+          1482,
+          2497,
+          560,
+          1118,
+          317,
+          43,
+          3064,
+          558,
+          368,
+          376,
+          1457,
+          143,
+          3713,
+          2709,
+          1872,
+          2713,
+          1
+        ],
+        "field_modulus_bits": 4105,
+        "m": 12,
+        "n": 2728,
+        "t": 50
+      },
+      "private_key_representation": "32-byte successful seed; eight-byte little-endian 0xFFFFFFFF non-f marker; t little-endian GF coefficients of ceil(m/8) bytes; canonical Benes control bits in specification layer order; n/8-byte fallback string. No per-key state is cached.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact public base/extension fields and code parameters compiled into this implementation; software distribution/negotiation outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified canonical encoding; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 75,
+        "private_key": 6369,
+        "public_key": 159600,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "mceliece-v2-configuration-50",
+      "correctness": {
+        "claim": {
+          "argument": "A square-free degree-t binary Goppa code has minimum distance at least 2t+1. The decoder checks weight and syndrome; seeded generation selects an irreducible degree-t Goppa polynomial and distinct support with nonsingular systematic block.",
+          "failure_bound": "0",
+          "kind": "perfect",
+          "scope": "Mathematical honest completed operations; entropy failures, bounded sampler exhaustion and external resource aborts are separate. Implementation conformance is finite evidence, not a machine-checked program proof."
+        },
+        "status": "candidate mathematical claim; admission pending"
+      },
+      "id": "7e54ce7057592aa4d0b71d1310fc46e7de3be4a12a2933092a778d1cb991bef8",
+      "parameters": {
+        "extension_coefficients_low_first": [
+          692,
+          631,
+          3749,
+          3405,
+          3687,
+          1480,
+          2687,
+          3264,
+          265,
+          638,
+          4026,
+          1388,
+          202,
+          3177,
+          1598,
+          2935,
+          1735,
+          2500,
+          372,
+          3084,
+          2557,
+          931,
+          3105,
+          2815,
+          3196,
+          430,
+          2791,
+          1112,
+          903,
+          1330,
+          3737,
+          4015,
+          1578,
+          3666,
+          1908,
+          2771,
+          2363,
+          622,
+          2627,
+          4094,
+          1388,
+          1455,
+          839,
+          2544,
+          1116,
+          2559,
+          3364,
+          1244,
+          827,
+          1088,
+          686,
+          1
+        ],
+        "field_modulus_bits": 4105,
+        "m": 12,
+        "n": 2784,
+        "t": 51
+      },
+      "private_key_representation": "32-byte successful seed; eight-byte little-endian 0xFFFFFFFF non-f marker; t little-endian GF coefficients of ceil(m/8) bytes; canonical Benes control bits in specification layer order; n/8-byte fallback string. No per-key state is cached.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact public base/extension fields and code parameters compiled into this implementation; software distribution/negotiation outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified canonical encoding; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 77,
+        "private_key": 6378,
+        "public_key": 166464,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "mceliece-v2-configuration-51",
+      "correctness": {
+        "claim": {
+          "argument": "A square-free degree-t binary Goppa code has minimum distance at least 2t+1. The decoder checks weight and syndrome; seeded generation selects an irreducible degree-t Goppa polynomial and distinct support with nonsingular systematic block.",
+          "failure_bound": "0",
+          "kind": "perfect",
+          "scope": "Mathematical honest completed operations; entropy failures, bounded sampler exhaustion and external resource aborts are separate. Implementation conformance is finite evidence, not a machine-checked program proof."
+        },
+        "status": "candidate mathematical claim; admission pending"
+      },
+      "id": "199c8162c4267d141c81b9977b07d843393472af5da26431102aaad3690386bc",
+      "parameters": {
+        "extension_coefficients_low_first": [
+          1098,
+          3059,
+          3230,
+          950,
+          2235,
+          4041,
+          3645,
+          121,
+          353,
+          624,
+          3015,
+          580,
+          2821,
+          1281,
+          1481,
+          3071,
+          1294,
+          2398,
+          1114,
+          2166,
+          1396,
+          1667,
+          903,
+          144,
+          1232,
+          3797,
+          2583,
+          1605,
+          1967,
+          673,
+          116,
+          3795,
+          1643,
+          355,
+          1953,
+          964,
+          2132,
+          2042,
+          3064,
+          675,
+          517,
+          809,
+          2944,
+          2057,
+          2222,
+          1935,
+          2654,
+          952,
+          1067,
+          2629,
+          2673,
+          2890,
+          1
+        ],
+        "field_modulus_bits": 4105,
+        "m": 12,
+        "n": 2840,
+        "t": 52
+      },
+      "private_key_representation": "32-byte successful seed; eight-byte little-endian 0xFFFFFFFF non-f marker; t little-endian GF coefficients of ceil(m/8) bytes; canonical Benes control bits in specification layer order; n/8-byte fallback string. No per-key state is cached.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact public base/extension fields and code parameters compiled into this implementation; software distribution/negotiation outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified canonical encoding; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 78,
+        "private_key": 6387,
+        "public_key": 172848,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "mceliece-v2-configuration-52",
+      "correctness": {
+        "claim": {
+          "argument": "A square-free degree-t binary Goppa code has minimum distance at least 2t+1. The decoder checks weight and syndrome; seeded generation selects an irreducible degree-t Goppa polynomial and distinct support with nonsingular systematic block.",
+          "failure_bound": "0",
+          "kind": "perfect",
+          "scope": "Mathematical honest completed operations; entropy failures, bounded sampler exhaustion and external resource aborts are separate. Implementation conformance is finite evidence, not a machine-checked program proof."
+        },
+        "status": "candidate mathematical claim; admission pending"
+      },
+      "id": "7c4335f5bd7aedc2c85d107d553c91c3083482507834510d0d276ffd12440a94",
+      "parameters": {
+        "extension_coefficients_low_first": [
+          2138,
+          3751,
+          2567,
+          1624,
+          2754,
+          3615,
+          2348,
+          3181,
+          2964,
+          2818,
+          1142,
+          946,
+          932,
+          2220,
+          1069,
+          972,
+          3259,
+          235,
+          2398,
+          3088,
+          597,
+          3637,
+          343,
+          3197,
+          659,
+          2528,
+          3673,
+          3375,
+          3081,
+          1543,
+          839,
+          1317,
+          2454,
+          1554,
+          728,
+          660,
+          800,
+          1802,
+          189,
+          2739,
+          46,
+          3972,
+          375,
+          2491,
+          2991,
+          2648,
+          146,
+          307,
+          2695,
+          3985,
+          122,
+          3361,
+          609,
+          1
+        ],
+        "field_modulus_bits": 4105,
+        "m": 12,
+        "n": 2896,
+        "t": 53
+      },
+      "private_key_representation": "32-byte successful seed; eight-byte little-endian 0xFFFFFFFF non-f marker; t little-endian GF coefficients of ceil(m/8) bytes; canonical Benes control bits in specification layer order; n/8-byte fallback string. No per-key state is cached.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact public base/extension fields and code parameters compiled into this implementation; software distribution/negotiation outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified canonical encoding; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 80,
+        "private_key": 6396,
+        "public_key": 179988,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "mceliece-v2-configuration-53",
+      "correctness": {
+        "claim": {
+          "argument": "A square-free degree-t binary Goppa code has minimum distance at least 2t+1. The decoder checks weight and syndrome; seeded generation selects an irreducible degree-t Goppa polynomial and distinct support with nonsingular systematic block.",
+          "failure_bound": "0",
+          "kind": "perfect",
+          "scope": "Mathematical honest completed operations; entropy failures, bounded sampler exhaustion and external resource aborts are separate. Implementation conformance is finite evidence, not a machine-checked program proof."
+        },
+        "status": "candidate mathematical claim; admission pending"
+      },
+      "id": "46bd00d541b851bebfa302dd20890752c08411227464c0c0268cd1d23c519891",
+      "parameters": {
+        "extension_coefficients_low_first": [
+          1677,
+          3523,
+          1881,
+          2455,
+          144,
+          1867,
+          3323,
+          372,
+          889,
+          2455,
+          3602,
+          2890,
+          2373,
+          3938,
+          1165,
+          431,
+          1525,
+          2706,
+          1363,
+          3571,
+          864,
+          898,
+          1623,
+          2293,
+          3876,
+          1120,
+          3433,
+          352,
+          1581,
+          3522,
+          3817,
+          262,
+          456,
+          630,
+          821,
+          284,
+          628,
+          3663,
+          2636,
+          4047,
+          2576,
+          3821,
+          3744,
+          3362,
+          2919,
+          244,
+          638,
+          1944,
+          1732,
+          2779,
+          3901,
+          1446,
+          3835,
+          1324,
+          1
+        ],
+        "field_modulus_bits": 4105,
+        "m": 12,
+        "n": 2944,
+        "t": 54
+      },
+      "private_key_representation": "32-byte successful seed; eight-byte little-endian 0xFFFFFFFF non-f marker; t little-endian GF coefficients of ceil(m/8) bytes; canonical Benes control bits in specification layer order; n/8-byte fallback string. No per-key state is cached.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact public base/extension fields and code parameters compiled into this implementation; software distribution/negotiation outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified canonical encoding; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 81,
+        "private_key": 6404,
+        "public_key": 185976,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "mceliece-v2-configuration-54",
+      "correctness": {
+        "claim": {
+          "argument": "A square-free degree-t binary Goppa code has minimum distance at least 2t+1. The decoder checks weight and syndrome; seeded generation selects an irreducible degree-t Goppa polynomial and distinct support with nonsingular systematic block.",
+          "failure_bound": "0",
+          "kind": "perfect",
+          "scope": "Mathematical honest completed operations; entropy failures, bounded sampler exhaustion and external resource aborts are separate. Implementation conformance is finite evidence, not a machine-checked program proof."
+        },
+        "status": "candidate mathematical claim; admission pending"
+      },
+      "id": "4abd49fb9904e47ef020f8f3e46460001c84f5203d285d70e8e41a67a43dfb89",
+      "parameters": {
+        "extension_coefficients_low_first": [
+          3964,
+          1031,
+          31,
+          2531,
+          533,
+          2089,
+          4003,
+          2143,
+          2050,
+          2230,
+          2256,
+          2935,
+          419,
+          884,
+          3527,
+          3582,
+          3947,
+          1287,
+          3810,
+          228,
+          3931,
+          1534,
+          1661,
+          3753,
+          2648,
+          2882,
+          3213,
+          1520,
+          2849,
+          275,
+          22,
+          3516,
+          3459,
+          3825,
+          3875,
+          2697,
+          4056,
+          485,
+          169,
+          713,
+          880,
+          2619,
+          1831,
+          2047,
+          2184,
+          882,
+          3685,
+          2943,
+          342,
+          3093,
+          2446,
+          3047,
+          2413,
+          3012,
+          3930,
+          1
+        ],
+        "field_modulus_bits": 4105,
+        "m": 12,
+        "n": 3000,
+        "t": 55
+      },
+      "private_key_representation": "32-byte successful seed; eight-byte little-endian 0xFFFFFFFF non-f marker; t little-endian GF coefficients of ceil(m/8) bytes; canonical Benes control bits in specification layer order; n/8-byte fallback string. No per-key state is cached.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact public base/extension fields and code parameters compiled into this implementation; software distribution/negotiation outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified canonical encoding; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 83,
+        "private_key": 6413,
+        "public_key": 193380,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "mceliece-v2-configuration-55",
+      "correctness": {
+        "claim": {
+          "argument": "A square-free degree-t binary Goppa code has minimum distance at least 2t+1. The decoder checks weight and syndrome; seeded generation selects an irreducible degree-t Goppa polynomial and distinct support with nonsingular systematic block.",
+          "failure_bound": "0",
+          "kind": "perfect",
+          "scope": "Mathematical honest completed operations; entropy failures, bounded sampler exhaustion and external resource aborts are separate. Implementation conformance is finite evidence, not a machine-checked program proof."
+        },
+        "status": "candidate mathematical claim; admission pending"
+      },
+      "id": "e9994f955109cd630e90bd7a9a5eec4c4fc60b455047a0cb246b254205ca2dba",
+      "parameters": {
+        "extension_coefficients_low_first": [
+          3697,
+          41,
+          3795,
+          1930,
+          861,
+          2693,
+          3217,
+          1571,
+          3581,
+          824,
+          446,
+          3284,
+          2271,
+          3126,
+          1768,
+          3940,
+          3961,
+          3947,
+          562,
+          354,
+          3228,
+          442,
+          3502,
+          922,
+          3903,
+          769,
+          643,
+          1625,
+          2860,
+          1445,
+          2445,
+          49,
+          3993,
+          3693,
+          2501,
+          1203,
+          2377,
+          2413,
+          3590,
+          2266,
+          317,
+          2586,
+          1769,
+          3753,
+          2518,
+          3414,
+          3082,
+          2746,
+          2316,
+          1021,
+          3017,
+          3131,
+          1051,
+          2907,
+          3742,
+          125,
+          1
+        ],
+        "field_modulus_bits": 4105,
+        "m": 12,
+        "n": 3056,
+        "t": 56
+      },
+      "private_key_representation": "32-byte successful seed; eight-byte little-endian 0xFFFFFFFF non-f marker; t little-endian GF coefficients of ceil(m/8) bytes; canonical Benes control bits in specification layer order; n/8-byte fallback string. No per-key state is cached.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact public base/extension fields and code parameters compiled into this implementation; software distribution/negotiation outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified canonical encoding; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 84,
+        "private_key": 6422,
+        "public_key": 200256,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "mceliece-v2-configuration-56",
+      "correctness": {
+        "claim": {
+          "argument": "A square-free degree-t binary Goppa code has minimum distance at least 2t+1. The decoder checks weight and syndrome; seeded generation selects an irreducible degree-t Goppa polynomial and distinct support with nonsingular systematic block.",
+          "failure_bound": "0",
+          "kind": "perfect",
+          "scope": "Mathematical honest completed operations; entropy failures, bounded sampler exhaustion and external resource aborts are separate. Implementation conformance is finite evidence, not a machine-checked program proof."
+        },
+        "status": "candidate mathematical claim; admission pending"
+      },
+      "id": "507e4513e2a4ae9625e9dada45bab021b3aa90c302759667e06fecba86be5ba1",
+      "parameters": {
+        "extension_coefficients_low_first": [
+          1004,
+          3279,
+          253,
+          3714,
+          268,
+          1301,
+          3547,
+          617,
+          1001,
+          187,
+          526,
+          764,
+          2758,
+          3713,
+          2977,
+          1601,
+          2029,
+          1210,
+          2916,
+          1158,
+          1935,
+          964,
+          3283,
+          547,
+          607,
+          1128,
+          3887,
+          2229,
+          2607,
+          143,
+          186,
+          1224,
+          1403,
+          2235,
+          800,
+          2724,
+          3567,
+          3102,
+          124,
+          151,
+          1406,
+          2235,
+          1461,
+          639,
+          3127,
+          3441,
+          2380,
+          815,
+          3135,
+          387,
+          1620,
+          2619,
+          1904,
+          356,
+          1526,
+          2021,
+          3977,
+          1
+        ],
+        "field_modulus_bits": 4105,
+        "m": 12,
+        "n": 3112,
+        "t": 57
+      },
+      "private_key_representation": "32-byte successful seed; eight-byte little-endian 0xFFFFFFFF non-f marker; t little-endian GF coefficients of ceil(m/8) bytes; canonical Benes control bits in specification layer order; n/8-byte fallback string. No per-key state is cached.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact public base/extension fields and code parameters compiled into this implementation; software distribution/negotiation outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified canonical encoding; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 86,
+        "private_key": 6431,
+        "public_key": 207936,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "mceliece-v2-configuration-57",
+      "correctness": {
+        "claim": {
+          "argument": "A square-free degree-t binary Goppa code has minimum distance at least 2t+1. The decoder checks weight and syndrome; seeded generation selects an irreducible degree-t Goppa polynomial and distinct support with nonsingular systematic block.",
+          "failure_bound": "0",
+          "kind": "perfect",
+          "scope": "Mathematical honest completed operations; entropy failures, bounded sampler exhaustion and external resource aborts are separate. Implementation conformance is finite evidence, not a machine-checked program proof."
+        },
+        "status": "candidate mathematical claim; admission pending"
+      },
+      "id": "f4cb7a52e570e0f0db16f800afaae6329b522b966a738efcb343e83f9d31cb70",
+      "parameters": {
+        "extension_coefficients_low_first": [
+          1925,
+          583,
+          1477,
+          2830,
+          2736,
+          2786,
+          3456,
+          3525,
+          717,
+          206,
+          3581,
+          2601,
+          2115,
+          1074,
+          3562,
+          628,
+          3558,
+          544,
+          3272,
+          3884,
+          3398,
+          1873,
+          2276,
+          4079,
+          451,
+          1811,
+          1813,
+          3142,
+          2948,
+          2189,
+          933,
+          2213,
+          1871,
+          1545,
+          3083,
+          637,
+          38,
+          1040,
+          993,
+          896,
+          891,
+          3963,
+          3784,
+          2642,
+          1067,
+          212,
+          811,
+          33,
+          2035,
+          956,
+          3177,
+          1466,
+          1267,
+          2974,
+          1978,
+          1503,
+          2167,
+          2749,
+          1
+        ],
+        "field_modulus_bits": 4105,
+        "m": 12,
+        "n": 3168,
+        "t": 58
+      },
+      "private_key_representation": "32-byte successful seed; eight-byte little-endian 0xFFFFFFFF non-f marker; t little-endian GF coefficients of ceil(m/8) bytes; canonical Benes control bits in specification layer order; n/8-byte fallback string. No per-key state is cached.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact public base/extension fields and code parameters compiled into this implementation; software distribution/negotiation outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified canonical encoding; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 87,
+        "private_key": 6440,
+        "public_key": 215064,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "mceliece-v2-configuration-58",
+      "correctness": {
+        "claim": {
+          "argument": "A square-free degree-t binary Goppa code has minimum distance at least 2t+1. The decoder checks weight and syndrome; seeded generation selects an irreducible degree-t Goppa polynomial and distinct support with nonsingular systematic block.",
+          "failure_bound": "0",
+          "kind": "perfect",
+          "scope": "Mathematical honest completed operations; entropy failures, bounded sampler exhaustion and external resource aborts are separate. Implementation conformance is finite evidence, not a machine-checked program proof."
+        },
+        "status": "candidate mathematical claim; admission pending"
+      },
+      "id": "0b38058921f6bd8d925430ee59007c4e61da4f57a752336efd71037537b37bb1",
+      "parameters": {
+        "extension_coefficients_low_first": [
+          1778,
+          1745,
+          3386,
+          2165,
+          750,
+          268,
+          1413,
+          1367,
+          1784,
+          1039,
+          3970,
+          3146,
+          2675,
+          621,
+          541,
+          1030,
+          2208,
+          3536,
+          952,
+          371,
+          889,
+          1427,
+          1008,
+          2610,
+          2843,
+          2232,
+          2449,
+          2512,
+          3016,
+          2940,
+          2920,
+          3323,
+          2196,
+          585,
+          4072,
+          632,
+          3999,
+          2688,
+          1389,
+          502,
+          1074,
+          1323,
+          1185,
+          3581,
+          3877,
+          1280,
+          1713,
+          3425,
+          1597,
+          1069,
+          1902,
+          2531,
+          3026,
+          448,
+          2668,
+          632,
+          2148,
+          1503,
+          3237,
+          1
+        ],
+        "field_modulus_bits": 4105,
+        "m": 12,
+        "n": 3216,
+        "t": 59
+      },
+      "private_key_representation": "32-byte successful seed; eight-byte little-endian 0xFFFFFFFF non-f marker; t little-endian GF coefficients of ceil(m/8) bytes; canonical Benes control bits in specification layer order; n/8-byte fallback string. No per-key state is cached.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact public base/extension fields and code parameters compiled into this implementation; software distribution/negotiation outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified canonical encoding; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 89,
+        "private_key": 6448,
+        "public_key": 222312,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "mceliece-v2-configuration-59",
+      "correctness": {
+        "claim": {
+          "argument": "A square-free degree-t binary Goppa code has minimum distance at least 2t+1. The decoder checks weight and syndrome; seeded generation selects an irreducible degree-t Goppa polynomial and distinct support with nonsingular systematic block.",
+          "failure_bound": "0",
+          "kind": "perfect",
+          "scope": "Mathematical honest completed operations; entropy failures, bounded sampler exhaustion and external resource aborts are separate. Implementation conformance is finite evidence, not a machine-checked program proof."
+        },
+        "status": "candidate mathematical claim; admission pending"
+      },
+      "id": "1574416bb117c44396dbd63c2d51bbf7b3bbe7a390a34ed0e801b50b0cb70962",
+      "parameters": {
+        "extension_coefficients_low_first": [
+          1821,
+          4029,
+          1850,
+          1921,
+          2361,
+          2512,
+          2175,
+          28,
+          2773,
+          418,
+          2544,
+          3204,
+          1503,
+          849,
+          3059,
+          1273,
+          940,
+          1483,
+          568,
+          3065,
+          197,
+          115,
+          796,
+          1378,
+          1308,
+          1666,
+          3298,
+          681,
+          963,
+          92,
+          2275,
+          1633,
+          210,
+          353,
+          2702,
+          1592,
+          1334,
+          3198,
+          2602,
+          1102,
+          3467,
+          723,
+          3703,
+          2018,
+          1381,
+          3203,
+          3532,
+          2526,
+          2983,
+          613,
+          3663,
+          1715,
+          1779,
+          1476,
+          2525,
+          3791,
+          1914,
+          1170,
+          2448,
+          1987,
+          1
+        ],
+        "field_modulus_bits": 4105,
+        "m": 12,
+        "n": 3272,
+        "t": 60
+      },
+      "private_key_representation": "32-byte successful seed; eight-byte little-endian 0xFFFFFFFF non-f marker; t little-endian GF coefficients of ceil(m/8) bytes; canonical Benes control bits in specification layer order; n/8-byte fallback string. No per-key state is cached.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact public base/extension fields and code parameters compiled into this implementation; software distribution/negotiation outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified canonical encoding; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 90,
+        "private_key": 6457,
+        "public_key": 229680,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "mceliece-v2-configuration-60",
+      "correctness": {
+        "claim": {
+          "argument": "A square-free degree-t binary Goppa code has minimum distance at least 2t+1. The decoder checks weight and syndrome; seeded generation selects an irreducible degree-t Goppa polynomial and distinct support with nonsingular systematic block.",
+          "failure_bound": "0",
+          "kind": "perfect",
+          "scope": "Mathematical honest completed operations; entropy failures, bounded sampler exhaustion and external resource aborts are separate. Implementation conformance is finite evidence, not a machine-checked program proof."
+        },
+        "status": "candidate mathematical claim; admission pending"
+      },
+      "id": "baa388b2a252d6506a9d3bee7f48f72e3e591ee1bf37489128d98b493397ad31",
+      "parameters": {
+        "extension_coefficients_low_first": [
+          1523,
+          2607,
+          1163,
+          2239,
+          2375,
+          1151,
+          3534,
+          2653,
+          4077,
+          3174,
+          656,
+          1542,
+          3305,
+          1587,
+          1385,
+          64,
+          3971,
+          1086,
+          2467,
+          3321,
+          3846,
+          3190,
+          2453,
+          759,
+          1621,
+          3323,
+          646,
+          509,
+          1318,
+          1345,
+          2959,
+          3800,
+          3377,
+          3533,
+          4025,
+          1412,
+          1860,
+          2522,
+          1905,
+          3131,
+          12,
+          3309,
+          3467,
+          3182,
+          4010,
+          2676,
+          3119,
+          1455,
+          2896,
+          2843,
+          78,
+          2220,
+          3137,
+          576,
+          2007,
+          3526,
+          498,
+          1766,
+          812,
+          1611,
+          1549,
+          1
+        ],
+        "field_modulus_bits": 4105,
+        "m": 12,
+        "n": 3328,
+        "t": 61
+      },
+      "private_key_representation": "32-byte successful seed; eight-byte little-endian 0xFFFFFFFF non-f marker; t little-endian GF coefficients of ceil(m/8) bytes; canonical Benes control bits in specification layer order; n/8-byte fallback string. No per-key state is cached.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact public base/extension fields and code parameters compiled into this implementation; software distribution/negotiation outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified canonical encoding; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 92,
+        "private_key": 6466,
+        "public_key": 237900,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "mceliece-v2-configuration-61",
+      "correctness": {
+        "claim": {
+          "argument": "A square-free degree-t binary Goppa code has minimum distance at least 2t+1. The decoder checks weight and syndrome; seeded generation selects an irreducible degree-t Goppa polynomial and distinct support with nonsingular systematic block.",
+          "failure_bound": "0",
+          "kind": "perfect",
+          "scope": "Mathematical honest completed operations; entropy failures, bounded sampler exhaustion and external resource aborts are separate. Implementation conformance is finite evidence, not a machine-checked program proof."
+        },
+        "status": "candidate mathematical claim; admission pending"
+      },
+      "id": "4c41a9ecb65f5921e7a18c1a7fd3bbd0e7eeaa9c136817cf47378ba6401c05d7",
+      "parameters": {
+        "extension_coefficients_low_first": [
+          1343,
+          2452,
+          2320,
+          3021,
+          1682,
+          39,
+          1366,
+          2129,
+          3579,
+          3073,
+          487,
+          1235,
+          618,
+          108,
+          808,
+          3203,
+          884,
+          1593,
+          2077,
+          952,
+          2944,
+          946,
+          1537,
+          3776,
+          3491,
+          2869,
+          3513,
+          1212,
+          353,
+          3999,
+          3509,
+          2926,
+          2236,
+          2799,
+          3194,
+          3439,
+          656,
+          3611,
+          1080,
+          2944,
+          3502,
+          3539,
+          3327,
+          3442,
+          1458,
+          2347,
+          2897,
+          3709,
+          1057,
+          891,
+          3988,
+          1796,
+          727,
+          2066,
+          1575,
+          646,
+          190,
+          783,
+          2293,
+          2627,
+          959,
+          4056,
+          1
+        ],
+        "field_modulus_bits": 4105,
+        "m": 12,
+        "n": 3384,
+        "t": 62
+      },
+      "private_key_representation": "32-byte successful seed; eight-byte little-endian 0xFFFFFFFF non-f marker; t little-endian GF coefficients of ceil(m/8) bytes; canonical Benes control bits in specification layer order; n/8-byte fallback string. No per-key state is cached.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact public base/extension fields and code parameters compiled into this implementation; software distribution/negotiation outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified canonical encoding; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 93,
+        "private_key": 6475,
+        "public_key": 245520,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "mceliece-v2-configuration-62",
+      "correctness": {
+        "claim": {
+          "argument": "A square-free degree-t binary Goppa code has minimum distance at least 2t+1. The decoder checks weight and syndrome; seeded generation selects an irreducible degree-t Goppa polynomial and distinct support with nonsingular systematic block.",
+          "failure_bound": "0",
+          "kind": "perfect",
+          "scope": "Mathematical honest completed operations; entropy failures, bounded sampler exhaustion and external resource aborts are separate. Implementation conformance is finite evidence, not a machine-checked program proof."
+        },
+        "status": "candidate mathematical claim; admission pending"
+      },
+      "id": "334968da0b505f46d6095d5b4dfb1539fba351a1db19abe24acf828bd1cb7c69",
+      "parameters": {
+        "extension_coefficients_low_first": [
+          2599,
+          1935,
+          2720,
+          2479,
+          2144,
+          86,
+          3743,
+          257,
+          3739,
+          3861,
+          2824,
+          1868,
+          18,
+          3288,
+          2214,
+          652,
+          3804,
+          829,
+          3551,
+          3140,
+          103,
+          137,
+          1162,
+          2902,
+          2540,
+          2957,
+          1205,
+          3536,
+          2872,
+          2202,
+          3390,
+          939,
+          1632,
+          3643,
+          3085,
+          2578,
+          1590,
+          2567,
+          3678,
+          1855,
+          1560,
+          225,
+          1949,
+          4067,
+          4046,
+          491,
+          3348,
+          2085,
+          178,
+          3170,
+          1586,
+          2056,
+          3465,
+          707,
+          3134,
+          1245,
+          2587,
+          1798,
+          2120,
+          3734,
+          518,
+          2476,
+          1039,
+          1
+        ],
+        "field_modulus_bits": 4105,
+        "m": 12,
+        "n": 3440,
+        "t": 63
+      },
+      "private_key_representation": "32-byte successful seed; eight-byte little-endian 0xFFFFFFFF non-f marker; t little-endian GF coefficients of ceil(m/8) bytes; canonical Benes control bits in specification layer order; n/8-byte fallback string. No per-key state is cached.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact public base/extension fields and code parameters compiled into this implementation; software distribution/negotiation outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified canonical encoding; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 95,
+        "private_key": 6484,
+        "public_key": 254016,
+        "shared_secret": 32
+      }
+    },
+    {
+      "alias": "mceliece-v2-configuration-63",
+      "correctness": {
+        "claim": {
+          "argument": "A square-free degree-t binary Goppa code has minimum distance at least 2t+1. The decoder checks weight and syndrome; seeded generation selects an irreducible degree-t Goppa polynomial and distinct support with nonsingular systematic block.",
+          "failure_bound": "0",
+          "kind": "perfect",
+          "scope": "Mathematical honest completed operations; entropy failures, bounded sampler exhaustion and external resource aborts are separate. Implementation conformance is finite evidence, not a machine-checked program proof."
+        },
+        "status": "candidate mathematical claim; admission pending"
+      },
+      "id": "51603fe2b523fdafb66e1f19f85dd3e2b6dc1f4f655b98f3fe30a7e51042b2b6",
+      "parameters": {
+        "extension_coefficients_low_first": [
+          2,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "field_modulus_bits": 4105,
+        "m": 12,
+        "n": 3488,
+        "t": 64
+      },
+      "private_key_representation": "32-byte successful seed; eight-byte little-endian 0xFFFFFFFF non-f marker; t little-endian GF coefficients of ceil(m/8) bytes; canonical Benes control bits in specification layer order; n/8-byte fallback string. No per-key state is cached.",
+      "setup": {
+        "delivery_bytes": 0,
+        "description": "Exact public base/extension fields and code parameters compiled into this implementation; software distribution/negotiation outside primitive bytes.",
+        "kind": "fixed-built-in"
+      },
+      "size_basis": "Exact specified canonical encoding; implementation conformance and resources are separate.",
+      "sizes": {
+        "ciphertext": 96,
+        "private_key": 6492,
+        "public_key": 261120,
+        "shared_secret": 32
+      }
+    }
+  ],
+  "format": "crucible-construction-v1",
+  "parameter_domain": {
+    "kind": "enumerated",
+    "meaning": "63 exact candidate tuples, independent of scientific admission."
+  },
+  "release": "rate-research-v2",
+  "scheme": "classic-mceliece",
+  "specification_method": "file-sha256",
+  "specification_sha256": "9f51ab2ab8acce82f9a0fc73da542d8c5c1455e4b7f1d7b9556dff77df31e06b",
+  "specification_source": "specification.json"
+}

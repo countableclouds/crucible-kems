@@ -1,0 +1,11 @@
+{
+  "default": "reference-v1",
+  "format": "crucible-implementation-registry-v1",
+  "implementations": [
+    {
+      "id": "reference-v1",
+      "manifest": "implementations/reference-v1.json",
+      "sha256": "c2bec2a0a3bf9ad09af6283505b6d80c8536fdc1af77e60a5a475531bf215fa1"
+    }
+  ]
+}
