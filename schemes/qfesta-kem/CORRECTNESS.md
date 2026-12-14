@@ -199,9 +199,13 @@ Two [supplemental certificates](../../tests/fixtures/qfesta/README.md#supplement
 extend this result through level 19 for $d$ and through level 11 for $D$.
 They check 11,869,159 pairs at scale 44 and 48,381,161 pairs at scale 22
 respectively. They use the same integer predicate, counting all orientations
-for even remainders. This brings the total to 30 of the 64 cases.
+for even remainders.
 
-The other 34 cases use a conjectural floor. [Nakagawa and Onuki,
+A [larger count](../../tests/fixtures/qfesta/extended-bounds.json) verifies
+63,547,127 pairs for key generation at Level 20. This brings the total
+to 31 of 64 searches.
+
+The other 33 cases use a conjectural floor. [Nakagawa and Onuki,
 §2.3, Algorithm 1](https://opencryptology.org/2023/1468/versions/20260428T172000Z.pdf#page=7)
 discuss the fraction of norm representations their search might reach.
 That fraction alone gives no bound on the probability mass of successful
@@ -219,7 +223,7 @@ matched the parity prediction and every returned solution satisfied the
 integer norm equation. Under independent ideal draws, the probability
 of even one case with success below the floor passing this preselected
 test is below $2^{-211}$. This controls a sampling test's error rate.
-It does not turn any of the other 34 cases into deterministic bounds.
+It does not turn any of the other 33 cases into deterministic bounds.
 
 The [exact rate calculation](NORM-RATE.md) rules out a square with no
 orientation at every setting. It proves the parity weights and reduces

@@ -231,3 +231,28 @@ python3 -B "$F/check_disk_certificates.py" "$SETUP" --generator "$T/certify" --j
 The generator runs once for each case and uses a temporary file. With
 existing witness files, replace `--generator "$T/certify"` with
 `--directory path/to/files`. The binary files stay outside the repository.
+
+### Level 20 key generation
+
+The [next count](extended-bounds.json) covers 63,547,127 pairs at scale
+48, corresponding to 508,376,008 ordered signed pairs. The same
+integer verifier checks the representation and the weight of every
+pair. The result exceeds the target by 18,538,619 units. With the
+directories and compiler output from the commands above, run the
+following to regenerate the file and compare the full receipt.
+
+~~~sh
+python3 -B - "$T" "$F" "$SETUP" <<'PY'
+import json, pathlib, subprocess, sys
+tmp, fixtures, setup = map(pathlib.Path, sys.argv[1:])
+data = json.loads((fixtures/"extended-bounds.json").read_bytes())
+row, = (d for d in json.loads((setup/"settings.json").read_bytes()) if d["scale"] == 48)
+points = tmp/"disk-48-d.bin"
+with points.open("xb") as fp:
+    subprocess.run([tmp/"certify", row["p"], str(row["a"]), row["D1"], "3000000000"],
+                   stdout=fp, check=True)
+output = subprocess.check_output([sys.executable, "-B", fixtures/"verify_disk.py",
+                                  setup, "48", "d", points, "--jobs", "2"])
+assert json.loads(output) == data["certificates"][0]
+PY
+~~~

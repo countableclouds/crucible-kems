@@ -119,7 +119,10 @@ class QfestaTests(unittest.TestCase):
         original = catalogue.read(SETUP / "lower-bounds.json")["certificates"]
         seen = {(c["scale"], c["degree"]) for c in original}
         self.assertEqual(len(seen), 28)
-        for c in evidence["certificates"]:
+        extra = catalogue.read(FIXTURES / "extended-bounds.json")
+        self.assertEqual(extra["inputs"], evidence["inputs"])
+        self.assertEqual(extra["certificates"][0]["positive_or_zero_pairs"], 63_547_127)
+        for c in evidence["certificates"] + extra["certificates"]:
             key = c["scale"], c["degree"]
             self.assertNotIn(key, seen)
             seen.add(key)
@@ -127,7 +130,7 @@ class QfestaTests(unittest.TestCase):
             self.assertGreaterEqual(c["bound_units"], 1 << 50)
             self.assertLessEqual(c["bound_units"], 1 << 64)
             self.assertRegex(c["sha256"], r"^[0-9a-f]{64}$")
-        self.assertEqual(seen, {(t, degree) for degree, last in [("d", 44), ("D", 22)]
+        self.assertEqual(seen, {(t, degree) for degree, last in [("d", 48), ("D", 22)]
                                 for t in SCALES if t <= last})
 
     def test_disk_weights_and_encoding(self):
