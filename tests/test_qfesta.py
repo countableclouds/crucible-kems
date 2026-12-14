@@ -41,7 +41,7 @@ class QfestaTests(unittest.TestCase):
         self.assertEqual(registered, [entry])
         binding = publication.resolve(registered[0])
         self.assertEqual(catalogue.digest(binding),
-                         "8d9cec91109f973a258af3b3761834fa403e437a7ca5697de11c928c2e3a6657")
+                         "4b4a2f5b40d69bc1eaa8e39d049cc38a935e952806f49b78304e923d4c67a302")
         self.assertEqual([r["profile_id"] for r in binding["profiles"]], [f"qfesta-t{s}" for s in SCALES])
         for s in (9, 19, 34, 68, 129, None, True, "10", 10.0):
             with self.subTest(scale=s), self.assertRaises(ValueError):

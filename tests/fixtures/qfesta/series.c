@@ -8,8 +8,7 @@ int main(void) {
     unsigned graph=0, separate=0, glue=0, interior=0, count=0;
     for (size_t i=0; i<sizeof(qprofiles)/sizeof(qprofiles[0]); ++i) {
         for (int j=0; j<12; ++j) {
-            Job current;
-            if (!begin_job(&current,qprofiles+i)) return 1;
+            if (!begin_job(qprofiles+i)) return 1;
             uint8_t seed[64]={0x31},m[Q_MAX_S]={0};
             putwbe(seed+56,8,smallw(j));
             for (size_t k=0; k<msglen(); ++k) m[k]=(uint8_t)(13*i+3*k+j+1);

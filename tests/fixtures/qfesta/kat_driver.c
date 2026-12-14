@@ -22,8 +22,10 @@ int main(void) {
         const Profile *p=NULL;
         for (size_t i=0; i<sizeof(qprofiles)/sizeof(*qprofiles); ++i)
             if (qprofiles[i].scale==scale) p=&qprofiles[i];
-        Job local;
-        if (!begin_job(&local,p)) return 1;
+        if (!begin_job(p)) return 1;
+        /* A second entry on this thread cannot replace a running operation. */
+        Job *active=job;
+        if (begin_job(p) || job!=active || QD!=p) return 6;
         uint8_t seed[SEED_BYTES],m[Q_MAX_S],pk[MAX_PK],sk[MAX_SK],ct[MAX_CT];
         uint8_t key[KEY_BYTES],derived[KEY_BYTES],fallback[KEY_BYTES];
         if (!input_bytes(seed,sizeof(seed)) || !input_bytes(m,msglen())) return 2;
@@ -38,7 +40,7 @@ int main(void) {
         output_bytes(fallback,KEY_BYTES);
         puts("");
         fflush(stdout);
-        if (end_job(CE_OK)!=CE_OK) return 5;
+        if (end_job(CE_OK)!=CE_OK || job!=NULL) return 5;
     }
     return 0;
 }

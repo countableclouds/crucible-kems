@@ -5,7 +5,7 @@
     {
       "id": "native-v1",
       "manifest": "implementations/native-v1.json",
-      "sha256": "20570a6339222cf57f75f8658befa146672e7782757af69b6e57c78b2e2eb1c0"
+      "sha256": "58bf00232f9fd7bff707378f7469c1598a5eae53f22a0cc2aac906535343fcf4"
     }
   ]
 }

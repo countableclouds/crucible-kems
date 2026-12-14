@@ -24,7 +24,7 @@
   "source_inventory": [
     {
       "path": "implementations/qfesta_adapter.c",
-      "sha256": "b21268495695fdf34005911ff1f57139f2886bdaa19f51e07ba21e83d1c40324"
+      "sha256": "e115708c42de155beebc13d4fd630d9f8c8efee9956fb0d79482d86f9295af29"
     },
     {
       "path": "implementations/qfesta_codec.h",
