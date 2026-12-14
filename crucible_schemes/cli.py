@@ -40,6 +40,14 @@ def main():
     ref.add_argument("--physical-host",type=Path,required=True);ref.add_argument("--cpu",type=int,default=0)
     ref=command("reference-check", "Check the current machine against an unchanged reference profile")
     ref.add_argument("--profile",type=Path,required=True)
+    ref=command("reference-qualification-init", "Declare a fixed-work machine qualification campaign; no KEM measurement")
+    ref.add_argument("--campaign",type=Path,required=True)
+    ref.add_argument("--profile",type=Path,required=True);ref.add_argument("--store",type=Path,required=True)
+    ref.add_argument("--previous",type=Path);ref.add_argument("--reason")
+    ref=command("reference-qualification-session", "Collect one planned fixed-work session; never overwrite an attempt")
+    ref.add_argument("--campaign",type=Path,required=True);ref.add_argument("--number",type=int,required=True)
+    ref=command("reference-qualification-report", "Audit every qualification session offline; no execution or publication")
+    ref.add_argument("--campaign",type=Path,required=True)
     ref=command("retain-dependency", "Retain explicit library/header inputs outside temporary storage")
     ref.add_argument("artifact",type=Path);ref.add_argument("--store",type=Path,required=True)
     ref=command("reference-report", "Re-render retained reference graphs without a measurement worker")
@@ -138,6 +146,16 @@ def main():
         elif a.command=="audit-feasibility":
             from .feasibility import audit
             result=audit(a.receipt)
+        elif a.command.startswith("reference-qualification-"):
+            from . import qualification
+            if a.command=="reference-qualification-init":
+                result=qualification.create(a.campaign,a.profile,a.store,previous=a.previous,reason=a.reason)
+            elif a.command=="reference-qualification-session":
+                result=qualification.session(a.campaign,a.number)
+            else:
+                result=qualification.audit(a.campaign)
+                if result["status"]!="controls-repeatable":
+                    print(json.dumps(result,indent=2,sort_keys=True));raise SystemExit(2)
         elif a.command in ("reference-init","reference-check","reference-evaluate","reference-report","retain-dependency"):
             from . import reference
             if a.command=="reference-init":

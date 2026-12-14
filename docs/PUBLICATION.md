@@ -1,4 +1,150 @@
-# Daily resource checks for Crucible
+# Comparable resource measurements
+
+Use the [reference worker](REFERENCE-WORKER.md) for the website comparison.
+Every release in one comparison runs on the same declared VM. A single
+campaign measures all selected levels, and a separate reader rebuilds every
+chart before a website change can be reviewed. The operator initiates each
+campaign. There is no scheduled upload or website credential on the VM.
+
+GitHub-hosted runners remain useful for diagnostics. An individual run can
+identify missing dependencies, measure coverage and retain failures. Its
+timings cannot replace website measurements. Do not compare timings across
+runners or convert old times by multiplying them by a processor speed ratio.
+Byte counts are independent of the timing host for the same encoding.
+
+## What gets measured
+
+`publication/reference-cohort.json` pins the machine profile, route order,
+configuration count and exact binding digest per website release. The
+catalogue combines the existing 17 historical bindings with four additions
+that were previously present only in the website's reference packages.
+The 11 current routes cover 490 levels. A change to a definition, selected
+implementation, protocol mapping or stage order requires a fresh review.
+
+Run `python3 -m crucible_schemes.reference_campaign plan` in the reviewed
+checkout. Compare the emitted plan digest with the independent reader.
+The digest includes the producer, preparation recipes and sampling policy.
+Retain the commit, source archive digest and dependency receipts separately.
+
+For each level, five single-threaded workers run serially on one pinned
+vCPU. Each performs three warmups and 20 timed trials per operation.
+The summary reports the median of 100 warm timings for key generation,
+encapsulation and decapsulation separately. Five process peak RSS samples
+per operation are recorded separately. The complete run therefore contains
+147,000 timings and 7,350 RSS samples. The stack and heap instruments are
+outside this contract. A missing or failed required measurement blocks the
+whole comparison. Operation times alone say nothing about attack cost.
+
+## Prepare the existing machine
+
+Use the non-login measurement account through the approved operator path,
+a clean checkout of the reviewed commit and a new durable workspace on the
+evidence volume. Use one operator at a time. Leave the second vCPU free while
+measuring. Complete updates, build work and backups outside the measured
+interval and keep normal maintenance enabled. Check the host-wide operator
+lock and that no earlier worker, maintenance or backup unit is running.
+This workflow does not manage access, updates or billing.
+
+On this host the supervisor takes the existing exclusive
+`/var/lib/crucible-reference/.host.lock` with nonblocking `flock`, then runs
+each host command below as `crucible-measure`. Run the independent audit
+off-host. Set `COMMIT` to the full ID of the reviewed source that was
+installed and use a new durable path for `WORK`. The
+profile must already exist. It pins CPU affinity, toolchain, guest OS,
+machine, memory configuration, launch policy and sampling. Check that
+the selected host and declaration match the reviewed provisioning receipt.
+
+```sh
+python3 -m crucible_schemes reference-check --profile "$PROFILE"
+python3 -m crucible_schemes.reference_campaign prepare \
+  --profile "$PROFILE" --root "$WORK" --source-commit "$COMMIT"
+python3 -m crucible_schemes reference-qualification-init \
+  --campaign "$WORK/qualification" --profile "$PROFILE" --store "$WORK"
+```
+
+Preparation builds the pinned dependencies on this VM before any benchmark.
+It records hashes of each individual configuration request. Repeating it
+checks the original inputs and skips work when they are unchanged. Preserve
+partial builds if preparation fails. Never replace a historical profile after
+a software or hardware change. Establish a new named epoch with
+`reference-init` and review its digest before starting a new comparison.
+For a replacement qualification include `--previous OLD --reason "…"` on
+initialization and keep the previous complete evidence.
+
+## Qualify and collect
+
+Run one session at a time using the same checkout and store. Use session
+numbers 1, 2 and 3 in order, leaving at least 30 minutes after the preceding
+session. At least two distinct boots must be represented. Coordinate any
+necessary reboot with the machine owner. Verify the evidence volume and
+profile again after a reboot.
+
+```sh
+python3 -m crucible_schemes reference-qualification-session \
+  --campaign "$WORK/qualification" --number "$NUMBER"
+```
+
+After all three sessions, check the report and collect the full cohort.
+
+```sh
+python3 -m crucible_schemes reference-qualification-report \
+  --campaign "$WORK/qualification"
+python3 -m crucible_schemes.reference_campaign collect \
+  --root "$WORK" --profile "$PROFILE" --qualification "$WORK/qualification"
+```
+
+Qualification uses a fixed dependent integer loop and a 16 MiB memory
+sweep. Each phase takes seven samples of each control. The same checks
+bracket every scheme. Each sample must last at least 50 ms, with no paging,
+at most 1% observed CPU steal per window and at most 5% phase-median drift.
+The three session medians and all before/after medians together must fit
+within a 5% range relative to their median for each control. These checks
+screen for machine drift. They do not guarantee a 5% error bound on KEM
+timings. The worker-level timing review also runs on the reconstructed
+receipts. Some operations, especially randomized key generation, vary
+substantially even on a stable host. Inspect their raw distributions.
+
+An interrupted or failed comparison is retained for diagnosis. No failed
+scheme is dropped. Repeating a successful collection only audits it again.
+A fresh attempt uses a new workspace with a documented reason and a link
+to earlier evidence. Never retry a campaign until a favorable timing appears.
+
+## Independent verification and publication
+
+Restore the complete evidence directory on a separate reader. Use the
+same reviewed source, a clean output directory and no measurement VM
+connection. The reader never executes binaries from the evidence.
+
+```sh
+python3 -m crucible_schemes.reference_campaign audit \
+  --evidence "$RESTORED/evidence" --output "$CANDIDATE" --source-commit "$(git rev-parse HEAD)"
+```
+
+The reader verifies profile, controls, request history, inventory, sampling,
+every original operation receipt and every reconstructed graph. An intact
+candidate includes one ZIP per scheme and `candidate.json`. Retain the
+original evidence, restored copy, failed attempts and independent audit
+digest. The candidate is ready for review only. No upload, activation,
+schema change or score change occurs. Use the website's reviewed package
+import process to validate every binding against its actual protocol, check
+the machine epoch, and review the single coordinated chart change. Keep
+prior reports and original dates available by exact report ID.
+
+The measurements collected on 4 December remain provisional. The first
+fixed-work qualification had excessive memory variation. Its failure
+cannot be waived by renaming the VM, reusing successful observations or
+editing the original receipts.
+
+## Historical hosted publisher
+
+The earlier workflow and wire format are retained below to interpret
+archived reports. Its scheduling, activation and upload instructions are
+obsolete. Current hosted jobs have no publishing permission, the CLI
+rejects an origin before it can announce work, and the production website
+does not accept live uploads through this interface.
+
+<details>
+<summary>Archived publisher and old operating instructions</summary>
 
 Hosted publication is restricted to `countableclouds/crucible-kems` (repository
 ID `1481562442`). Forks and public source copies can run local measurements and ordinary CI;
@@ -279,3 +425,5 @@ https://docs.github.com/en/actions/concepts/billing-and-usage
 New schemes still require normal admission, a reviewed builder if needed, and an
 explicit registry mapping. Merging a performance improvement updates measurement
 selection only; it cannot change challenge algorithms, security claims or correctness.
+
+</details>
