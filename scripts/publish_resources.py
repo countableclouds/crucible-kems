@@ -293,6 +293,10 @@ def main():
     send = commands.add_parser("upload")
     send.add_argument("archive", type=Path); send.add_argument("--origin", required=True)
     args = parser.parse_args()
+    # Legacy reports and diagnostic bundles can still be audited locally.
+    # Refuse every write mode before contacting GitHub or announcing a snapshot.
+    if getattr(args, "origin", None) is not None:
+        parser.error("Hosted measurements are diagnostic only. Use the reference VM campaign.")
     if args.command == "plan":
         result = plan_jobs(args.base, args.only, args.origin,
             skip_complete=args.skip_complete, skip_attempted=args.skip_attempted)
