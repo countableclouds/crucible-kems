@@ -15,9 +15,9 @@ from types import SimpleNamespace
 import zipfile
 
 from . import catalogue as c, implementations, publication, qualification as q, reference as r
-from . import reference_capabilities as caps, reference_cohort as cohort, workflow
+from . import reference_capabilities as caps, reference_cohort as cohort, reference_repeat as repeat, workflow
 
-FORMAT = "crucible-reference-campaign-v2"
+FORMAT = "crucible-reference-campaign-v3"
 
 
 def _check_source(commit):
@@ -184,7 +184,11 @@ def collect(root, profile, qualification):
                     raise ValueError("Fixed-work program changed during collection")
         if build_plan(root, profile, commit) != prepared:
             raise ValueError("Prepared inputs changed during collection")
-        return audit(evidence, commit)
+        # Only the original, trusted collection process can launch repeat
+        # workers. A restored, cached or partial campaign can only be read.
+        value, planned = _primary(evidence, commit)
+        repeat.measure(root, declared, planned, value["preparation_sha256"])
+        return _finish(evidence, value, planned)
 
 
 def _archive(source, out):
@@ -206,7 +210,7 @@ def _archive(source, out):
     return {"archive_sha256": r.sha(out), "archive_bytes": out.stat().st_size}
 
 
-def audit(evidence, commit, output=None):
+def _primary(evidence, commit, output=None):
     """Repeat raw receipt validation and graph generation without a native worker."""
     evidence = Path(evidence)
     _check_source(commit)
@@ -232,7 +236,7 @@ def audit(evidence, commit, output=None):
     quality = cohort.stability(windows, routes, assessment, checksums)
     if quality["issues"]:
         raise ValueError("Measurement window failed: " + ", ".join(quality["issues"]))
-    reports = []
+    reports, planned = [], []
     if output is not None:
         output = Path(output)
         output.mkdir(parents=True, exist_ok=False)
@@ -251,8 +255,9 @@ def audit(evidence, commit, output=None):
             cohort.check_attempts(audit_row, window)
             # Controls measure the surrounding machine. Separately test the
             # workers within each level for the original timing anomalies.
-            publication.check_timings(c.read(rebuilt / "resources.json", limit=128_000_000),
-                                      [x["configuration"] for x in binding["profiles"]])
+            resources = c.read(rebuilt / "resources.json", limit=128_000_000)
+            publication.check_timings(resources, [x["configuration"] for x in binding["profiles"]])
+            planned.extend(repeat.targets(rebuilt, resources))
             if r.sha(source / "resources.json") != r.sha(rebuilt / "resources.json"):
                 raise ValueError("Measured graph differs from independent offline reconstruction")
             row = {"key": key, "binding": binding, "resources_sha256": r.sha(rebuilt / "resources.json"),
@@ -260,9 +265,19 @@ def audit(evidence, commit, output=None):
             if output is not None:
                 row.update(_archive(rebuilt, output / (key + ".zip")))
             reports.append(row)
-    value = q.seal({"format": FORMAT + "-audit", "status": "ready-for-review", "plan": plan,
-                    "source_commit": commit, "preparation_sha256": preparation["sha256"], "qualification": assessment,
-                    "quality": quality, "reports": reports, "publication_authorized": False})
+    return {"format": FORMAT + "-audit", "plan": plan, "source_commit": commit,
+            "preparation_sha256": preparation["sha256"], "qualification": assessment,
+            "quality": quality, "reports": reports, "publication_authorized": False}, planned
+
+
+def _finish(evidence, value, planned):
+    last = value["reports"][-1]["window"]["after"]
+    checked = repeat.audit(evidence, planned, last, value["preparation_sha256"])
+    return q.seal({**value, "repeat": checked, "status": "ready-for-review"})
+
+
+def audit(evidence, commit, output=None):
+    value = _finish(evidence, *_primary(evidence, commit, output))
     if output is not None:
         r.write(output / "candidate.json", value)
     return value

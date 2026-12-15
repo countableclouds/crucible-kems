@@ -8,7 +8,7 @@ import statistics
 from pathlib import Path
 
 from . import catalogue as c, publication as pub, qualification as q, reference as ref
-from . import reference_capabilities as caps
+from . import reference_capabilities as caps, reference_repeat as repeat
 
 FORMAT = "crucible-reference-cohort-v1"
 PREPARATION = ("evaluate_on_ci.py", "prepare_hqc_source.py", "prepare_mceliece_source.py",
@@ -50,7 +50,7 @@ def plan():
     measurement = caps.contract(policy["profile_sha256"], c.digest(producers))
     recipes = {name: ref.sha(c.ROOT / "scripts" / name) for name in PREPARATION}
     document = q.seal({"format": FORMAT + "-plan", "policy": policy, "measurement": measurement,
-                       "controls": q.POLICY, "recipes": recipes})
+                       "controls": q.POLICY, "repeat": repeat.POLICY, "recipes": recipes})
     return document, routes
 
 

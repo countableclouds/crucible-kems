@@ -97,7 +97,7 @@ python3 -m crucible_schemes.reference_campaign collect \
   --root "$WORK" --profile "$PROFILE" --qualification "$WORK/qualification"
 ```
 
-Version 2 of qualification uses a dependent integer loop and three memory
+Version 3 of qualification uses a dependent integer loop and four memory
 sweeps. Every early and late phase takes seven samples of each, reversing
 the order on alternate rounds. The same checks bracket every scheme.
 Each observation must have the expected work, buffer size and checksum
@@ -106,7 +106,7 @@ allowed per window. For each control in each phase the summed process CPU
 and elapsed durations must agree to within 5%. Use the same executable
 throughout qualification and collection.
 
-For the integer loop and **each** of the 4 MiB and 64 MiB buffers, at most
+For the integer loop and each of the 4, 8 and 64 MiB buffers, at most
 5% drift is allowed between phases, across the three session medians,
 across the six qualification phases and across all 28 phases together.
 The range is divided by the median for each control separately. Keep the
@@ -117,6 +117,14 @@ before interpreting a comparison. These checks screen for machine drift.
 They give no error bound on individual KEM timings. Reconstruct and review
 the worker timings independently. Some operations, especially randomized key generation, vary
 substantially even on a stable host. Inspect their raw distributions.
+
+Once the original measurements pass, keep the same boot, CPU and store
+lock for five more rounds. Each round runs one fresh timing worker on
+every setting in the original order. The collector verifies the local
+executable against the measured build before each launch. Retain the five
+numeric records in `evidence/repeat/` with the full evidence directory.
+This adds 147,000 calls for independent verification. These observations
+never contribute to a graph median.
 
 An interrupted or failed comparison is retained for diagnosis. No failed
 scheme is dropped. Repeating a successful collection only audits it again.
@@ -162,7 +170,14 @@ Reconstruct every worker median and apply the
 in the producer and the website reader. If either fails, retain the whole
 attempt, investigate the underlying cause and document any changes before
 starting a new comparison. Report slow operations and outliers honestly.
-The website and producer maintain the same timing rules.
+Compare each original median with the median of its 100 repeat calls.
+Review every single-operation change greater than a factor of 1.25, in
+either direction. Inspect the underlying distribution, including the
+spread of randomized key generation. Record the explanation with the
+measurement review. If two or more operations at the same setting differ
+by more than that factor, hold the entire comparison. A missing, reordered
+or incomplete repeat is ineligible. The website and producer independently
+recompute the same checks.
 
 ## Diagnostic and historical data
 

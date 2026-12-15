@@ -1,5 +1,6 @@
 """Campaign gating with a real native fixture and explicit synthetic controls."""
 from copy import deepcopy
+import time
 import unittest
 from unittest.mock import patch
 import zipfile
@@ -76,7 +77,7 @@ class CohortTests(unittest.TestCase):
 
     def test_tight_individual_windows_cannot_conceal_across_scheme_drift(self):
         result = self.check(sample_window("a", 1, 97_000_000), sample_window("b", 2, 103_000_000))
-        for name in ("integer-mix", "memory-4mib", "memory-64mib"):
+        for name in ("integer-mix", "memory-4mib", "memory-8mib", "memory-64mib"):
             self.assertIn(name + ":between-route-spread", result["issues"])
         self.assertEqual(result["diagnostics"], ["memory-sweep:between-route-spread"])
         self.assertEqual(result["status"], "unstable")
@@ -93,7 +94,7 @@ class CohortTests(unittest.TestCase):
             self.assertIn("session-2:" + reason, issues)
 
     def test_only_16_mib_drift_is_diagnostic_across_windows(self):
-        for name in ("integer-mix", "memory-4mib", "memory-sweep", "memory-64mib"):
+        for name in ("integer-mix", "memory-4mib", "memory-8mib", "memory-sweep", "memory-64mib"):
             second = sample_window("b", 2)
             for row in second["samples"]:
                 if row["control"] == name and row["phase"] == "late":
@@ -157,7 +158,11 @@ static void test_work(void) {
         self.protocol = q.seal({"measurement": caps.contract(self.plan["profile"]["sha256"], c.digest(ref.producer_inputs()))})
         self.patches.enter_context(patch.object(cohort, "plan", return_value=(self.protocol, {self.key: self.binding})))
         points = sample_window("a")
-        self.patches.enter_context(patch.object(q, "counters", side_effect=[points["before"], points["after"]]))
+        # The five recheck rounds use real monotonic worker intervals.
+        ticks = iter(range(1, 13))
+        def counters(cpu):
+            return {**points["before"], "cpu_ticks": next(ticks) * 1000, "monotonic_ns": time.monotonic_ns()}
+        self.patches.enter_context(patch.object(q, "counters", side_effect=counters))
         self.patches.enter_context(patch.object(q, "run_control", side_effect=lambda exe, name: qualification.sample(name)))
 
         def compile_test_control(campaign, tmp):
@@ -173,6 +178,8 @@ static void test_work(void) {
         ready = run.collect(self.store, self.profile, self.campaign)
         self.assertEqual(ready["status"], "ready-for-review")
         self.assertFalse(ready["publication_authorized"])
+        self.assertEqual(ready["repeat"]["measured_calls"], 300)
+        self.assertEqual(len(ready["repeat"]["rounds"]), 5)
         source = self.store / "evidence"
         with patch.object(workflow.benchmark, "run", side_effect=AssertionError("Repeated native measurement")):
             self.assertEqual(run.collect(self.store, self.profile, self.campaign)["measurements_executed"], 0)
@@ -180,6 +187,7 @@ static void test_work(void) {
                 first = run.audit(source, "c" * 40, self.root / "reader1")
                 second = run.audit(source, "c" * 40, self.root / "reader2")
         self.assertEqual(first, second)
+        self.assertEqual(first["repeat"], ready["repeat"])
         self.assertEqual(first["source_commit"], "c" * 40)
         with self.assertRaisesRegex(ValueError, "Reader commit"):
             run.audit(source, "f" * 40)
