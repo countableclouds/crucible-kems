@@ -88,7 +88,7 @@ def check_attempts(check, window):
 
 
 def stability(windows, routes, qualification, checksums):
-    """Use the original drift, paging and CPU-steal limits across the whole run.
+    """Apply the per-control drift limits and shared scheduling checks to the entire run.
 
     Qualification checks the machine on different boots. The run itself must
     use one boot. The cross-route check catches slow drift that could escape
@@ -124,7 +124,7 @@ def stability(windows, routes, qualification, checksums):
         values = [*baseline, *medians]
         change = (max(values) - min(values)) / statistics.median(values)
         differences[name] = change
-        if change > q.POLICY["maximum_session_median_spread"]:
+        if change > q.spread_limit(name, q.POLICY["maximum_session_median_spread"]):
             target = issues if name in q.SPREAD_CONTROLS else diagnostics
             target.append(name + ":between-route-spread")
     return {"status": "unstable" if issues else "stable", "issues": issues,

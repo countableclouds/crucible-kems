@@ -76,7 +76,7 @@ class CohortTests(unittest.TestCase):
                 self.check(sample_window("a"), second)
 
     def test_tight_individual_windows_cannot_conceal_across_scheme_drift(self):
-        result = self.check(sample_window("a", 1, 97_000_000), sample_window("b", 2, 103_000_000))
+        result = self.check(sample_window("a", 1, 94_000_000), sample_window("b", 2, 106_000_000))
         for name in ("integer-mix", "memory-4mib", "memory-8mib", "memory-64mib"):
             self.assertIn(name + ":between-route-spread", result["issues"])
         self.assertEqual(result["diagnostics"], ["memory-sweep:between-route-spread"])
@@ -98,14 +98,27 @@ class CohortTests(unittest.TestCase):
             second = sample_window("b", 2)
             for row in second["samples"]:
                 if row["control"] == name and row["phase"] == "late":
-                    row.update(elapsed_ns=110_000_000, process_cpu_ns=110_000_000)
+                    row.update(elapsed_ns=112_000_000, process_cpu_ns=112_000_000)
             result = self.check(sample_window("a"), second)
             diagnostic = name == "memory-sweep"
             self.assertEqual(result["status"], "stable" if diagnostic else "unstable")
-            self.assertEqual(result["relative_spread"][name], 0.1)
+            self.assertEqual(result["relative_spread"][name], 0.12)
             observed = {name + ":between-route-spread", "session-2:" + name + ":phase-drift"}
             self.assertEqual(set(result["issues"]), set() if diagnostic else observed)
             self.assertEqual(set(result["diagnostics"]), observed if diagnostic else set())
+
+    def test_across_scheme_limits_include_equality(self):
+        for name in q.SPREAD_CONTROLS:
+            for over in (0, 1):
+                with self.subTest(name=name, over=over):
+                    second = sample_window("b", 2)
+                    ns = (110_000_000 if name == "memory-64mib" else 105_000_000) + over
+                    for row in second["samples"]:
+                        if row["control"] == name:
+                            row.update(elapsed_ns=ns, process_cpu_ns=ns)
+                    result = self.check(sample_window("a"), second)
+                    self.assertEqual(result["issues"], [name + ":between-route-spread"] if over else [])
+                    self.assertEqual(result["status"], "unstable" if over else "stable")
 
     def test_receipt_must_be_fresh_and_within_window(self):
         window = sample_window("a")

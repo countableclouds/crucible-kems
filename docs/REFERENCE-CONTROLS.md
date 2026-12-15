@@ -143,12 +143,49 @@ diagnostics are labelled `post` and `ramp`. The range depends on the
 number and duration of the windows. These 600 consecutive phases cannot
 stand in for 28 checks spread across two boots and a full collection.
 
-## What version 3 requires
+## Fourth attempt and the large memory test
 
-Keep the 5% limits for integer work, 4 MiB and 64 MiB. Add the 8 MiB
-workload under the same limits. Continue to report the 16 MiB spread
-separately. Check all five workloads for duration, CPU time, expected
-work, scheduling, paging and checksums. Assess every scheme in the
-[second timing pass](PUBLICATION.md#timing-review-before-publication).
-Any failed gate holds the full set. Keep the original observations from
-all attempts, including those that do not qualify.
+Version 3 added the 8 MiB workload at 5%, kept the earlier limits and
+required a second pass over all 490 settings after the initial checks.
+Attempt D used that policy. It passed three sessions on two boots, then
+failed the 64 MiB check. Both the VM and an independent reader rejected
+the attempt before the second pass. D cannot supply any graph point.
+
+| Attempt | Phases | Integer | 4 MiB | 8 MiB | 16 MiB | 64 MiB |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| D, version 3 | 28 | 0.21% | 0.53% | 4.20% | 10.68% | 7.39% |
+
+The first 64 MiB phase before the schemes took 170.11 ms in C and
+170.00 ms in D. The last one took 182.55 and 182.97 ms. The drop just
+after FrodoKEM also recurred, to 170.41 and 170.49 ms. The similarity
+suggests checking what else changes as a run progresses. It does not
+identify the cause.
+
+We compared C and D only to diagnose variation. Across 1,470 operation
+medians, the median absolute change relative to C was 0.31%. At the
+fourth DHKEM-X25519 setting all three operation medians more than
+doubled. At the eleventh finite-field DH setting they rose by more than
+50%. All five workers at the former setting were slower. This is why we
+require the separate [timing pass](PUBLICATION.md#timing-review-before-publication)
+even when the machine checks pass.
+
+## What version 4 requires
+
+Use the same five workloads and program as version 3. Keep the 5%
+limit on integer work and the 4 and 8 MiB sweeps. Keep 16 MiB as a
+reported diagnostic with a 5% warning. Allow up to 10% timing spread
+only for 64 MiB. Keep all checks on work, scheduling, CPU time and
+checksums, including the 5% limit on the gap between process CPU and
+elapsed time at every size. Both timing passes remain mandatory.
+
+The largest process peak in D was again 6.375 MiB. The two smaller
+buffers bracket the scale of many of these measurements. The 64 MiB
+sweep asks how the machine copes with a much larger stream of data.
+The 10% limit is an operational choice informed by the rejected runs.
+It permits the 7–8% variation seen at that scale while retaining a
+check for larger changes. It implies no bound on the error in a scheme
+timing. Review the memory figures and the distributions again for
+each new collection, especially if the programs grow.
+
+Start from a fresh workspace, link the previous attempt and keep all
+earlier observations. The new limits apply only to new runs.

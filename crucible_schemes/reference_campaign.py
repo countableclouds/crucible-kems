@@ -17,7 +17,7 @@ import zipfile
 from . import catalogue as c, implementations, publication, qualification as q, reference as r
 from . import reference_capabilities as caps, reference_cohort as cohort, reference_repeat as repeat, workflow
 
-FORMAT = "crucible-reference-campaign-v3"
+FORMAT = "crucible-reference-campaign-v4"
 
 
 def _check_source(commit):

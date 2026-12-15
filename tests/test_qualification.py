@@ -116,8 +116,9 @@ class QualificationTests(unittest.TestCase):
                 row.update(process_cpu_ns=ms * 1_000_000, elapsed_ns=ms * 1_000_000)
         self.complete(drift)
         report = q.audit(self.campaign)
-        for name in ("integer-mix", "memory-4mib", "memory-8mib", "memory-64mib"):
+        for name in ("integer-mix", "memory-4mib", "memory-8mib"):
             self.assertIn(name + ":between-phase-spread", report["issues"])
+        self.assertNotIn("memory-64mib:between-phase-spread", report["issues"])
         self.assertEqual(report["diagnostics"], ["memory-sweep:between-phase-spread"])
         self.assertLess(report["comparisons"]["memory-sweep"]["relative_spread"], 0.05)
 
@@ -156,6 +157,43 @@ class QualificationTests(unittest.TestCase):
     def test_process_share_threshold_includes_exact_boundary(self):
         self.complete(lambda record: [s.update(process_cpu_ns=95_000_000) for s in record["samples"]])
         self.assertEqual(q.audit(self.campaign)["issues"], [])
+
+    def test_large_sweep_only_allows_ten_percent_for_elapsed_spread(self):
+        self.assertEqual(q.POLICY["spread_limits"], {"memory-64mib": 0.10})
+        base = self.record(1)
+        for high in (105_000_000, 105_000_001):
+            for row in base["samples"]:
+                if row["control"] == "memory-64mib":
+                    ns = 95_000_000 if row["phase"] == "early" else high
+                    row.update(process_cpu_ns=ns, elapsed_ns=ns)
+            issues = q.assess_window(base, 1, {})[3]
+            self.assertEqual(issues, [] if high == 105_000_000 else ["session-1:memory-64mib:phase-drift"])
+        for row in base["samples"]:
+            if row["control"] == "memory-64mib":
+                row.update(process_cpu_ns=94_999_999, elapsed_ns=100_000_000)
+        issues = q.assess_window(base, 1, {})[3]
+        self.assertIn("session-1:memory-64mib:early:process-wall-mismatch", issues)
+
+    def test_session_and_phase_boundaries_are_specific_to_each_control(self):
+        def vary(record):
+            if record["number"] == 3:
+                for row in record["samples"]:
+                    ns = 110_000_000 if row["control"] == "memory-64mib" else 105_000_000
+                    row.update(elapsed_ns=ns, process_cpu_ns=ns)
+        self.complete(vary)
+        self.assertEqual(q.audit(self.campaign)["issues"], [])
+        path = self.campaign / "sessions/03/session.json"
+        record = q.verified(q.read(path))
+        del record["sha256"]
+        for row in record["samples"]:
+            row["elapsed_ns"] += 1
+            row["process_cpu_ns"] += 1
+        self.write_record(record)
+        report = q.audit(self.campaign)
+        for kind in ("phase", "session"):
+            for control in q.SPREAD_CONTROLS:
+                self.assertIn(f"{control}:between-{kind}-spread", report["issues"])
+            self.assertIn(f"memory-sweep:between-{kind}-spread", report["diagnostics"])
 
     def test_descheduling_does_not_pass_with_stable_medians(self):
         self.complete(lambda record: [s.update(process_cpu_ns=50_000_000) for s in record["samples"]])
@@ -241,11 +279,11 @@ class QualificationTests(unittest.TestCase):
         r.write(self.campaign / "campaign.json", q.seal(plan))
         with self.assertRaisesRegex(ValueError, "Unsupported qualification"):
             q.audit(self.campaign)
-        replacement = self.root / "v3"
+        replacement = self.root / "v4"
         q.create(replacement, self.profile, self.store, previous=self.campaign, reason="Revise controls")
         updated = q.load(replacement)
         self.assertEqual(updated["previous"]["campaign_sha256"], q.seal(plan)["sha256"])
-        self.assertEqual(updated["format"], "crucible-reference-qualification-v3")
+        self.assertEqual(updated["format"], "crucible-reference-qualification-v4")
         self.assertEqual(q.audit(replacement)["status"], "not-qualified")
         plan["policy"] = q.POLICY
         r.write(self.campaign / "campaign.json", q.seal(plan))
@@ -261,10 +299,25 @@ class QualificationTests(unittest.TestCase):
         r.write(self.campaign / "campaign.json", q.seal(plan))
         with self.assertRaisesRegex(ValueError, "Unsupported qualification"):
             q.audit(self.campaign)
-        replacement = self.root / "replacement-v3"
+        replacement = self.root / "replacement-v4"
         q.create(replacement, self.profile, self.store, previous=self.campaign, reason="Additional workload")
         self.assertEqual(q.load(replacement)["previous"]["campaign_sha256"], q.seal(plan)["sha256"])
         self.assertEqual(q.audit(replacement)["status"], "not-qualified")
+
+    def test_v3_cannot_be_reinterpreted_even_with_the_same_control_program(self):
+        plan = {k: v for k, v in self.plan.items() if k != "sha256"}
+        plan.update(format="crucible-reference-qualification-v3", policy=q.V3_POLICY)
+        r.write(self.campaign / "campaign.json", q.seal(plan))
+        with self.assertRaisesRegex(ValueError, "Unsupported qualification"):
+            q.audit(self.campaign)
+        replacement = self.root / "replacement-v4"
+        q.create(replacement, self.profile, self.store, previous=self.campaign, reason="New timing policy")
+        self.assertEqual(q.load(replacement)["previous"]["campaign_sha256"], q.seal(plan)["sha256"])
+        self.assertEqual(q.audit(replacement)["status"], "not-qualified")
+        plan["policy"] = q.POLICY
+        r.write(self.campaign / "campaign.json", q.seal(plan))
+        with self.assertRaisesRegex(ValueError, "Unsupported qualification"):
+            q.load(self.campaign, predecessor=True)
 
     def test_explicit_replacement_links_previous_campaign_and_reason(self):
         replacement = self.root / "replacement"

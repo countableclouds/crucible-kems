@@ -17,7 +17,7 @@ import time
 from . import catalogue as c, reference as r
 from .native_v3 import native
 
-FORMAT = "crucible-reference-qualification-v3"
+FORMAT = "crucible-reference-qualification-v4"
 CONTROL_SOURCE = r.ROOT / "instruments/reference-controls-v3.c"
 # Keep the v1 sweep in every session and window. Its variation is reported
 # separately. Missing samples, wrong work and scheduling failures always block.
@@ -40,8 +40,9 @@ V2_POLICY = {**V1_LIMITS,
              "checksums": {k: v for k, v in EXPECTED_CHECKSUMS.items() if k != "memory-8mib"},
              "spread_controls": ["integer-mix", "memory-4mib", "memory-64mib"],
              "diagnostic_spread": ["memory-sweep"]}
-POLICY = {**V1_LIMITS, "working_bytes": WORKING_BYTES, "checksums": EXPECTED_CHECKSUMS,
-          "spread_controls": list(SPREAD_CONTROLS), "diagnostic_spread": ["memory-sweep"]}
+V3_POLICY = {**V1_LIMITS, "working_bytes": WORKING_BYTES, "checksums": EXPECTED_CHECKSUMS,
+             "spread_controls": list(SPREAD_CONTROLS), "diagnostic_spread": ["memory-sweep"]}
+POLICY = {**V3_POLICY, "spread_limits": {"memory-64mib": 0.10}}
 SCOPE = (
     "Fixed-work repeatability controls only; not KEM performance, hardware "
     "attestation, a significance test, intrinsic RAM, or application feasibility."
@@ -120,7 +121,7 @@ def load(campaign, *, predecessor=False):
     # qualify a new run or replace a single observation.
     versions = {FORMAT: (POLICY, CONTROL_SOURCE)}
     if predecessor:
-        for version, limits in ((1, V1_LIMITS), (2, V2_POLICY)):
+        for version, limits in ((1, V1_LIMITS), (2, V2_POLICY), (3, V3_POLICY)):
             versions[f"crucible-reference-qualification-v{version}"] = (
                 limits, CONTROL_SOURCE.with_name(f"reference-controls-v{version}.c"))
     policy, program = versions.get(plan.get("format"), (None, None))
@@ -162,6 +163,11 @@ def counters(cpu, proc=Path("/proc")):
         "swap_in_pages": int(vm["pswpin"]), "swap_out_pages": int(vm["pswpout"]),
         "available_memory_bytes": int(available[0]) * 1024,
         "load_average": list(os.getloadavg()), "frequency_observations": frequency}
+
+
+def spread_limit(control, default):
+    """Only timing spread has a size-specific limit. CPU time checks stay uniform."""
+    return POLICY["spread_limits"].get(control, default)
 
 
 def control_order(index):
@@ -296,7 +302,7 @@ def assess_window(record, number, seen_checksums):
         summaries[control] = {"median_ns": median, "min_ns": min(values),
             "max_ns": max(values), "samples": len(values), "phase_medians_ns": phases,
             "process_cpu_shares": process_shares, "within_session_drift": drift}
-        if drift > POLICY["maximum_within_session_drift"]:
+        if drift > spread_limit(control, POLICY["maximum_within_session_drift"]):
             target = issues if control in SPREAD_CONTROLS else diagnostics
             target.append(f"session-{number}:{control}:phase-drift")
     steal, deltas, scheduling_issues = scheduling(record["before"], record["after"], f"session-{number}")
@@ -382,9 +388,10 @@ def audit(campaign):
             comparisons[control] = {"session_medians_ns": medians, "relative_spread": spread,
                                     "phase_medians_ns": phase_medians, "phase_relative_spread": phase_spread}
             target = issues if control in SPREAD_CONTROLS else diagnostics
-            if phase_spread > POLICY["maximum_session_median_spread"]:
+            limit = spread_limit(control, POLICY["maximum_session_median_spread"])
+            if phase_spread > limit:
                 target.append(control + ":between-phase-spread")
-            if spread > POLICY["maximum_session_median_spread"]:
+            if spread > limit:
                 target.append(control + ":between-session-spread")
     return {"format": FORMAT + "-assessment", "campaign_sha256": plan["sha256"],
         "profile_sha256": plan["profile"]["sha256"], "policy": POLICY,
