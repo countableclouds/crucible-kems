@@ -19,7 +19,7 @@ production readiness.
 | Improve or add code | [Contributing](CONTRIBUTING.md): implementation improvements can start with a PR; new scientific proposals use Crucible's review process |
 
 Source inspection and local measurements need no Crucible account. The website
-currently has a separate private-beta membership and review process.
+has a separate registration and review process.
 
 ## The measurement model
 
@@ -28,23 +28,22 @@ sampling, arithmetic, validation and encoding. Python orchestration is outside t
 timed intervals. Public-key, ciphertext and setup costs use the complete primitive
 encodings. Memory instruments report separate process, stack and heap quantities.
 
-| Automated website collection | Scope |
+| Website comparisons | Scope |
 |---|---|
-| Platform | GitHub-hosted Ubuntu 24.04, x86-64; actual CPU, OS, toolchain and affinity retained per report |
-| Execution | Single-threaded native operations; separate runners may measure different construction releases concurrently |
-| Timing | Five workers × twenty measured exchanges, with first calls and warmups recorded separately |
-| Comparison | Exact construction, implementation, parameters, machine and workload |
+| Platform | One approved Linux VM profile with CPU affinity, OS, toolchain and dependencies recorded |
+| Execution | One native, single-threaded job at a time across the reviewed catalogue |
+| Timing | Five workers with twenty measured exchanges each. First calls and warmups stay separate |
+| Memory | Five process peak RSS samples per operation. Stack and heap estimates are separate experiments |
+| Review | Stability checks across boots, fresh measurements, offline reconstruction and a website review |
 
-GitHub's runner hardware can change. This is a reproducible measurement procedure,
-not a fixed physical reference machine or a universal hardware ranking. Small
-performance claims need a matched-machine comparison; unchanged reports keep
-their original machine identities and collection dates.
+For a website refresh follow [the reference campaign](docs/PUBLICATION.md).
+A change to the machine or toolchain needs a new profile and qualification.
+Keep earlier reports under their original machine identities and dates.
+The historical Apple M5 guest and GitHub-hosted diagnostics can help reproduce
+an observation on those machines. Only a complete, reviewed comparison from
+the designated VM can replace the website's resource graphs. You can also run
+the same operation measurements on your own machine under its own identity.
 
-Historical local measurements used an Apple M5 host with a Debian 13 ARM64 VM
-(2 virtual CPUs, 4 GiB RAM), pinned to one guest CPU. Those remain separately
-identified and are not relabeled as hosted measurements. A future controlled
-reference worker needs its own qualification. You can measure on your own machine
-immediately, with its identity recorded.
 See [measurement boundaries](docs/MEASUREMENT-PROFILES.md) and
 [resource decisions](docs/RESOURCE-DECISIONS.md).
 
@@ -80,7 +79,8 @@ for claimed gains. Practical improvements should justify their maintenance cost.
 
 See [contributing](CONTRIBUTING.md) and [the documentation index](docs/README.md).
 The catalogue covers finite-field DH, RSA, elliptic-curve DH, ML-KEM, FrodoKEM,
-Streamlined NTRU Prime, HQC, Classic McEliece, MR39 and [CSIDH-KEM](schemes/csidh-kem/README.md).
+Streamlined NTRU Prime, HQC, Classic McEliece, MR39,
+[CSIDH-KEM](schemes/csidh-kem/README.md) and [QFESTA](schemes/qfesta-kem/README.md).
 The catalogue distinguishes published constructions from research variants.
 
 Run the source checks with the documented Clang toolchain and Node.js installed:
@@ -93,10 +93,10 @@ node scripts/check_dashboard_model.js website/resource-dashboard.html
 The [source scope](docs/SOURCE-SCOPE.md) explains the explicitly separate historical
 archive checks. Ordinary pull-request CI has no website publication authority.
 
-Approved implementation changes can update Crucible's graphs through the
-[daily resource check](docs/PUBLICATION.md). Unchanged measurements are retained;
-only the trusted main-branch workflow can publish. Public viewing and pull requests
-do not grant write or publication access.
+See [comparable resource measurements](docs/PUBLICATION.md) for the
+operator-run reference VM campaign. GitHub-hosted measurements are
+diagnostics. Website comparisons require an independently audited cohort
+and a reviewed website release.
 
 | Directory | Contents |
 |---|---|

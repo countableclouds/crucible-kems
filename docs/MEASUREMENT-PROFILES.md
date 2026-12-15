@@ -135,14 +135,15 @@ all five workers can escape this check. Investigate surprising shapes by
 repeating the affected range in different orders with the same binaries,
 then collect a separate complete run under documented conditions.
 
-Only the standard timing profile is eligible for automatic publication.
+A website comparison requires the standard timing profile and an independent review.
 Other sample plans remain available for local investigation. See
 [publication and retention](PUBLICATION.md#timing-review-before-publication)
 for the release procedure.
 
 ## Platform interpretation
 
-The local Linux matrix uses a dedicated two-vCPU, 4-GiB ARM virtual machine with
+The website campaign pins a single Linux VM and runs the whole comparison
+on it. Earlier local observations used a two-vCPU, 4-GiB ARM virtual machine with
 the measurement process pinned to guest CPU 0. The host's physical CPU scheduling
 and frequency remain OS-managed. These are platform-specific reference results,
 not a controlled bare-metal ranking. The VM configuration, OS, compiler, library

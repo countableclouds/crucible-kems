@@ -1,0 +1,12 @@
+{
+  "provider": "DigitalOcean",
+  "plan": "General Purpose, 2 dedicated vCPU, 8 GiB, 25 GiB boot",
+  "region": "REPLACE_WITH_APPROVED_REGION",
+  "image": "REPLACE_WITH_EXACT_UBUNTU_24_04_IMAGE_ID",
+  "provisioning_receipt_sha256": "REPLACE_WITH_OPERATOR_RECEIPT_HASH",
+  "virtualization": "KVM on a shared physical host; dedicated hardware threads",
+  "physical_cpu_model": "Not independently attested; record guest-visible CPU in reference profile",
+  "frequency": "Provider/OS managed; no fixed-frequency guarantee",
+  "guest": {"architecture": "x86_64", "cpus": 2, "memory_bytes": 8589934592},
+  "evidence_volume_gib": 50
+}

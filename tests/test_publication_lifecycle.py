@@ -421,7 +421,7 @@ class LifecycleTests(unittest.TestCase):
 
     def test_workflow_keeps_measurement_without_oidc_and_fixed_sampling(self):
         text=(p.c.ROOT/'.github/workflows/publish-resources.yml').read_text()
-        measure=text.split('  measure:',1)[1].split('  publish:',1)[0]
+        measure=text.split('  measure:',1)[1].split('  audit:',1)[0]
         self.assertNotIn('id-token:',measure)
         self.assertIn('name: Measure ${{ matrix.key }}',measure)
         self.assertIn('timeout-minutes: 120',measure)
@@ -445,7 +445,7 @@ class LifecycleTests(unittest.TestCase):
         text=(p.c.ROOT/'.github/workflows/publish-resources.yml').read_text()
         preparation=text.split('  dependencies:',1)[1].split('  measure:',1)[0]
         self.assertNotIn('id-token:',preparation)
-        measure=text.split('  measure:',1)[1].split('  publish:',1)[0]
+        measure=text.split('  measure:',1)[1].split('  audit:',1)[0]
         self.assertIn("if: always() && needs.plan.result == 'success'",measure)
         self.assertIn("'measurements_started': False",measure)
 
@@ -465,25 +465,33 @@ class LifecycleTests(unittest.TestCase):
             self.assertIn("if: matrix.shared_dependency != ''",consumer)
             self.assertIn("matrix.shared_dependency && '.local/shared-dependency-download' || ''",consumer)
 
-    def test_daily_and_manual_publishing_require_approved_main(self):
-        text=(p.c.ROOT/'.github/workflows/publish-resources.yml').read_text()
-        triggers=text.split('on:',1)[1].split('\npermissions:',1)[0]
-        self.assertIn('\n  workflow_dispatch:',triggers)
-        self.assertIn("- cron: '17 3 * * *'",triggers)
-        for trigger in ('push:', 'pull_request:', 'pull_request_target:', 'workflow_run:'):
-            self.assertNotIn('\n  '+trigger,triggers)
-        plan_guard=text.split('  plan:',1)[1].split('\n    runs-on:',1)[0]
-        for guard in ("github.ref == 'refs/heads/main'", "github.event_name == 'workflow_dispatch'",
-                      "github.event_name == 'schedule'", "vars.CRUCIBLE_RESOURCE_DAILY_ENABLED == 'true'",
-                      "github.repository == '"+p.REPOSITORY+"'", "github.repository_id == '"+p.REPOSITORY_ID+"'"):
-            self.assertIn(guard,plan_guard)
-        self.assertIn('cancel-in-progress: false',text)
-        self.assertIn('default: false',triggers.split('      publish:',1)[1])
-        self.assertIn('default: dhkem-x25519@1',triggers)
-        self.assertIn("github.event_name == 'schedule' && 'all'",text)
-        self.assertEqual(text.count("PUBLISH: ${{ github.event_name == 'schedule' || inputs.publish }}"),2)
-        self.assertIn('extra+=(--skip-attempted)',text)
-        self.assertIn('timeout-minutes: 10',text)
+    def test_hosted_diagnostics_cannot_publish_or_supersede_reference_work(self):
+        text = (p.c.ROOT / '.github/workflows/publish-resources.yml').read_text()
+        triggers = text.split('on:', 1)[1].split('\npermissions:', 1)[0]
+        self.assertIn('\n  workflow_dispatch:', triggers)
+        for name in ('schedule:', 'push:', 'pull_request:', 'pull_request_target:', 'workflow_run:'):
+            self.assertNotIn('\n  ' + name, triggers)
+        guard = text.split('  plan:', 1)[1].split('\n    runs-on:', 1)[0]
+        for clause in ("github.ref == 'refs/heads/main'", "github.event_name == 'workflow_dispatch'",
+                       "github.repository == '" + p.REPOSITORY + "'", "github.repository_id == '" + p.REPOSITORY_ID + "'"):
+            self.assertIn(clause, guard)
+        for flag in ('id-token:', '--origin', 'CRUCIBLE_RESOURCE_ORIGIN', 'inputs.publish', 'inputs.force', 'secrets.'):
+            self.assertNotIn(flag, text)
+        for flag in ('cancel-in-progress: false', 'default: dhkem-x25519@1', 'timeout-minutes: 10', 'diagnostic.zip'):
+            self.assertIn(flag, text)
+
+    def test_origin_rejected_before_network_or_measurement(self):
+        from contextlib import redirect_stderr
+        for command in (['plan', '--only', 'all'], ['upload', 'old.zip'],
+                        ['finalize', 'bundle', '--output', 'result.zip', '--key', self.key]):
+            with self.subTest(command=command), patch.object(sys, 'argv', [
+                    'publish_resources.py', *command, '--origin', 'https://crucible.invalid'
+            ]), patch.object(cli, 'github_json') as github, patch.object(cli, 'transfer') as transfer, \
+                    redirect_stderr(io.StringIO()) as errors, self.assertRaises(SystemExit):
+                cli.main()
+            self.assertIn('diagnostic only', errors.getvalue())
+            github.assert_not_called()
+            transfer.assert_not_called()
 
 
 if __name__=='__main__':unittest.main()

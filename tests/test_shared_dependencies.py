@@ -316,8 +316,18 @@ class SharedDependencyTests(unittest.TestCase):
 
     def test_library_requirement_follows_selected_backend(self):
         self.assertEqual(shared.required("sntrup", "native"), "openssl")
+        self.assertEqual(shared.required("rsa-kem", "native"), "openssl")
+        self.assertEqual(shared.required("hqc", "native"), "openssl")
+        self.assertEqual(shared.required("hqc", "code-research"), "liboqs")
         self.assertEqual(shared.required("sntrup", "oqs"), "liboqs")
         self.assertIsNone(shared.required("self-contained", "native"))
+
+    def test_rsa_v5_is_an_openssl_consumer_in_the_real_scheduler_selection(self):
+        rows = [{"scheme": "rsa-kem", "release": "5"},
+                {"scheme": "ml-kem", "release": "compressed-research-v4"}]
+        selected = shared.selections(rows)
+        self.assertEqual([row["shared_dependency"] for row in selected], ["openssl", "openssl"])
+        self.assertEqual(prepare.required({"include": selected}), ["openssl"])
 
     def test_sharing_counts_consumers_per_dependency_not_total_jobs(self):
         single = {"scheme": "dhkem-x25519", "release": "1", "configurations": "keep exact choice"}

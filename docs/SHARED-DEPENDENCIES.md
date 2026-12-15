@@ -4,7 +4,8 @@ The measurement workflows compile each required pinned common dependency once,
 then share that build with their measurement jobs. This replaces six OpenSSL and
 eight liboqs preparations in a full 14-binding batch with one of each. It does not
 reuse measurements or KAT results. There is no persistent dependency cache.
-The publication workflow can run daily; see [publication](PUBLICATION.md).
+These manual diagnostic jobs run on GitHub. Website comparisons use the
+[reference VM workflow](PUBLICATION.md) with a separate build on that VM.
 
 Sharing applies only when at least two selected jobs actually use the same
 dependency. Singleton consumers use the original fresh inline build, without
@@ -25,7 +26,7 @@ Consumers get these values through `needs.dependencies.outputs`; an artifact's
 own manifest cannot authenticate itself. Download uses a pinned action, the
 current workflow run and an artifact name containing the exact attempt. There
 is no search for the latest successful build. Rerun **all jobs**, not only failed
-consumers or the publisher, or start a new manual dispatch.
+consumers, or start a new manual dispatch.
 
 Each tar contains the complete source/build tree and a versioned manifest binding:
 
@@ -77,7 +78,7 @@ Every liboqs consumer executes all 15 existing upstream KATs, retaining its own
 receipt. Frodo/HQC/McEliece derived libraries and native sntrup preparation remain
 local and configuration-bound. Sampling stays at 100 observations per operation,
 with fresh memory workers and all existing instrument attempts. Complete-report
-auditing and the separate clean publisher are unchanged.
+auditing remain separate from website publication.
 
 A successful portable bundle contains `support/shared-dependency.json`, including
 the original manifest, build-host/toolchain provenance, archive digest and consumer

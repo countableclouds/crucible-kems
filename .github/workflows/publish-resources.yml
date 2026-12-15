@@ -1,23 +1,11 @@
-name: Measure and publish approved website resources
+name: Diagnose resource measurements (GitHub runners only)
 on:
-  # A daily check refreshes changed/missing evidence, not every measurement.
-  # Enable only after the matching receiver is deployed and a pilot succeeds.
-  schedule:
-    - cron: '17 3 * * *' # Daily 03:17 UTC; GitHub may delay scheduled runs.
   workflow_dispatch:
     inputs:
       binding:
-        description: 'Approved scheme or scheme@release; enter all for every approved release'
+        description: 'Diagnostic binding only. Results cannot replace reference VM measurements.'
         default: dhkem-x25519@1
         required: false
-      publish:
-        description: Publish to the configured Crucible origin after audit
-        type: boolean
-        default: false
-      force:
-        description: Deliberately remeasure unchanged bindings, including known failed attempts
-        type: boolean
-        default: false
 permissions:
   contents: read
 concurrency:
@@ -25,12 +13,11 @@ concurrency:
   cancel-in-progress: false
 jobs:
   plan:
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && vars.CRUCIBLE_RESOURCE_DAILY_ENABLED == 'true')) && github.repository == 'countableclouds/crucible-kems' && github.repository_id == '1481562442'
+    if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && github.repository == 'countableclouds/crucible-kems' && github.repository_id == '1481562442'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
       contents: read
-      id-token: write
     outputs:
       matrix: ${{ steps.plan.outputs.matrix }}
       count: ${{ steps.plan.outputs.count }}
@@ -42,19 +29,8 @@ jobs:
           persist-credentials: false
       - id: plan
         env:
-          ONLY: ${{ github.event_name == 'schedule' && 'all' || inputs.binding }}
-          ORIGIN: ${{ vars.CRUCIBLE_RESOURCE_ORIGIN }}
-          PUBLISH: ${{ github.event_name == 'schedule' || inputs.publish }}
-          FORCE: ${{ inputs.force }}
-          GITHUB_TOKEN: ${{ github.token }}
-        run: |
-          if [ "$PUBLISH" = "true" ]; then
-            extra=()
-            if [ "$FORCE" != "true" ]; then extra+=(--skip-attempted); fi
-            python3 scripts/publish_resources.py plan --only "$ONLY" --origin "$ORIGIN" "${extra[@]}"
-          else
-            python3 scripts/publish_resources.py plan --only "$ONLY"
-          fi
+          ONLY: ${{ inputs.binding }}
+        run: python3 scripts/publish_resources.py plan --only "$ONLY"
   dependencies:
     needs: plan
     if: needs.plan.outputs.shared_count != '0'
@@ -158,16 +134,15 @@ jobs:
           include-hidden-files: true
           if-no-files-found: warn
           retention-days: 30
-  publish:
-    # Each binding is independent. Failed/incomplete bundles fail their clean
-    # audit here, while another binding's complete run can still be published.
+  audit:
+    # Keep both complete and failed diagnostics downloadable. This job has
+    # no publisher identity and never announces work or activates reports.
     needs: [plan, measure]
     if: always() && needs.plan.result == 'success' && needs.plan.outputs.count != '0'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
       contents: read
-      id-token: write
       actions: read
     strategy:
       fail-fast: false
@@ -182,23 +157,15 @@ jobs:
         with:
           name: resource-${{ matrix.scheme }}-${{ matrix.release }}-${{ github.run_attempt }}
           path: .local/downloaded
-      - name: Audit and publish complete or incomplete evidence on a clean runner
+      - name: Audit diagnostics on a clean runner
         env:
           BINDING: ${{ matrix.key }}
-          EXPECTED: ${{ matrix.expected && toJSON(matrix.expected) || '' }}
-          ORIGIN: ${{ vars.CRUCIBLE_RESOURCE_ORIGIN }}
-          PUBLISH: ${{ github.event_name == 'schedule' || inputs.publish }}
           GITHUB_TOKEN: ${{ github.token }}
-        run: |
-          if [ "$PUBLISH" = "true" ]; then
-            python3 scripts/publish_resources.py finalize .local/downloaded --key "$BINDING" --output .local/publication.zip --origin "$ORIGIN"
-          else
-            python3 scripts/publish_resources.py finalize .local/downloaded --key "$BINDING" --output .local/publication.zip
-          fi
+        run: python3 scripts/publish_resources.py finalize .local/downloaded --key "$BINDING" --output .local/diagnostic.zip
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: always()
         with:
-          name: publication-${{ matrix.scheme }}-${{ matrix.release }}-${{ github.run_attempt }}
-          path: .local/publication.zip
+          name: diagnostic-${{ matrix.scheme }}-${{ matrix.release }}-${{ github.run_attempt }}
+          path: .local/diagnostic.zip
           retention-days: 30
           if-no-files-found: warn

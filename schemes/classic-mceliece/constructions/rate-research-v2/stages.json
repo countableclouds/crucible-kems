@@ -1,0 +1,322 @@
+{
+  "description": "Increasing exact error weight, not claimed security bits or live challenge activation.",
+  "format": "crucible-route-v1",
+  "id": "default",
+  "stages": [
+    {
+      "configuration": "ec3f791978c8eb3ebec1af34ade98413c251e69621a7e88bd5f515e6cf32a49a",
+      "label": "Configuration 1",
+      "upstream_alias": "mceliece-v2-configuration-1"
+    },
+    {
+      "configuration": "42474055ee0baebafdc294275716c8611dc2a1e5bfc8e178de11927c4a52a85c",
+      "label": "Configuration 2",
+      "upstream_alias": "mceliece-v2-configuration-2"
+    },
+    {
+      "configuration": "7b75922e4ee837ae70701e1619e05d83750ce935db3acff99d747a1a2ac379f4",
+      "label": "Configuration 3",
+      "upstream_alias": "mceliece-v2-configuration-3"
+    },
+    {
+      "configuration": "8bb3ee14ad821b47b8d7cc3e7eb642add88abebb32f29cebbd5a3c9c76d44e2c",
+      "label": "Configuration 4",
+      "upstream_alias": "mceliece-v2-configuration-4"
+    },
+    {
+      "configuration": "c18faae5602bd0406de250f97cfa777732971eb2a92c2f7346dd93c02c925920",
+      "label": "Configuration 5",
+      "upstream_alias": "mceliece-v2-configuration-5"
+    },
+    {
+      "configuration": "974e084b8caef157b47812fd76641b31a4843e4041d45f99d7ec7c3cd9dddc20",
+      "label": "Configuration 6",
+      "upstream_alias": "mceliece-v2-configuration-6"
+    },
+    {
+      "configuration": "52e09855b3ca520c8930f084d417337f7a2310a37e099bdf3f876aed24a774ed",
+      "label": "Configuration 7",
+      "upstream_alias": "mceliece-v2-configuration-7"
+    },
+    {
+      "configuration": "3984a60d3f4b24efb2229fd0080b3a6d3c873f9f122535de1631c6dd9c1cc9d2",
+      "label": "Configuration 8",
+      "upstream_alias": "mceliece-v2-configuration-8"
+    },
+    {
+      "configuration": "214cf87d371c1db6b0a8f586c0c8ad9148e1063ca4063b71d66af3048abf6324",
+      "label": "Configuration 9",
+      "upstream_alias": "mceliece-v2-configuration-9"
+    },
+    {
+      "configuration": "61dd5585ef68b5f6fc1ec6620813e35b8b950d1756ae90558fe626a6c6db058a",
+      "label": "Configuration 10",
+      "upstream_alias": "mceliece-v2-configuration-10"
+    },
+    {
+      "configuration": "c8834a04875e9eee8ccc8e60861767cc23f6d7b7cb174d8fc635bdefb0e574a8",
+      "label": "Configuration 11",
+      "upstream_alias": "mceliece-v2-configuration-11"
+    },
+    {
+      "configuration": "df643b0dccdab422203c3fd38b84230c2fb76ad3eeb7fa351e3fb3707ff5ef67",
+      "label": "Configuration 12",
+      "upstream_alias": "mceliece-v2-configuration-12"
+    },
+    {
+      "configuration": "e8eae944823e5b8ceefe139ef46f431896bbe6dc85eedeeeb4d6a6b658603c5e",
+      "label": "Configuration 13",
+      "upstream_alias": "mceliece-v2-configuration-13"
+    },
+    {
+      "configuration": "d35f5f09413b96a36a4c1e45f06fdcec62c1a5c9af1609bebbf2fd98a2e49ebd",
+      "label": "Configuration 14",
+      "upstream_alias": "mceliece-v2-configuration-14"
+    },
+    {
+      "configuration": "478d5e18b0d221926e75667d22224e614e0e1b71db2252fcdd5b4d768a544aa6",
+      "label": "Configuration 15",
+      "upstream_alias": "mceliece-v2-configuration-15"
+    },
+    {
+      "configuration": "3b6a8f2d55e3dd9f1f856f0ce0f06717f16d078a0ab96bb4071e7379927aa078",
+      "label": "Configuration 16",
+      "upstream_alias": "mceliece-v2-configuration-16"
+    },
+    {
+      "configuration": "db441e3c5b77a46f676a9ca3f9325e5f7ac393cff32a4e6cb41440cb09443682",
+      "label": "Configuration 17",
+      "upstream_alias": "mceliece-v2-configuration-17"
+    },
+    {
+      "configuration": "d201dddac83f7da7117e5460fa915102199f6e6b226e07d0194122ce3116feae",
+      "label": "Configuration 18",
+      "upstream_alias": "mceliece-v2-configuration-18"
+    },
+    {
+      "configuration": "9764741d2ceb0f4ecad4b57731cbf4f3bf2c5d498be69bd540ebd8de8eb3c130",
+      "label": "Configuration 19",
+      "upstream_alias": "mceliece-v2-configuration-19"
+    },
+    {
+      "configuration": "5d0db16b7ad562f8d250dd193db2ff89f7e08e1fe123e167f5cbe59fab3afdb6",
+      "label": "Configuration 20",
+      "upstream_alias": "mceliece-v2-configuration-20"
+    },
+    {
+      "configuration": "178104ff2d380e86c2cc25f10ef243800a21ac99741e5bfc6ca91e5c01581aa5",
+      "label": "Configuration 21",
+      "upstream_alias": "mceliece-v2-configuration-21"
+    },
+    {
+      "configuration": "8711435470ba1710ab3865fdacff40575ffae7ded67fbc375d9a9f1faa81e7bb",
+      "label": "Configuration 22",
+      "upstream_alias": "mceliece-v2-configuration-22"
+    },
+    {
+      "configuration": "5367ab922f8150ff39358cbb3458516028624cd30c1379b945e35811e4990e81",
+      "label": "Configuration 23",
+      "upstream_alias": "mceliece-v2-configuration-23"
+    },
+    {
+      "configuration": "4500810c2c902f646b5ec0962202bcbcd87d54a193690ac61e7ff912111a4d2e",
+      "label": "Configuration 24",
+      "upstream_alias": "mceliece-v2-configuration-24"
+    },
+    {
+      "configuration": "5a9e929c3315cac151273db6d3ce0edf87a120125d630d8f080024cb07ab797d",
+      "label": "Configuration 25",
+      "upstream_alias": "mceliece-v2-configuration-25"
+    },
+    {
+      "configuration": "b6287dc93b05d4efa2a72517c8c64cba7ad17ba0244890458ffc95e79bafa238",
+      "label": "Configuration 26",
+      "upstream_alias": "mceliece-v2-configuration-26"
+    },
+    {
+      "configuration": "3b6494629254eb62dac63213722a6580d7e24e26d4afbe59ca73d023a625d72a",
+      "label": "Configuration 27",
+      "upstream_alias": "mceliece-v2-configuration-27"
+    },
+    {
+      "configuration": "9119c6fc975ea13bc9dd516dadb7b9ba9ab1653485150932fbf0329b42fa823a",
+      "label": "Configuration 28",
+      "upstream_alias": "mceliece-v2-configuration-28"
+    },
+    {
+      "configuration": "48c4c5acb7a962f2e07697aa29bcd5e9c29aa282303f45a90775e6a41974d81f",
+      "label": "Configuration 29",
+      "upstream_alias": "mceliece-v2-configuration-29"
+    },
+    {
+      "configuration": "c7ef9d2ea089eaff3a62dbeca7eb13b8eccf4456cbe3d4446756152627f2ef73",
+      "label": "Configuration 30",
+      "upstream_alias": "mceliece-v2-configuration-30"
+    },
+    {
+      "configuration": "8e2ce3c2bc185fc141a2e7daf4ca9cb049fdc6615f55a4445e6034509b7f948f",
+      "label": "Configuration 31",
+      "upstream_alias": "mceliece-v2-configuration-31"
+    },
+    {
+      "configuration": "97c2585dc473dd36c6a9fdfecb2c95520cf5f1cee7c6c2e7c509863ec9edc9b4",
+      "label": "Configuration 32",
+      "upstream_alias": "mceliece-v2-configuration-32"
+    },
+    {
+      "configuration": "b1b71c5358733c3702372ece2aa13c62f15a4bd32015c3d82fe49ccbe0fb6905",
+      "label": "Configuration 33",
+      "upstream_alias": "mceliece-v2-configuration-33"
+    },
+    {
+      "configuration": "7acd02a7d48f269aaabbf51cec24a98b218a3a1c45db7fff191daf45ca181e62",
+      "label": "Configuration 34",
+      "upstream_alias": "mceliece-v2-configuration-34"
+    },
+    {
+      "configuration": "7f16343406a9b0502f6a0942378845674f02201e11a0e138944d04a7964f5497",
+      "label": "Configuration 35",
+      "upstream_alias": "mceliece-v2-configuration-35"
+    },
+    {
+      "configuration": "7da8d14e6867595dd3fe2db1538f3d5c938ad755d8b6e594050a7f5e3ae9e1ea",
+      "label": "Configuration 36",
+      "upstream_alias": "mceliece-v2-configuration-36"
+    },
+    {
+      "configuration": "70897e2116f05eb85d318a82d5b25bb71482b8dffadab6a16979c69a94417ed1",
+      "label": "Configuration 37",
+      "upstream_alias": "mceliece-v2-configuration-37"
+    },
+    {
+      "configuration": "249a56480eed58023c8ad06c13fbe859aaf684f19114a6f4d1201acaba413f60",
+      "label": "Configuration 38",
+      "upstream_alias": "mceliece-v2-configuration-38"
+    },
+    {
+      "configuration": "822aedaedbbc9ff14e40911fba0f80a2803299bfc73b5d98adef2eb6490cbc7a",
+      "label": "Configuration 39",
+      "upstream_alias": "mceliece-v2-configuration-39"
+    },
+    {
+      "configuration": "50a88ab0b5c0a80803262ddd978b765f00dd9f55906b87d8a187eb49da459bcf",
+      "label": "Configuration 40",
+      "upstream_alias": "mceliece-v2-configuration-40"
+    },
+    {
+      "configuration": "9bc3a2953c578100a023b79a16b87bc20f27d6519a7e01625d059eb674f15f14",
+      "label": "Configuration 41",
+      "upstream_alias": "mceliece-v2-configuration-41"
+    },
+    {
+      "configuration": "7ed871a3a4bf87d5a7eecf8b7b559e5cf48a9dc94596573e2d9f812eb02700ef",
+      "label": "Configuration 42",
+      "upstream_alias": "mceliece-v2-configuration-42"
+    },
+    {
+      "configuration": "a0fab7f6847f7d847ca130e7cda1c746b017c305a5b8aaf56b5aeb1e2212839c",
+      "label": "Configuration 43",
+      "upstream_alias": "mceliece-v2-configuration-43"
+    },
+    {
+      "configuration": "e315d162b912066f0e2d2c12362649d2b0f2cf9f432bbba8a394cc9e7336f73f",
+      "label": "Configuration 44",
+      "upstream_alias": "mceliece-v2-configuration-44"
+    },
+    {
+      "configuration": "340dd64eb0a25cfdadd3cc23b91e60c6678b7eba1fcc7cb8e51ed8129fecb378",
+      "label": "Configuration 45",
+      "upstream_alias": "mceliece-v2-configuration-45"
+    },
+    {
+      "configuration": "570994f937f2c182bd09a4cf03be0d31b61edfb82db45038574f2704c5051af6",
+      "label": "Configuration 46",
+      "upstream_alias": "mceliece-v2-configuration-46"
+    },
+    {
+      "configuration": "d7e8420b663f36a3da5055a5189d7a1da89dd9984aada4301a3af61a606163ec",
+      "label": "Configuration 47",
+      "upstream_alias": "mceliece-v2-configuration-47"
+    },
+    {
+      "configuration": "de2e2111b1631a7ad18f6ccfa2939f122256a0ab6e1f2fe6569369e1fa8ac4cf",
+      "label": "Configuration 48",
+      "upstream_alias": "mceliece-v2-configuration-48"
+    },
+    {
+      "configuration": "c7eedce51b54a0f7ea2be5eef816be2bea8dffc9c40acab818b3f9157b7e259b",
+      "label": "Configuration 49",
+      "upstream_alias": "mceliece-v2-configuration-49"
+    },
+    {
+      "configuration": "7e54ce7057592aa4d0b71d1310fc46e7de3be4a12a2933092a778d1cb991bef8",
+      "label": "Configuration 50",
+      "upstream_alias": "mceliece-v2-configuration-50"
+    },
+    {
+      "configuration": "199c8162c4267d141c81b9977b07d843393472af5da26431102aaad3690386bc",
+      "label": "Configuration 51",
+      "upstream_alias": "mceliece-v2-configuration-51"
+    },
+    {
+      "configuration": "7c4335f5bd7aedc2c85d107d553c91c3083482507834510d0d276ffd12440a94",
+      "label": "Configuration 52",
+      "upstream_alias": "mceliece-v2-configuration-52"
+    },
+    {
+      "configuration": "46bd00d541b851bebfa302dd20890752c08411227464c0c0268cd1d23c519891",
+      "label": "Configuration 53",
+      "upstream_alias": "mceliece-v2-configuration-53"
+    },
+    {
+      "configuration": "4abd49fb9904e47ef020f8f3e46460001c84f5203d285d70e8e41a67a43dfb89",
+      "label": "Configuration 54",
+      "upstream_alias": "mceliece-v2-configuration-54"
+    },
+    {
+      "configuration": "e9994f955109cd630e90bd7a9a5eec4c4fc60b455047a0cb246b254205ca2dba",
+      "label": "Configuration 55",
+      "upstream_alias": "mceliece-v2-configuration-55"
+    },
+    {
+      "configuration": "507e4513e2a4ae9625e9dada45bab021b3aa90c302759667e06fecba86be5ba1",
+      "label": "Configuration 56",
+      "upstream_alias": "mceliece-v2-configuration-56"
+    },
+    {
+      "configuration": "f4cb7a52e570e0f0db16f800afaae6329b522b966a738efcb343e83f9d31cb70",
+      "label": "Configuration 57",
+      "upstream_alias": "mceliece-v2-configuration-57"
+    },
+    {
+      "configuration": "0b38058921f6bd8d925430ee59007c4e61da4f57a752336efd71037537b37bb1",
+      "label": "Configuration 58",
+      "upstream_alias": "mceliece-v2-configuration-58"
+    },
+    {
+      "configuration": "1574416bb117c44396dbd63c2d51bbf7b3bbe7a390a34ed0e801b50b0cb70962",
+      "label": "Configuration 59",
+      "upstream_alias": "mceliece-v2-configuration-59"
+    },
+    {
+      "configuration": "baa388b2a252d6506a9d3bee7f48f72e3e591ee1bf37489128d98b493397ad31",
+      "label": "Configuration 60",
+      "upstream_alias": "mceliece-v2-configuration-60"
+    },
+    {
+      "configuration": "4c41a9ecb65f5921e7a18c1a7fd3bbd0e7eeaa9c136817cf47378ba6401c05d7",
+      "label": "Configuration 61",
+      "upstream_alias": "mceliece-v2-configuration-61"
+    },
+    {
+      "configuration": "334968da0b505f46d6095d5b4dfb1539fba351a1db19abe24acf828bd1cb7c69",
+      "label": "Configuration 62",
+      "upstream_alias": "mceliece-v2-configuration-62"
+    },
+    {
+      "configuration": "51603fe2b523fdafb66e1f19f85dd3e2b6dc1f4f655b98f3fe30a7e51042b2b6",
+      "label": "Configuration 63",
+      "upstream_alias": "mceliece-v2-configuration-63"
+    }
+  ]
+}

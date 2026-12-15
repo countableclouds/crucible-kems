@@ -29,7 +29,11 @@ SHARED_FILES = {".github/workflows/publish-resources.yml", "scripts/evaluate_on_
 
 
 def registry(root=c.ROOT):
-    value = c.read(root / "publication/registry.json")
+    return validate_registry(c.read(root / "publication/registry.json"))
+
+
+def validate_registry(value):
+    """Validate an entire set, including uniqueness across combined registries."""
     if set(value) != {"format", "bindings"} or value["format"] != REGISTRY or not isinstance(value["bindings"], list):
         raise ValueError("Invalid website publication registry")
     seen = set()

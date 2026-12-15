@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Plan, audit/package and publish approved resource measurements to Crucible."""
+"""Plan, audit and package offline resource diagnostics."""
 import argparse
 import base64
 import json
@@ -23,7 +23,7 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 
 
 def require_publisher_repository():
-    """Local guard only; the receiver still verifies the GitHub OIDC identity."""
+    """Limit hosted diagnostic jobs to the configured project."""
     if (os.environ.get('GITHUB_REPOSITORY') != publication.REPOSITORY or
             os.environ.get('GITHUB_REPOSITORY_ID') != publication.REPOSITORY_ID):
         raise ValueError('Hosted publication requires the configured publisher repository name and ID')
@@ -98,35 +98,10 @@ def rejection_reason(exc):
 
 
 def transfer(raw, origin, content_type):
+    # Keep old wire-format readers usable without a live transport. This also
+    # blocks library callers that bypass the diagnostic-only CLI parser.
     require_publisher_repository()
-    endpoint = endpoint_for(origin)
-    opener = urllib.request.build_opener(NoRedirect)
-    for attempt in range(3):
-        request_url = os.environ["ACTIONS_ID_TOKEN_REQUEST_URL"]
-        parsed = urllib.parse.urlsplit(request_url)
-        if parsed.scheme != 'https' or not parsed.hostname or parsed.username or parsed.password:
-            raise ValueError("Invalid GitHub OIDC request URL")
-        separator = "&" if "?" in request_url else "?"
-        request = urllib.request.Request(request_url + separator + urllib.parse.urlencode({"audience": endpoint}),
-            headers={"Authorization": "Bearer " + os.environ["ACTIONS_ID_TOKEN_REQUEST_TOKEN"]})
-        with opener.open(request, timeout=15) as response:
-            token = json.load(response)["value"]
-        request = urllib.request.Request(endpoint, data=raw, method="POST",
-            headers={"Authorization": "Bearer " + token, "Content-Type": content_type})
-        try:
-            with opener.open(request, timeout=120) as response:
-                return json.load(response)
-        except urllib.error.HTTPError as exc:
-            if exc.code not in {429, 502, 503, 504} or attempt == 2:
-                if exc.code == 401:
-                    diagnostic = {'reason': rejection_reason(exc),
-                        'unverified_claim_checks': identity_diagnostics(token, endpoint)}
-                    print('Resource identity diagnostic: ' + json.dumps(diagnostic, sort_keys=True), file=sys.stderr)
-                raise RuntimeError(f"Resource publication rejected (HTTP {exc.code}); inspect the retained report before retrying") from None
-        except urllib.error.URLError:
-            if attempt == 2:
-                raise RuntimeError("Publication transfer failed; retry the same archived publication") from None
-        time.sleep(10 * (attempt + 1))
+    raise ValueError("Hosted measurements are diagnostic only. Use the reference VM campaign.")
 
 
 def upload(path, origin):
@@ -293,6 +268,10 @@ def main():
     send = commands.add_parser("upload")
     send.add_argument("archive", type=Path); send.add_argument("--origin", required=True)
     args = parser.parse_args()
+    # Legacy reports and diagnostic bundles can still be audited locally.
+    # Refuse every write mode before contacting GitHub or announcing a snapshot.
+    if getattr(args, "origin", None) is not None:
+        parser.error("Hosted measurements are diagnostic only. Use the reference VM campaign.")
     if args.command == "plan":
         result = plan_jobs(args.base, args.only, args.origin,
             skip_complete=args.skip_complete, skip_attempted=args.skip_attempted)
