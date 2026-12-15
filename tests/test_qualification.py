@@ -16,8 +16,9 @@ from crucible_schemes.native_v3 import native
 
 def sample(control, elapsed=100_000_000):
     return {"control": control, "elapsed_ns": elapsed, "process_cpu_ns": elapsed,
-            "checksum": "0123456789abcdef", "iterations": 1 << (25 if control == "integer-mix" else 27),
-            "working_bytes": 0 if control == "integer-mix" else 1 << 24}
+            "checksum": q.EXPECTED_CHECKSUMS[control], "iterations": 1 << (25 if control == "integer-mix" else 27),
+            "working_bytes": {"integer-mix": 0, "memory-4mib": 1 << 22,
+                              "memory-sweep": 1 << 24, "memory-64mib": 1 << 26}[control]}
 
 
 class QualificationTests(unittest.TestCase):
@@ -42,7 +43,8 @@ class QualificationTests(unittest.TestCase):
         path.mkdir()
         (path / "control").write_bytes(b"synthetic artifact, never executed")
         samples = [{"phase": phase, "index": index, **sample(control)}
-                   for phase in q.POLICY["phases"] for index in range(7) for control in q.CONTROLS]
+                   for phase in q.POLICY["phases"] for index in range(7)
+                   for control in (q.CONTROLS if index % 2 == 0 else q.CONTROLS[::-1])]
         before = {"boot_sha256": ("a" if number == 1 else "b") * 64,
                   "monotonic_ns": 1, "cpu_ticks": 100, "cpu_steal_ticks": 0,
                   "swap_in_pages": 0, "swap_out_pages": 0}
@@ -114,8 +116,42 @@ class QualificationTests(unittest.TestCase):
                 row.update(process_cpu_ns=ms * 1_000_000, elapsed_ns=ms * 1_000_000)
         self.complete(drift)
         report = q.audit(self.campaign)
-        self.assertIn("memory-sweep:between-phase-spread", report["issues"])
+        for name in ("integer-mix", "memory-4mib", "memory-64mib"):
+            self.assertIn(name + ":between-phase-spread", report["issues"])
+        self.assertEqual(report["diagnostics"], ["memory-sweep:between-phase-spread"])
         self.assertLess(report["comparisons"]["memory-sweep"]["relative_spread"], 0.05)
+
+    def test_diagnostic_range_is_visible_and_never_substitutes_for_stable_controls(self):
+        def vary(record):
+            for row in record["samples"]:
+                if row["control"] == "memory-sweep" and record["number"] == 1 and row["phase"] == "late":
+                    row.update(elapsed_ns=120_000_000, process_cpu_ns=120_000_000)
+        self.complete(vary)
+        result = q.audit(self.campaign)
+        self.assertEqual(result["status"], "controls-repeatable")
+        self.assertFalse(result["issues"])
+        self.assertEqual(result["diagnostics"], ["memory-sweep:between-phase-spread",
+            "memory-sweep:between-session-spread", "session-1:memory-sweep:phase-drift"])
+        self.assertEqual(result["comparisons"]["memory-sweep"]["phase_relative_spread"], 0.2)
+
+    def test_diagnostic_control_still_requires_correct_complete_work_and_cpu_time(self):
+        original = self.record(1)
+        for field, value, error in (("working_bytes", 1 << 22, "operation count"),
+                                    ("checksum", "0" * 16, "output changed"),
+                                    (None, None, "Incomplete fixed-work")):
+            record = copy.deepcopy(original)
+            row = next(s for s in record["samples"] if s["control"] == "memory-sweep")
+            if field:
+                row[field] = value
+            else:
+                record["samples"].remove(row)
+            with self.assertRaisesRegex(ValueError, error):
+                q.assess_window(record, 1, {})
+        for row in original["samples"]:
+            if row["control"] == "memory-sweep":
+                row["process_cpu_ns"] //= 2
+        issues = q.assess_window(original, 1, {})[3]
+        self.assertIn("session-1:memory-sweep:early:process-wall-mismatch", issues)
 
     def test_process_share_threshold_includes_exact_boundary(self):
         self.complete(lambda record: [s.update(process_cpu_ns=95_000_000) for s in record["samples"]])
@@ -164,6 +200,17 @@ class QualificationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "operation count"):
             q.validate_sample(bad, "integer-mix")
 
+    def test_consistently_wrong_output_and_changed_order_are_rejected(self):
+        record = self.record(1)
+        bad = copy.deepcopy(record)
+        for sample in bad["samples"]:
+            sample["checksum"] = "b" * 16
+        with self.assertRaisesRegex(ValueError, "output changed"):
+            q.assess_window(bad, 1, {})
+        record["samples"][:2] = record["samples"][1::-1]
+        with self.assertRaisesRegex(ValueError, "sample order"):
+            q.assess_window(record, 1, {})
+
     def test_counter_reset_is_invalid(self):
         self.complete(lambda record: record["after"].update(cpu_ticks=1))
         with self.assertRaisesRegex(ValueError, "counter reset"):
@@ -184,6 +231,26 @@ class QualificationTests(unittest.TestCase):
         (self.campaign / "controls.c").write_text("changed")
         with self.assertRaisesRegex(ValueError, "source changed"):
             q.load(self.campaign)
+
+    def test_v1_can_be_linked_as_predecessor_but_cannot_supply_any_v2_observation(self):
+        source = q.CONTROL_SOURCE.with_name("reference-controls-v1.c")
+        plan = {k: v for k, v in self.plan.items() if k != "sha256"}
+        plan.update(format="crucible-reference-qualification-v1", policy=q.V1_LIMITS,
+                    control_source_sha256=r.sha(source))
+        (self.campaign / "controls.c").write_bytes(source.read_bytes())
+        r.write(self.campaign / "campaign.json", q.seal(plan))
+        with self.assertRaisesRegex(ValueError, "Unsupported qualification"):
+            q.audit(self.campaign)
+        replacement = self.root / "v2"
+        q.create(replacement, self.profile, self.store, previous=self.campaign, reason="Revise controls")
+        updated = q.load(replacement)
+        self.assertEqual(updated["previous"]["campaign_sha256"], q.seal(plan)["sha256"])
+        self.assertEqual(updated["format"], "crucible-reference-qualification-v2")
+        self.assertEqual(q.audit(replacement)["status"], "not-qualified")
+        plan["policy"] = q.POLICY
+        r.write(self.campaign / "campaign.json", q.seal(plan))
+        with self.assertRaisesRegex(ValueError, "Unsupported qualification"):
+            q.load(self.campaign, predecessor=True)
 
     def test_explicit_replacement_links_previous_campaign_and_reason(self):
         replacement = self.root / "replacement"
@@ -220,7 +287,7 @@ class QualificationTests(unittest.TestCase):
             q.session(self.campaign, 1)
         record = q.verified(q.read(self.campaign / "sessions/01/session.json"))
         self.assertEqual(record["status"], "complete")
-        self.assertEqual(len(record["samples"]), 28)
+        self.assertEqual(len(record["samples"]), 56)
         self.assertEqual(len(q.audit(self.campaign)["sessions"]), 1)
         with self.assertRaisesRegex(ValueError, "quiet interval"):
             q.session(self.campaign, 2)
@@ -298,9 +365,13 @@ class QualificationInputTests(unittest.TestCase):
                 value ^= value >> 27
                 value = (value * 2685821657736338717) & mask
             self.assertEqual(json.loads(result.stdout)["checksum"], f"{value:016x}")
+            expected = {"memory-4mib": "23a34bba54053b26", "memory-sweep": "bf6e00512b8bda4a",
+                        "memory-64mib": "d63580761ef03479"}
             for control in q.CONTROLS:
                 first, second = q.run_control(executable, control), q.run_control(executable, control)
                 self.assertEqual(first["checksum"], second["checksum"])
+                if control in expected:
+                    self.assertEqual(first["checksum"], expected[control])
             rejected = subprocess.run([str(executable), "not-a-control"], capture_output=True, timeout=60)
             self.assertNotEqual(rejected.returncode, 0)
             self.assertFalse(rejected.stdout)
