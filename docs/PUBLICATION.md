@@ -137,6 +137,12 @@ import process to validate every binding against its actual protocol, check
 the machine epoch, and review the single coordinated chart change. Keep
 prior reports and original dates available by exact report ID.
 
+The 15 December machine profile starts a new epoch after an OS update
+changed the kernel, C library, headers and installed packages. The CPU,
+compiler, workload and memory tolerance are unchanged. The pin identifies
+the inputs to qualification. It cannot turn an existing run into an
+approved comparison.
+
 The measurements collected on 4 December remain provisional. The first
 fixed-work qualification had excessive memory variation. Its failure
 cannot be waived by renaming the VM, reusing successful observations or

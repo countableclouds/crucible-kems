@@ -1,6 +1,6 @@
 {
   "format": "crucible-reference-cohort-v1",
-  "profile_sha256": "83e84f957d543794354751a8c2fb6f8329669efc0abee0e9e574bd97ef773ab8",
+  "profile_sha256": "9c401dfffc896b8f5c238a6c5a01e0172a047e9e978ec8c70c0a49a5d0c40fcf",
   "routes": [
     {
       "key": "classic-mceliece@rate-research-v2",
