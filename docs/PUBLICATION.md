@@ -97,7 +97,7 @@ python3 -m crucible_schemes.reference_campaign collect \
   --root "$WORK" --profile "$PROFILE" --qualification "$WORK/qualification"
 ```
 
-Version 3 of qualification uses a dependent integer loop and four memory
+Version 4 of qualification uses a dependent integer loop and four memory
 sweeps. Every early and late phase takes seven samples of each, reversing
 the order on alternate rounds. The same checks bracket every scheme.
 Each observation must have the expected work, buffer size and checksum
@@ -106,17 +106,23 @@ allowed per window. For each control in each phase the summed process CPU
 and elapsed durations must agree to within 5%. Use the same executable
 throughout qualification and collection.
 
-For the integer loop and each of the 4, 8 and 64 MiB buffers, at most
-5% drift is allowed between phases, across the three session medians,
-across the six qualification phases and across all 28 phases together.
-The range is divided by the median for each control separately. Keep the
-original 16 MiB sweep in every phase. Its timing spread above 5% appears
-in `diagnostics` for review. All other checks apply to it unchanged.
+For integer work, 4 MiB and 8 MiB, allow up to 5% timing variation.
+For the 64 MiB stress test, allow up to 10%. Apply each limit to the
+early and late medians in a window, the three session medians, the six
+qualification phases and all 28 phases together. In a window, divide the
+difference by the median of all 14 samples. Across windows, divide the
+range of medians by their median. Report variation over 5% at 16 MiB in
+`diagnostics`. The 5% process CPU time check applies at every size.
+
+Use a new qualification and collection. A version 3 campaign can be
+linked as a predecessor, even though its timing policy differs. Its
+observations cannot qualify under version 4.
 Review [the measurements behind this choice](REFERENCE-CONTROLS.md)
 before interpreting a comparison. These checks screen for machine drift.
 They give no error bound on individual KEM timings. Reconstruct and review
-the worker timings independently. Some operations, especially randomized key generation, vary
-substantially even on a stable host. Inspect their raw distributions.
+the worker timings independently. Some operations, especially randomized
+key generation, vary substantially even on a stable host. Inspect their
+raw distributions.
 
 Once the original measurements pass, keep the same boot, CPU and store
 lock for five more rounds. Each round runs one fresh timing worker on
