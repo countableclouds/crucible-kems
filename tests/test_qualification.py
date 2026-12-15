@@ -17,7 +17,7 @@ from crucible_schemes.native_v3 import native
 def sample(control, elapsed=100_000_000):
     return {"control": control, "elapsed_ns": elapsed, "process_cpu_ns": elapsed,
             "checksum": q.EXPECTED_CHECKSUMS[control], "iterations": 1 << (25 if control == "integer-mix" else 27),
-            "working_bytes": {"integer-mix": 0, "memory-4mib": 1 << 22,
+            "working_bytes": {"integer-mix": 0, "memory-4mib": 1 << 22, "memory-8mib": 1 << 23,
                               "memory-sweep": 1 << 24, "memory-64mib": 1 << 26}[control]}
 
 
@@ -116,7 +116,7 @@ class QualificationTests(unittest.TestCase):
                 row.update(process_cpu_ns=ms * 1_000_000, elapsed_ns=ms * 1_000_000)
         self.complete(drift)
         report = q.audit(self.campaign)
-        for name in ("integer-mix", "memory-4mib", "memory-64mib"):
+        for name in ("integer-mix", "memory-4mib", "memory-8mib", "memory-64mib"):
             self.assertIn(name + ":between-phase-spread", report["issues"])
         self.assertEqual(report["diagnostics"], ["memory-sweep:between-phase-spread"])
         self.assertLess(report["comparisons"]["memory-sweep"]["relative_spread"], 0.05)
@@ -232,7 +232,7 @@ class QualificationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "source changed"):
             q.load(self.campaign)
 
-    def test_v1_can_be_linked_as_predecessor_but_cannot_supply_any_v2_observation(self):
+    def test_v1_can_only_document_a_predecessor(self):
         source = q.CONTROL_SOURCE.with_name("reference-controls-v1.c")
         plan = {k: v for k, v in self.plan.items() if k != "sha256"}
         plan.update(format="crucible-reference-qualification-v1", policy=q.V1_LIMITS,
@@ -241,16 +241,30 @@ class QualificationTests(unittest.TestCase):
         r.write(self.campaign / "campaign.json", q.seal(plan))
         with self.assertRaisesRegex(ValueError, "Unsupported qualification"):
             q.audit(self.campaign)
-        replacement = self.root / "v2"
+        replacement = self.root / "v3"
         q.create(replacement, self.profile, self.store, previous=self.campaign, reason="Revise controls")
         updated = q.load(replacement)
         self.assertEqual(updated["previous"]["campaign_sha256"], q.seal(plan)["sha256"])
-        self.assertEqual(updated["format"], "crucible-reference-qualification-v2")
+        self.assertEqual(updated["format"], "crucible-reference-qualification-v3")
         self.assertEqual(q.audit(replacement)["status"], "not-qualified")
         plan["policy"] = q.POLICY
         r.write(self.campaign / "campaign.json", q.seal(plan))
         with self.assertRaisesRegex(ValueError, "Unsupported qualification"):
             q.load(self.campaign, predecessor=True)
+
+    def test_v2_can_only_document_a_predecessor(self):
+        old = q.CONTROL_SOURCE.with_name("reference-controls-v2.c")
+        plan = {k: v for k, v in self.plan.items() if k != "sha256"}
+        plan.update(format="crucible-reference-qualification-v2", policy=q.V2_POLICY,
+                    control_source_sha256=r.sha(old))
+        (self.campaign / "controls.c").write_bytes(old.read_bytes())
+        r.write(self.campaign / "campaign.json", q.seal(plan))
+        with self.assertRaisesRegex(ValueError, "Unsupported qualification"):
+            q.audit(self.campaign)
+        replacement = self.root / "replacement-v3"
+        q.create(replacement, self.profile, self.store, previous=self.campaign, reason="Additional workload")
+        self.assertEqual(q.load(replacement)["previous"]["campaign_sha256"], q.seal(plan)["sha256"])
+        self.assertEqual(q.audit(replacement)["status"], "not-qualified")
 
     def test_explicit_replacement_links_previous_campaign_and_reason(self):
         replacement = self.root / "replacement"
@@ -287,7 +301,7 @@ class QualificationTests(unittest.TestCase):
             q.session(self.campaign, 1)
         record = q.verified(q.read(self.campaign / "sessions/01/session.json"))
         self.assertEqual(record["status"], "complete")
-        self.assertEqual(len(record["samples"]), 56)
+        self.assertEqual(len(record["samples"]), 70)
         self.assertEqual(len(q.audit(self.campaign)["sessions"]), 1)
         with self.assertRaisesRegex(ValueError, "quiet interval"):
             q.session(self.campaign, 2)
@@ -365,8 +379,8 @@ class QualificationInputTests(unittest.TestCase):
                 value ^= value >> 27
                 value = (value * 2685821657736338717) & mask
             self.assertEqual(json.loads(result.stdout)["checksum"], f"{value:016x}")
-            expected = {"memory-4mib": "23a34bba54053b26", "memory-sweep": "bf6e00512b8bda4a",
-                        "memory-64mib": "d63580761ef03479"}
+            expected = {"memory-4mib": "23a34bba54053b26", "memory-8mib": "ef5194e0b53f3586",
+                        "memory-sweep": "bf6e00512b8bda4a", "memory-64mib": "d63580761ef03479"}
             for control in q.CONTROLS:
                 first, second = q.run_control(executable, control), q.run_control(executable, control)
                 self.assertEqual(first["checksum"], second["checksum"])

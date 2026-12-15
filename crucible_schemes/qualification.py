@@ -17,16 +17,17 @@ import time
 from . import catalogue as c, reference as r
 from .native_v3 import native
 
-FORMAT = "crucible-reference-qualification-v2"
-CONTROL_SOURCE = r.ROOT / "instruments/reference-controls-v2.c"
+FORMAT = "crucible-reference-qualification-v3"
+CONTROL_SOURCE = r.ROOT / "instruments/reference-controls-v3.c"
 # Keep the v1 sweep in every session and window. Its variation is reported
 # separately. Missing samples, wrong work and scheduling failures always block.
-WORKING_BYTES = {"integer-mix": 0, "memory-4mib": 1 << 22,
+WORKING_BYTES = {"integer-mix": 0, "memory-4mib": 1 << 22, "memory-8mib": 1 << 23,
                  "memory-sweep": 1 << 24, "memory-64mib": 1 << 26}
 EXPECTED_CHECKSUMS = {"integer-mix": "3cd9ed8e94d25764", "memory-4mib": "23a34bba54053b26",
-                      "memory-sweep": "bf6e00512b8bda4a", "memory-64mib": "d63580761ef03479"}
+                      "memory-8mib": "ef5194e0b53f3586", "memory-sweep": "bf6e00512b8bda4a",
+                      "memory-64mib": "d63580761ef03479"}
 CONTROLS = tuple(WORKING_BYTES)
-SPREAD_CONTROLS = ("integer-mix", "memory-4mib", "memory-64mib")
+SPREAD_CONTROLS = ("integer-mix", "memory-4mib", "memory-8mib", "memory-64mib")
 V1_LIMITS = {
     "sessions": 3, "minimum_session_gap_seconds": 1800, "minimum_boots": 2,
     "samples_per_control_per_phase": 7, "phases": ["early", "late"],
@@ -34,6 +35,11 @@ V1_LIMITS = {
     "maximum_session_median_spread": 0.05, "maximum_within_session_drift": 0.05,
     "maximum_cpu_steal_fraction": 0.01, "maximum_swap_pages": 0,
 }
+V2_POLICY = {**V1_LIMITS,
+             "working_bytes": {k: v for k, v in WORKING_BYTES.items() if k != "memory-8mib"},
+             "checksums": {k: v for k, v in EXPECTED_CHECKSUMS.items() if k != "memory-8mib"},
+             "spread_controls": ["integer-mix", "memory-4mib", "memory-64mib"],
+             "diagnostic_spread": ["memory-sweep"]}
 POLICY = {**V1_LIMITS, "working_bytes": WORKING_BYTES, "checksums": EXPECTED_CHECKSUMS,
           "spread_controls": list(SPREAD_CONTROLS), "diagnostic_spread": ["memory-sweep"]}
 SCOPE = (
@@ -110,12 +116,15 @@ def create(campaign, profile_path, store, *, previous=None, reason=None):
 def load(campaign, *, predecessor=False):
     campaign = Path(campaign)
     plan = verified(read(campaign / "campaign.json"))
-    # A retained v1 receipt can give a new campaign a traceable predecessor.
-    # It cannot fill a v2 session or qualify any new measurements.
-    legacy = predecessor and plan.get("format") == "crucible-reference-qualification-v1"
-    policy = V1_LIMITS if legacy else POLICY
-    program = CONTROL_SOURCE.with_name("reference-controls-v1.c") if legacy else CONTROL_SOURCE
-    if ((not legacy and plan.get("format") != FORMAT) or plan.get("policy") != policy
+    # Earlier rules can document a predecessor. Their receipts cannot
+    # qualify a new run or replace a single observation.
+    versions = {FORMAT: (POLICY, CONTROL_SOURCE)}
+    if predecessor:
+        for version, limits in ((1, V1_LIMITS), (2, V2_POLICY)):
+            versions[f"crucible-reference-qualification-v{version}"] = (
+                limits, CONTROL_SOURCE.with_name(f"reference-controls-v{version}.c"))
+    policy, program = versions.get(plan.get("format"), (None, None))
+    if (policy is None or c.digest(plan.get("policy")) != c.digest(policy)
             or plan.get("scope") != SCOPE or plan.get("control_source_sha256") != r.sha(program)):
         raise ValueError("Unsupported qualification policy or control source")
     profile = verified(plan["profile"])
@@ -290,7 +299,13 @@ def assess_window(record, number, seen_checksums):
         if drift > POLICY["maximum_within_session_drift"]:
             target = issues if control in SPREAD_CONTROLS else diagnostics
             target.append(f"session-{number}:{control}:phase-drift")
-    before, after = record["before"], record["after"]
+    steal, deltas, scheduling_issues = scheduling(record["before"], record["after"], f"session-{number}")
+    return summaries, steal, deltas, issues + scheduling_issues, diagnostics
+
+
+def scheduling(before, after, label):
+    """Check an uninterrupted interval on the selected CPU."""
+    issues = []
     for point in (before, after):
         if (not isinstance(point["boot_sha256"], str) or
                 not re.fullmatch("[0-9a-f]{64}", point["boot_sha256"]) or
@@ -309,10 +324,10 @@ def assess_window(record, number, seen_checksums):
         raise ValueError("Invalid CPU scheduling interval")
     steal = deltas["cpu_steal_ticks"] / deltas["cpu_ticks"]
     if steal > POLICY["maximum_cpu_steal_fraction"]:
-        issues.append(f"session-{number}:cpu-steal")
+        issues.append(f"{label}:cpu-steal")
     if deltas["swap_in_pages"] + deltas["swap_out_pages"] > POLICY["maximum_swap_pages"]:
-        issues.append(f"session-{number}:paging")
-    return summaries, steal, deltas, issues, diagnostics
+        issues.append(f"{label}:paging")
+    return steal, deltas, issues
 
 
 def audit(campaign):
