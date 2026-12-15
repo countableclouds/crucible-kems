@@ -19,7 +19,8 @@ def sample_window(key, index=1, elapsed=100_000_000):
     return {"key": key, "status": "complete", "started_utc": f"2024-01-01T0{index}:00:00Z",
             "finished_utc": f"2024-01-01T0{index}:15:00Z", "before": before, "after": after,
             "samples": [{"phase": phase, "index": i, **qualification.sample(name, elapsed)}
-                        for phase in q.POLICY["phases"] for i in range(7) for name in q.CONTROLS]}
+                        for phase in q.POLICY["phases"] for i in range(7)
+                        for name in (q.CONTROLS if i % 2 == 0 else q.CONTROLS[::-1])]}
 
 
 class CohortTests(unittest.TestCase):
@@ -75,18 +76,35 @@ class CohortTests(unittest.TestCase):
 
     def test_tight_individual_windows_cannot_conceal_across_scheme_drift(self):
         result = self.check(sample_window("a", 1, 97_000_000), sample_window("b", 2, 103_000_000))
-        self.assertIn("memory-sweep:between-route-spread", result["issues"])
+        for name in ("integer-mix", "memory-4mib", "memory-64mib"):
+            self.assertIn(name + ":between-route-spread", result["issues"])
+        self.assertEqual(result["diagnostics"], ["memory-sweep:between-route-spread"])
         self.assertEqual(result["status"], "unstable")
 
     def test_paging_steal_and_local_drift_are_independent_gates(self):
         second = sample_window("b", 2)
         second["after"].update(cpu_steal_ticks=11, swap_in_pages=1)
         for row in second["samples"]:
-            if row["phase"] == "late" and row["control"] == "memory-sweep":
+            if row["phase"] == "late" and row["control"] == "memory-64mib":
                 row["elapsed_ns"] *= 2
+                row["process_cpu_ns"] *= 2
         issues = self.check(sample_window("a"), second)["issues"]
-        for reason in ["cpu-steal", "paging", "memory-sweep:phase-drift"]:
+        for reason in ["cpu-steal", "paging", "memory-64mib:phase-drift"]:
             self.assertIn("session-2:" + reason, issues)
+
+    def test_only_16_mib_drift_is_diagnostic_across_windows(self):
+        for name in ("integer-mix", "memory-4mib", "memory-sweep", "memory-64mib"):
+            second = sample_window("b", 2)
+            for row in second["samples"]:
+                if row["control"] == name and row["phase"] == "late":
+                    row.update(elapsed_ns=110_000_000, process_cpu_ns=110_000_000)
+            result = self.check(sample_window("a"), second)
+            diagnostic = name == "memory-sweep"
+            self.assertEqual(result["status"], "stable" if diagnostic else "unstable")
+            self.assertEqual(result["relative_spread"][name], 0.1)
+            observed = {name + ":between-route-spread", "session-2:" + name + ":phase-drift"}
+            self.assertEqual(set(result["issues"]), set() if diagnostic else observed)
+            self.assertEqual(set(result["diagnostics"]), observed if diagnostic else set())
 
     def test_receipt_must_be_fresh_and_within_window(self):
         window = sample_window("a")
@@ -107,15 +125,17 @@ class CampaignIntegration(unittest.TestCase):
     write_record = qualification.QualificationTests.write_record
 
     def setUp(self):
-        # A two-byte memcpy alone often takes zero ticks on a Mac. Give all
-        # three fixture calls enough deterministic work to resolve a median.
-        busy = """
+        # The fixture tests receipt replay on unpinned development machines.
+        # Its two-byte copy can take zero ticks. A busy loop varies severalfold
+        # across local CPU cores. Use a short POSIX delay in this fixture only.
+        delay = """#define _POSIX_C_SOURCE 200809L
+#include <time.h>
 static void test_work(void) {
-    volatile unsigned int x = 7;
-    for (unsigned int i = 0; i < 25000; ++i) x = x * 31u + i;
+    const struct timespec pause = {0, 250000};
+    (void)nanosleep(&pause, NULL);
 }
 """
-        code = native_fixture.FIXTURE.replace('int ce_open(', busy + 'int ce_open(')
+        code = delay + native_fixture.FIXTURE
         for function in ("ce_keygen", "ce_encapsulate", "ce_decapsulate"):
             start = code.index("{", code.index("int " + function)) + 1
             code = code[:start] + " test_work();" + code[start:]

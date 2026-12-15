@@ -17,16 +17,25 @@ import time
 from . import catalogue as c, reference as r
 from .native_v3 import native
 
-FORMAT = "crucible-reference-qualification-v1"
-CONTROL_SOURCE = r.ROOT / "instruments/reference-controls-v1.c"
-CONTROLS = ("integer-mix", "memory-sweep")
-POLICY = {
+FORMAT = "crucible-reference-qualification-v2"
+CONTROL_SOURCE = r.ROOT / "instruments/reference-controls-v2.c"
+# Keep the v1 sweep in every session and window. Its variation is reported
+# separately. Missing samples, wrong work and scheduling failures always block.
+WORKING_BYTES = {"integer-mix": 0, "memory-4mib": 1 << 22,
+                 "memory-sweep": 1 << 24, "memory-64mib": 1 << 26}
+EXPECTED_CHECKSUMS = {"integer-mix": "3cd9ed8e94d25764", "memory-4mib": "23a34bba54053b26",
+                      "memory-sweep": "bf6e00512b8bda4a", "memory-64mib": "d63580761ef03479"}
+CONTROLS = tuple(WORKING_BYTES)
+SPREAD_CONTROLS = ("integer-mix", "memory-4mib", "memory-64mib")
+V1_LIMITS = {
     "sessions": 3, "minimum_session_gap_seconds": 1800, "minimum_boots": 2,
     "samples_per_control_per_phase": 7, "phases": ["early", "late"],
     "minimum_sample_ns": 50_000_000, "maximum_sample_ns": 60_000_000_000,
     "maximum_session_median_spread": 0.05, "maximum_within_session_drift": 0.05,
     "maximum_cpu_steal_fraction": 0.01, "maximum_swap_pages": 0,
 }
+POLICY = {**V1_LIMITS, "working_bytes": WORKING_BYTES, "checksums": EXPECTED_CHECKSUMS,
+          "spread_controls": list(SPREAD_CONTROLS), "diagnostic_spread": ["memory-sweep"]}
 SCOPE = (
     "Fixed-work repeatability controls only; not KEM performance, hardware "
     "attestation, a significance test, intrinsic RAM, or application feasibility."
@@ -79,7 +88,7 @@ def create(campaign, profile_path, store, *, previous=None, reason=None):
     if previous:
         if not isinstance(reason, str) or not reason.strip() or len(reason) > 1000:
             raise ValueError("A replacement campaign needs a brief explicit reason")
-        old = load(previous)
+        old = load(previous, predecessor=True)
         predecessor = {"campaign_sha256": old["sha256"], "reason": reason}
     with r.serial(store), r.pinned(profile["cpu"]):
         observations = r.check(profile)
@@ -98,11 +107,17 @@ def create(campaign, profile_path, store, *, previous=None, reason=None):
             "status": "awaiting-sessions", "scope": SCOPE}
 
 
-def load(campaign):
+def load(campaign, *, predecessor=False):
     campaign = Path(campaign)
     plan = verified(read(campaign / "campaign.json"))
-    if plan.get("format") != FORMAT or plan.get("policy") != POLICY or plan.get("scope") != SCOPE:
-        raise ValueError("Unsupported qualification policy")
+    # A retained v1 receipt can give a new campaign a traceable predecessor.
+    # It cannot fill a v2 session or qualify any new measurements.
+    legacy = predecessor and plan.get("format") == "crucible-reference-qualification-v1"
+    policy = V1_LIMITS if legacy else POLICY
+    program = CONTROL_SOURCE.with_name("reference-controls-v1.c") if legacy else CONTROL_SOURCE
+    if ((not legacy and plan.get("format") != FORMAT) or plan.get("policy") != policy
+            or plan.get("scope") != SCOPE or plan.get("control_source_sha256") != r.sha(program)):
+        raise ValueError("Unsupported qualification policy or control source")
     profile = verified(plan["profile"])
     if profile.get("format") != r.PROFILE:
         raise ValueError("Unsupported reference profile")
@@ -140,6 +155,11 @@ def counters(cpu, proc=Path("/proc")):
         "load_average": list(os.getloadavg()), "frequency_observations": frequency}
 
 
+def control_order(index):
+    """Reverse every other round so one workload does not always go first."""
+    return CONTROLS if index % 2 == 0 else tuple(reversed(CONTROLS))
+
+
 def validate_sample(sample, control):
     if not isinstance(sample, dict) or set(sample) != {
             "control", "elapsed_ns", "process_cpu_ns", "checksum", "iterations", "working_bytes"}:
@@ -151,7 +171,9 @@ def validate_sample(sample, control):
             raise ValueError("Invalid fixed-work duration")
     if not isinstance(sample["checksum"], str) or not re.fullmatch("[0-9a-f]{16}", sample["checksum"]):
         raise ValueError("Invalid fixed-work checksum")
-    expected = (1 << 25, 0) if control == "integer-mix" else (1 << 27, 1 << 24)
+    if sample["checksum"] != EXPECTED_CHECKSUMS[control]:
+        raise ValueError("Deterministic fixed-work output changed")
+    expected = (1 << (25 if control == "integer-mix" else 27), WORKING_BYTES[control])
     if (sample["iterations"], sample["working_bytes"]) != expected or any(
             type(sample[key]) is not int for key in ("iterations", "working_bytes")):
         raise ValueError("Fixed-work operation count changed")
@@ -208,9 +230,7 @@ def session(campaign, number):
             state["before"] = counters(plan["profile"]["cpu"])
             for phase in POLICY["phases"]:
                 for index in range(POLICY["samples_per_control_per_phase"]):
-                    # Alternate order instead of always favoring a warm control.
-                    order = CONTROLS if index % 2 == 0 else tuple(reversed(CONTROLS))
-                    for control in order:
+                    for control in control_order(index):
                         sample = run_control(executable, control)
                         state["samples"].append({"phase": phase, "index": index, **sample})
                         r.write(directory / "session.json", seal(state))
@@ -231,10 +251,10 @@ def session(campaign, number):
 
 def assess_window(record, number, seen_checksums):
     """Recompute fixed-work and scheduling checks for a single measured interval."""
-    issues = []
-    expected = {(phase, index, control) for phase in POLICY["phases"]
-                for index in range(POLICY["samples_per_control_per_phase"]) for control in CONTROLS}
-    seen, summaries = set(), {}
+    issues, diagnostics = [], []
+    schedule = [(phase, index, control) for phase in POLICY["phases"]
+                for index in range(POLICY["samples_per_control_per_phase"]) for control in control_order(index)]
+    expected, seen, summaries = set(schedule), set(), {}
     for sample in record["samples"]:
         key = (sample["phase"], sample["index"], sample["control"])
         if key not in expected or key in seen or type(sample["index"]) is not int:
@@ -248,6 +268,8 @@ def assess_window(record, number, seen_checksums):
             issues.append(f"session-{number}:{sample['control']}:control-too-short")
     if seen != expected:
         raise ValueError("Incomplete fixed-work sample schedule")
+    if [(s["phase"], s["index"], s["control"]) for s in record["samples"]] != schedule:
+        raise ValueError("Incorrect fixed-work sample order")
     for control in CONTROLS:
         values = [s["elapsed_ns"] for s in record["samples"] if s["control"] == control]
         phases = {p: statistics.median([s["elapsed_ns"] for s in record["samples"]
@@ -266,7 +288,8 @@ def assess_window(record, number, seen_checksums):
             "max_ns": max(values), "samples": len(values), "phase_medians_ns": phases,
             "process_cpu_shares": process_shares, "within_session_drift": drift}
         if drift > POLICY["maximum_within_session_drift"]:
-            issues.append(f"session-{number}:{control}:phase-drift")
+            target = issues if control in SPREAD_CONTROLS else diagnostics
+            target.append(f"session-{number}:{control}:phase-drift")
     before, after = record["before"], record["after"]
     for point in (before, after):
         if (not isinstance(point["boot_sha256"], str) or
@@ -289,14 +312,14 @@ def assess_window(record, number, seen_checksums):
         issues.append(f"session-{number}:cpu-steal")
     if deltas["swap_in_pages"] + deltas["swap_out_pages"] > POLICY["maximum_swap_pages"]:
         issues.append(f"session-{number}:paging")
-    return summaries, steal, deltas, issues
+    return summaries, steal, deltas, issues, diagnostics
 
 
 def audit(campaign):
     """Read every planned slot, preserving failed attempts and raw observations."""
     campaign = Path(campaign)
     plan = load(campaign)
-    issues, sessions, seen_checksums = [], [], {}
+    issues, diagnostics, sessions, seen_checksums = [], [], [], {}
     allowed = {f"{i:02d}" for i in range(1, POLICY["sessions"] + 1)}
     if any(path.name not in allowed for path in (campaign / "sessions").iterdir()):
         raise ValueError("Unexpected qualification session; do not select a successful subset")
@@ -318,8 +341,9 @@ def audit(campaign):
             raise ValueError("Session clock moved backwards")
         if directory.is_symlink() or r.sha(directory / "control") != record["build"]["executable_sha256"]:
             raise ValueError("Retained control executable identity mismatch")
-        summaries, steal, deltas, window_issues = assess_window(record, number, seen_checksums)
+        summaries, steal, deltas, window_issues, observed = assess_window(record, number, seen_checksums)
         issues.extend(window_issues)
+        diagnostics.extend(observed)
         sessions.append({"number": number, "started_utc": record["started_utc"],
             "finished_utc": record["finished_utc"], "boot_sha256": record["before"]["boot_sha256"],
             "controls": summaries, "cpu_steal_fraction": steal, "counter_deltas": deltas,
@@ -342,14 +366,16 @@ def audit(campaign):
             phase_spread = (max(phase_medians) - min(phase_medians)) / statistics.median(phase_medians)
             comparisons[control] = {"session_medians_ns": medians, "relative_spread": spread,
                                     "phase_medians_ns": phase_medians, "phase_relative_spread": phase_spread}
+            target = issues if control in SPREAD_CONTROLS else diagnostics
             if phase_spread > POLICY["maximum_session_median_spread"]:
-                issues.append(control + ":between-phase-spread")
+                target.append(control + ":between-phase-spread")
             if spread > POLICY["maximum_session_median_spread"]:
-                issues.append(control + ":between-session-spread")
+                target.append(control + ":between-session-spread")
     return {"format": FORMAT + "-assessment", "campaign_sha256": plan["sha256"],
         "profile_sha256": plan["profile"]["sha256"], "policy": POLICY,
         "status": "controls-repeatable" if not issues else "not-qualified",
-        "issues": sorted(set(issues)), "sessions": sessions, "comparisons": comparisons,
+        "issues": sorted(set(issues)), "diagnostics": sorted(set(diagnostics)),
+        "sessions": sessions, "comparisons": comparisons,
         "official_reference_ready": False, "scope": SCOPE,
         "remaining_gates": ["reviewed native conformance", "representative KEM and build capacity pilot",
             "matched published-implementation anchors", "evidence backup/restore",

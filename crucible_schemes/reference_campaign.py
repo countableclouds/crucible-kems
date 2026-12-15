@@ -17,7 +17,7 @@ import zipfile
 from . import catalogue as c, implementations, publication, qualification as q, reference as r
 from . import reference_capabilities as caps, reference_cohort as cohort, workflow
 
-FORMAT = "crucible-reference-campaign-v1"
+FORMAT = "crucible-reference-campaign-v2"
 
 
 def _check_source(commit):
@@ -99,8 +99,7 @@ def prepare(root, profile, commit):
 
 def _phase(control, name, record, path):
     for index in range(q.POLICY["samples_per_control_per_phase"]):
-        order = q.CONTROLS if index % 2 == 0 else tuple(reversed(q.CONTROLS))
-        for kind in order:
+        for kind in q.control_order(index):
             sample = q.run_control(control, kind)
             record["samples"].append({"phase": name, "index": index, **sample})
             r.write(path, q.seal(record))

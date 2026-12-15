@@ -97,18 +97,25 @@ python3 -m crucible_schemes.reference_campaign collect \
   --root "$WORK" --profile "$PROFILE" --qualification "$WORK/qualification"
 ```
 
-Qualification uses a fixed dependent integer loop and a 16 MiB memory
-sweep. Each phase takes seven samples of each control. The same checks
-bracket every scheme. Each sample must last at least 50 ms, with no paging,
-at most 1% observed CPU steal per window and at most 5% phase-median drift.
-For each phase the summed process CPU and elapsed durations must agree to
-within 5%. The same fixed-work executable must be used across qualification
-and collection. The six qualification phase medians and all before/after
-medians together must fit
-within a 5% range relative to their median for each control. These checks
-screen for machine drift. They do not guarantee a 5% error bound on KEM
-timings. The worker-level timing review also runs on the reconstructed
-receipts. Some operations, especially randomized key generation, vary
+Version 2 of qualification uses a dependent integer loop and three memory
+sweeps. Every early and late phase takes seven samples of each, reversing
+the order on alternate rounds. The same checks bracket every scheme.
+Each observation must have the expected work, buffer size and checksum
+and last at least 50 ms. No paging and at most 1% observed CPU steal are
+allowed per window. For each control in each phase the summed process CPU
+and elapsed durations must agree to within 5%. Use the same executable
+throughout qualification and collection.
+
+For the integer loop and **each** of the 4 MiB and 64 MiB buffers, at most
+5% drift is allowed between phases, across the three session medians,
+across the six qualification phases and across all 28 phases together.
+The range is divided by the median for each control separately. Keep the
+original 16 MiB sweep in every phase. Its timing spread above 5% appears
+in `diagnostics` for review. All other checks apply to it unchanged.
+Review [the measurements behind this choice](REFERENCE-CONTROLS.md)
+before interpreting a comparison. These checks screen for machine drift.
+They give no error bound on individual KEM timings. Reconstruct and review
+the worker timings independently. Some operations, especially randomized key generation, vary
 substantially even on a stable host. Inspect their raw distributions.
 
 An interrupted or failed comparison is retained for diagnosis. No failed

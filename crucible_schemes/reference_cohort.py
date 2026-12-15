@@ -99,7 +99,7 @@ def stability(windows, routes, qualification, checksums):
     observations = {name: [] for name in q.CONTROLS}
     previous_end = q.timestamp(qualification["sessions"][-1]["finished_utc"])
     boot, previous_tick = None, -1
-    summaries, issues = [], []
+    summaries, issues, diagnostics = [], [], []
     for number, row in enumerate(windows, 1):
         q.verified(row)
         before, after = row["before"], row["after"]
@@ -110,10 +110,11 @@ def stability(windows, routes, qualification, checksums):
         boot = boot or before["boot_sha256"]
         if boot != before["boot_sha256"]:
             raise ValueError("Machine rebooted during comparison")
-        controls, steal, deltas, alerts = q.assess_window(row, number, checksums)
+        controls, steal, deltas, alerts, observed = q.assess_window(row, number, checksums)
         for name in q.CONTROLS:
             observations[name].extend(controls[name]["phase_medians_ns"].values())
         issues.extend(alerts)
+        diagnostics.extend(observed)
         summaries.append({"key": row["key"], "controls": controls, "cpu_steal_fraction": steal,
                           "counter_deltas": deltas, "window_sha256": row["sha256"]})
         previous_end, previous_tick = end, after["monotonic_ns"]
@@ -124,6 +125,7 @@ def stability(windows, routes, qualification, checksums):
         change = (max(values) - min(values)) / statistics.median(values)
         differences[name] = change
         if change > q.POLICY["maximum_session_median_spread"]:
-            issues.append(name + ":between-route-spread")
+            target = issues if name in q.SPREAD_CONTROLS else diagnostics
+            target.append(name + ":between-route-spread")
     return {"status": "unstable" if issues else "stable", "issues": issues,
-            "relative_spread": differences, "windows": summaries}
+            "diagnostics": sorted(set(diagnostics)), "relative_spread": differences, "windows": summaries}
