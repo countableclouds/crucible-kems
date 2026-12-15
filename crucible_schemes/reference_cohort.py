@@ -119,7 +119,7 @@ def stability(windows, routes, qualification, checksums):
         previous_end, previous_tick = end, after["monotonic_ns"]
     differences = {}
     for name, medians in observations.items():
-        baseline = qualification["comparisons"][name]["session_medians_ns"]
+        baseline = qualification["comparisons"][name]["phase_medians_ns"]
         values = [*baseline, *medians]
         change = (max(values) - min(values)) / statistics.median(values)
         differences[name] = change

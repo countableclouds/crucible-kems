@@ -9,6 +9,7 @@ import json
 import re
 from pathlib import Path
 import shutil
+import subprocess
 import tempfile
 from types import SimpleNamespace
 import zipfile
@@ -17,6 +18,19 @@ from . import catalogue as c, implementations, publication, qualification as q, 
 from . import reference_capabilities as caps, reference_cohort as cohort, workflow
 
 FORMAT = "crucible-reference-campaign-v1"
+
+
+def _check_source(commit):
+    if not isinstance(commit, str) or not re.fullmatch("[0-9a-f]{40}", commit):
+        raise ValueError("Specify the exact reviewed source commit")
+    # The isolated worker may run an exported source archive. A reader
+    # checkout must match both the declared commit and measured source hashes.
+    if (c.ROOT / ".git").exists():
+        def git(*args):
+            return subprocess.check_output(["git", "-C", str(c.ROOT), *args],
+                                           text=True, timeout=30).strip()
+        if git("rev-parse", "HEAD") != commit or git("status", "--porcelain"):
+            raise ValueError("Use a clean checkout of the reviewed commit")
 
 
 def _pin(path, plan):
@@ -54,8 +68,7 @@ def build_plan(root, profile, commit):
 def prepare(root, profile, commit):
     """Build before the timed window. Reuse only this run's identical local libraries."""
     from scripts import evaluate_on_ci
-    if not isinstance(commit, str) or not re.fullmatch("[0-9a-f]{40}", commit):
-        raise ValueError("Specify the exact reviewed source commit")
+    _check_source(commit)
     root = r.durable(root)
     plan, routes = cohort.plan()
     declared = _pin(profile, plan)
@@ -146,6 +159,7 @@ def collect(root, profile, qualification):
     with r.serial(root), r.pinned(declared["cpu"]):
         prepared = q.verified(q.read(root / "preparation.json"))
         commit = prepared["source_commit"]
+        _check_source(commit)
         if prepared["plan"] != plan or prepared != build_plan(root, profile, commit):
             raise ValueError("Prepared plan differs; keep old attempts and start a separate workspace")
         if evidence.exists():
@@ -161,6 +175,9 @@ def collect(root, profile, qualification):
         r.write(evidence / "assessment.json", assessment)
         with tempfile.TemporaryDirectory(dir=root) as tmp:
             program, build = q.compile_control(qualification, Path(tmp))
+            if build["executable_sha256"] != assessment["sessions"][0]["control_sha256"]:
+                raise ValueError("Collection control differs from qualification")
+            shutil.copyfile(program, evidence / "control")
             r.write(evidence / "control.json", build)
             for key, binding in routes.items():
                 _one(root, evidence, key, binding, declared, program, prepared)
@@ -193,10 +210,10 @@ def _archive(source, out):
 def audit(evidence, commit, output=None):
     """Repeat raw receipt validation and graph generation without a native worker."""
     evidence = Path(evidence)
+    _check_source(commit)
     plan, routes = cohort.plan()
     preparation = q.verified(q.read(evidence / "preparation.json"))
-    if (not isinstance(commit, str) or not re.fullmatch("[0-9a-f]{40}", commit)
-            or preparation["source_commit"] != commit):
+    if preparation["source_commit"] != commit:
         raise ValueError("Reader commit differs from the declared source")
     if (preparation["format"] != FORMAT + "-preparation" or preparation["plan"] != plan
             or set(preparation["builds"]) != set(routes)):
@@ -209,7 +226,9 @@ def audit(evidence, commit, output=None):
     checksums = {row["control"]: row["checksum"] for row in sample_receipt["samples"]}
     windows = [q.verified(q.read(evidence / key / "window.json")) for key in routes]
     digest = q.read(evidence / "control.json")["executable_sha256"]
-    if not implementations.SHA.fullmatch(digest) or any(x["control_sha256"] != digest for x in windows):
+    if (not implementations.SHA.fullmatch(digest) or r.sha(evidence / "control") != digest
+            or digest != assessment["sessions"][0]["control_sha256"]
+            or any(x["control_sha256"] != digest for x in windows)):
         raise ValueError("Different fixed-work programs in the comparison")
     quality = cohort.stability(windows, routes, assessment, checksums)
     if quality["issues"]:

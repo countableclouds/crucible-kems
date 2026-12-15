@@ -2,8 +2,8 @@
 
 A local `evaluate` run produces an audited `resources.json`, a portable dashboard
 and a manifest identifying the retained bytes. Follow [WORKFLOW.md](WORKFLOW.md)
-to create one on your own machine. Hosted integration uses the separately guarded
-[publication workflow](PUBLICATION.md).
+to create one on your own machine. Website comparisons require
+a [reviewed reference VM campaign](PUBLICATION.md).
 
 The self-contained dashboard includes configuration and implementation selectors,
 communication, operation time and distinct memory measurements. It makes no

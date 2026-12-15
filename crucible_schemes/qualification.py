@@ -252,11 +252,19 @@ def assess_window(record, number, seen_checksums):
         values = [s["elapsed_ns"] for s in record["samples"] if s["control"] == control]
         phases = {p: statistics.median([s["elapsed_ns"] for s in record["samples"]
                   if s["control"] == control and s["phase"] == p]) for p in POLICY["phases"]}
+        process_shares = {}
+        for phase in POLICY["phases"]:
+            chunk = [s for s in record["samples"] if s["control"] == control and s["phase"] == phase]
+            cpu = sum(s["process_cpu_ns"] for s in chunk)
+            wall = sum(s["elapsed_ns"] for s in chunk)
+            process_shares[phase] = cpu / wall
+            if abs(cpu - wall) / wall > POLICY["maximum_within_session_drift"]:
+                issues.append(f"session-{number}:{control}:{phase}:process-wall-mismatch")
         median = statistics.median(values)
         drift = abs(phases["early"] - phases["late"]) / median
         summaries[control] = {"median_ns": median, "min_ns": min(values),
             "max_ns": max(values), "samples": len(values), "phase_medians_ns": phases,
-            "within_session_drift": drift}
+            "process_cpu_shares": process_shares, "within_session_drift": drift}
         if drift > POLICY["maximum_within_session_drift"]:
             issues.append(f"session-{number}:{control}:phase-drift")
     before, after = record["before"], record["after"]
@@ -315,9 +323,12 @@ def audit(campaign):
         sessions.append({"number": number, "started_utc": record["started_utc"],
             "finished_utc": record["finished_utc"], "boot_sha256": record["before"]["boot_sha256"],
             "controls": summaries, "cpu_steal_fraction": steal, "counter_deltas": deltas,
+            "control_sha256": record["build"]["executable_sha256"],
             "receipt_sha256": record["sha256"]})
     comparisons = {}
     if len(sessions) == POLICY["sessions"]:
+        if len({s["control_sha256"] for s in sessions}) != 1:
+            issues.append("control-program-changed")
         if len({s["boot_sha256"] for s in sessions}) < POLICY["minimum_boots"]:
             issues.append("reboot-not-observed")
         for left, right in zip(sessions, sessions[1:]):
@@ -326,7 +337,13 @@ def audit(campaign):
         for control in CONTROLS:
             medians = [s["controls"][control]["median_ns"] for s in sessions]
             spread = (max(medians) - min(medians)) / statistics.median(medians)
-            comparisons[control] = {"session_medians_ns": medians, "relative_spread": spread}
+            phase_medians = [value for session in sessions
+                             for value in session["controls"][control]["phase_medians_ns"].values()]
+            phase_spread = (max(phase_medians) - min(phase_medians)) / statistics.median(phase_medians)
+            comparisons[control] = {"session_medians_ns": medians, "relative_spread": spread,
+                                    "phase_medians_ns": phase_medians, "phase_relative_spread": phase_spread}
+            if phase_spread > POLICY["maximum_session_median_spread"]:
+                issues.append(control + ":between-phase-spread")
             if spread > POLICY["maximum_session_median_spread"]:
                 issues.append(control + ":between-session-spread")
     return {"format": FORMAT + "-assessment", "campaign_sha256": plan["sha256"],

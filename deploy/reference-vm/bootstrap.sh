@@ -51,4 +51,4 @@ uname -srmo > "$evidence_root/bootstrap/kernel.txt"
 sha256sum "$0" > "$evidence_root/bootstrap/bootstrap-script.sha256"
 date -u +%Y-%m-%dT%H:%M:%SZ > "$evidence_root/bootstrap/created-utc.txt"
 echo 'Setup complete. Apply security updates and reboot before freezing a profile.'
-echo 'Install the exact reviewed source read-only; follow docs/REFERENCE-VM.md.'
+echo 'Install the exact reviewed source read-only; follow docs/PUBLICATION.md and docs/REFERENCE-WORKER.md.'

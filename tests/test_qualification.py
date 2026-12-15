@@ -97,6 +97,34 @@ class QualificationTests(unittest.TestCase):
         self.assertIn("session-1:integer-mix:phase-drift", report["issues"])
         self.assertEqual(report["comparisons"]["integer-mix"]["relative_spread"], 0)
 
+    def test_control_binary_must_match_across_all_qualified_boots(self):
+        def replace(record):
+            if record["number"] == 2:
+                program = self.campaign / "sessions/02/control"
+                program.write_bytes(b"different output, same timings")
+                record["build"]["executable_sha256"] = r.sha(program)
+        self.complete(replace)
+        self.assertIn("control-program-changed", q.audit(self.campaign)["issues"])
+
+    def test_phase_spread_is_checked_even_if_session_medians_are_stable(self):
+        def drift(record):
+            for row in record["samples"]:
+                ms = (96 if row["phase"] == "early" else 100) if record["number"] == 1 else (
+                    100 if row["phase"] == "early" else 104)
+                row.update(process_cpu_ns=ms * 1_000_000, elapsed_ns=ms * 1_000_000)
+        self.complete(drift)
+        report = q.audit(self.campaign)
+        self.assertIn("memory-sweep:between-phase-spread", report["issues"])
+        self.assertLess(report["comparisons"]["memory-sweep"]["relative_spread"], 0.05)
+
+    def test_process_share_threshold_includes_exact_boundary(self):
+        self.complete(lambda record: [s.update(process_cpu_ns=95_000_000) for s in record["samples"]])
+        self.assertEqual(q.audit(self.campaign)["issues"], [])
+
+    def test_descheduling_does_not_pass_with_stable_medians(self):
+        self.complete(lambda record: [s.update(process_cpu_ns=50_000_000) for s in record["samples"]])
+        self.assertIn("session-1:integer-mix:early:process-wall-mismatch", q.audit(self.campaign)["issues"])
+
     def test_steal_and_paging_fail_even_with_perfect_timings(self):
         self.complete(lambda record: record["after"].update(cpu_steal_ticks=20, swap_out_pages=1))
         self.assertIn("session-1:cpu-steal", q.audit(self.campaign)["issues"])

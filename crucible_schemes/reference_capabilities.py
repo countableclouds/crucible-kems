@@ -7,7 +7,8 @@ reviewed configuration, never infer approval from an uploaded machine label.
 """
 from pathlib import Path
 
-from . import catalogue as c, implementations, reference_reports, workflow
+from . import catalogue as c, implementations, qualification, reference_reports, workflow
+from .evidence import json_from
 
 FORMAT = 'crucible-reference-timing-rss-v1'
 OPERATIONS = ('keygen', 'encapsulate', 'decapsulate')
@@ -47,6 +48,25 @@ def bind(binding, measurement):
     if 'measurement' in binding and binding['measurement'] != measurement:
         raise ValueError('Binding already names a different reference measurement')
     return {**binding, 'measurement': measurement}
+
+
+def check_self_test(native, binding, configuration):
+    # Native diagnostics retain all outcomes. Only a successful worker with
+    # CE_OK, or CE_UNSUPPORTED for an optional hook, can enter a comparison.
+    checks = native.get('adapter_checks')
+    if type(checks) is not list or len(checks) != 1 or type(checks[0]) is not dict:
+        raise ValueError('Expected one adapter self-test per reference configuration')
+    check = checks[0]
+    result, outcome = check.get('result'), check.get('outcome')
+    required = (binding['scheme'] == 'qfesta-kem' or
+                (binding['scheme'], binding['release']) == ('dhkem-x25519', '1'))
+    if (check.get('configuration') != configuration or check.get('trust') != 'adapter-reported'
+            or type(outcome) is not dict or outcome.get('status') != 'complete'
+            or type(outcome.get('exit_code')) is not int or outcome['exit_code'] != 0
+            or type(result) is not dict or result.get('event') != 'adapter-check'
+            or type(result.get('status')) is not int
+            or result['status'] not in ((0,) if required else (0, 3))):
+        raise ValueError('Failed, missing or mismatched adapter self-test')
 
 
 def check_audited_batch(root, binding, measurement):
@@ -103,6 +123,17 @@ def check_audited_batch(root, binding, measurement):
                     or rss['complete'] is not True or rss['values']['n'] != 5):
                 raise ValueError('Required reference timing or process RSS is incomplete')
         attempt = entry['history'][-1]
+        directory = root / entry['bundle'] / 'runs' / entry['configuration']
+        path = directory / 'receipt.json'
+        if not path.exists():
+            path = directory / 'receipt.json.gz'
+        native = json_from(path)
+        check_self_test(native, binding, entry['configuration'])
+        stamps = [qualification.timestamp(when) for when in (
+            attempt['started_utc'], outcomes['started_utc'], native['started_at'],
+            native['finished_at'], outcomes['finished_utc'], attempt['finished_utc'])]
+        if stamps != sorted(stamps):
+            raise ValueError('Native receipt is outside its original measurement interval')
         collected.append({'configuration': entry['configuration'], 'request_sha256': entry['request_sha256'],
                           'selected_attempt': entry['selected_attempt'], 'reused': entry['reused'],
                           'started_utc': attempt['started_utc'], 'finished_utc': attempt['finished_utc']})

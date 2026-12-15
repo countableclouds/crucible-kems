@@ -25,7 +25,7 @@ def sample_window(key, index=1, elapsed=100_000_000):
 class CohortTests(unittest.TestCase):
     def setUp(self):
         self.assessment = {"sessions": [{"finished_utc": "2023-12-31T00:00:00Z"}],
-                           "comparisons": {key: {"session_medians_ns": [100_000_000] * 3} for key in q.CONTROLS}}
+                           "comparisons": {key: {"phase_medians_ns": [100_000_000] * 6} for key in q.CONTROLS}}
 
     def check(self, first, second):
         return cohort.stability([q.seal(first), q.seal(second)], ["a", "b"], self.assessment, {})
@@ -48,6 +48,13 @@ class CohortTests(unittest.TestCase):
             cohort.checked_routes(plan["policy"], changed)
         with self.assertRaisesRegex(ValueError, "Missing"):
             cohort.checked_routes(plan["policy"], {})
+
+    def test_local_native_recipe_inputs_participate_in_the_measurement_digest(self):
+        paths = {r["path"] for r in ref.producer_inputs()}
+        self.assertTrue({"upstream/mceliece-rate/gf.c", "upstream/mceliece-rate/benes.c",
+                         "upstream/mceliece-rate/research_kem.c", "upstream/mceliece-rate/research_kem.h",
+                         "implementations/sntrup_research_core.c", "implementations/sntrup_research_core.h"
+                         }.issubset(paths))
 
     def test_stable_controls_cover_the_same_boot_and_complete_order(self):
         self.assertEqual(self.check(sample_window("a"), sample_window("b", 2))["status"], "stable")
@@ -133,6 +140,13 @@ static void test_work(void) {
         self.patches.enter_context(patch.object(q, "counters", side_effect=[points["before"], points["after"]]))
         self.patches.enter_context(patch.object(q, "run_control", side_effect=lambda exe, name: qualification.sample(name)))
 
+        def compile_test_control(campaign, tmp):
+            # Same non-executable marker as the three synthetic sessions.
+            path = tmp / "control"
+            path.write_bytes((campaign / "sessions/01/control").read_bytes())
+            return path, {"executable_sha256": ref.sha(path)}
+        self.patches.enter_context(patch.object(q, "compile_control", side_effect=compile_test_control))
+
     def test_real_batch_clean_replay_and_no_duplicate_measurement(self):
         self.assertEqual(run.prepare(self.store, self.profile, "c" * 40)["status"], "prepared")
         self.assertEqual(run.prepare(self.store, self.profile, "c" * 40)["builds"], 0)
@@ -162,6 +176,42 @@ static void test_work(void) {
         ref.write(path, q.seal({k: v for k, v in changed.items() if k != "sha256"}))
         with self.assertRaisesRegex(ValueError, "control-too-short"):
             run.audit(source, "c" * 40)
+
+    def test_failed_native_self_test_blocks_collection_and_replay(self):
+        run.prepare(self.store, self.profile, "c" * 40)
+        read = caps.json_from
+
+        def failed(path):
+            native = read(path)
+            native["adapter_checks"][0]["result"]["status"] = 4
+            return native
+
+        with patch.object(caps, "json_from", side_effect=failed):
+            with self.assertRaisesRegex(ValueError, "self-test"):
+                run.collect(self.store, self.profile, self.campaign)
+            with self.assertRaisesRegex(ValueError, "self-test"):
+                run.audit(self.store / "evidence", "c" * 40, self.root / "reader")
+        self.assertFalse((self.root / "reader/candidate.json").exists())
+
+    def test_control_program_must_match_before_measurement(self):
+        run.prepare(self.store, self.profile, "c" * 40)
+
+        def changed(campaign, tmp):
+            path = tmp / "control"
+            path.write_bytes(b"unreviewed marker")
+            return path, {"executable_sha256": ref.sha(path)}
+        with patch.object(q, "compile_control", side_effect=changed), patch.object(ref, "evaluate") as evaluate:
+            with self.assertRaisesRegex(ValueError, "differs from qualification"):
+                run.collect(self.store, self.profile, self.campaign)
+            evaluate.assert_not_called()
+
+    def test_backdating_outer_batch_cannot_relabel_inner_receipts(self):
+        run.prepare(self.store, self.profile, "c" * 40)
+        with patch.object(ref, "now", return_value="2099-01-01T00:00:00+00:00"):
+            with self.assertRaisesRegex(ValueError, "outside its original"):
+                run.collect(self.store, self.profile, self.campaign)
+        with self.assertRaisesRegex(ValueError, "outside its original"):
+            run.audit(self.store / "evidence", "c" * 40)
 
     def test_machine_drift_blocks_build_even_when_cpu_label_is_identical(self):
         profile = c.read(self.profile)

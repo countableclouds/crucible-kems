@@ -17,6 +17,28 @@ cli=importlib.util.module_from_spec(spec);spec.loader.exec_module(cli)
 
 
 class CIEvaluationTests(unittest.TestCase):
+    def test_reference_preparation_uses_profiled_environment_and_local_build(self):
+        from types import SimpleNamespace
+        from crucible_schemes.native_v3 import native
+        with tempfile.TemporaryDirectory() as directory:
+            cache = Path(directory)
+            args = SimpleNamespace(scheme="rsa-kem", release="5", implementation="native-reference-v1",
+                                   configurations="", shared_dependencies=None)
+            built = {}
+            with patch.dict(os.environ, {"PATH": "/operator/toolchain", "LC_ALL": "unreviewed"}), \
+                    patch.object(cli.urllib.request, "urlopen", return_value=io.BytesIO(b"build fixture")) as get, \
+                    patch.object(cli.subprocess, "run") as compiler:
+                cli.prepare(args, cache / "one", built=built)
+                cli.prepare(args, cache / "two", built=built)
+            get.assert_called_once()
+            compiler.assert_called_once()
+            env = compiler.call_args.kwargs["env"]
+            self.assertEqual(env["PATH"], native.ENV["PATH"])
+            self.assertEqual(env["LC_ALL"], "C")
+            self.assertEqual(built["openssl"], cache / "one" / "openssl")
+            self.assertEqual(c.read(cache / "one/selected-dependencies.json"),
+                             c.read(cache / "two/selected-dependencies.json"))
+
     def run_dispatch(self,root,kind,*,fail=False,write_fail=False):
         # Dependency builds/downloads are plumbing stubs. This explicit test
         # payload verifies byte retention and makes no KAT execution claim.

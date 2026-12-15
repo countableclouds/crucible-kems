@@ -1,5 +1,9 @@
 # A durable reference worker
 
+For a website refresh, use the [complete reference campaign](PUBLICATION.md).
+The individual jobs below are useful for local experiments and historical
+replay. A single job or a cached observation cannot refresh the website.
+
 Use a named Linux machine profile and one durable store for deliberate reference
 measurements. The existing native collectors, operation boundaries and sampling
 remain unchanged. This workflow adds a machine check, retained dependencies,

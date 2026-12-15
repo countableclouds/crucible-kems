@@ -67,9 +67,16 @@ def prepare(args, cache, *, built=None):
             if primary is None:raise
             print("Could not save preparation timing metadata after the original failure.",file=sys.stderr)
     def run(script,*arguments):
+        options = {}
+        if built is not None:
+            # Reference-library compilers, linkers and archivers must resolve
+            # on the same fixed PATH checked by reference.capture().
+            from crucible_schemes.native_v3 import native
+            options["env"] = {**native.ENV, "PYTHONNOUSERSITE": "1",
+                              "PYTHONDONTWRITEBYTECODE": "1", "TMPDIR": str(cache.resolve())}
         try:
             with orchestration.phase(timings,script):
-                subprocess.run([sys.executable,str(ROOT/"scripts"/script),*map(str,arguments)],check=True)
+                subprocess.run([sys.executable,str(ROOT/"scripts"/script),*map(str,arguments)],check=True,**options)
         finally:
             save_timings()
     def download(name,url):

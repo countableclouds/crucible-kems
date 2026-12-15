@@ -46,6 +46,30 @@ class ReferenceCapabilityTests(unittest.TestCase):
         self.assertEqual(data['configurations'][0]['memory_evidence'], [])
         self.assertEqual(data['configurations'][0]['stack_evidence'], [])
 
+    def test_self_test_eligibility_is_separate_from_diagnostic_retention(self):
+        binding = {'scheme': 'mr39', 'release': 'mr39-ladder-v1'}
+        check = {'configuration': 'a', 'trust': 'adapter-reported',
+                 'result': {'event': 'adapter-check', 'status': 3},
+                 'outcome': {'status': 'complete', 'exit_code': 0}}
+        native = {'adapter_checks': [check]}
+        caps.check_self_test(native, binding, 'a')
+        for requirement in ({'scheme': 'qfesta-kem', 'release': 'qfesta-split-v1'},
+                            {'scheme': 'dhkem-x25519', 'release': '1'}):
+            with self.assertRaisesRegex(ValueError, 'self-test'):
+                caps.check_self_test(native, requirement, 'a')
+            success = deepcopy(native)
+            success['adapter_checks'][0]['result']['status'] = 0
+            caps.check_self_test(success, requirement, 'a')
+        for change in ({'configuration': 'b'}, {'outcome': {'status': 'error', 'exit_code': 0}},
+                       {'outcome': {'status': 'complete', 'exit_code': 1}},
+                       {'result': {'event': 'unknown', 'status': 0}},
+                       *({'result': {'event': 'adapter-check', 'status': code}} for code in (1, 2, 4, False))):
+            with self.subTest(change=change), self.assertRaisesRegex(ValueError, 'self-test'):
+                caps.check_self_test({'adapter_checks': [{**check, **change}]}, binding, 'a')
+        for checks in ([], [check, check], None):
+            with self.subTest(checks=checks), self.assertRaisesRegex(ValueError, 'self-test'):
+                caps.check_self_test({'adapter_checks': checks}, binding, 'a')
+
     def test_changed_machine_producer_or_route_cannot_inherit_evidence(self):
         self.prepare()
         for field in ('profile_sha256', 'measurement_producer_sha256'):

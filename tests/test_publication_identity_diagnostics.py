@@ -68,21 +68,13 @@ class IdentityDiagnosticsTests(unittest.TestCase):
         exc = HTTPError('https://crucible.invalid',401,'rejected',{},io.BytesIO(b'x'*10000))
         self.assertEqual(cli.rejection_reason(exc), 'unclassified')
 
-    def test_401_is_not_retried_and_no_token_or_response_content_is_logged(self):
-        secret = 'PRIVATE_SENTINEL_do_not_log'
-        token_response = io.BytesIO(json.dumps({'value':token({'sub':secret})}).encode())
-        exc = HTTPError('https://crucible.invalid',401,'rejected',{},io.BytesIO(json.dumps({'detail':secret}).encode()))
-        with patch.dict(os.environ, {'ACTIONS_ID_TOKEN_REQUEST_URL':'https://github.invalid/token',
-                'ACTIONS_ID_TOKEN_REQUEST_TOKEN':secret, 'GITHUB_REPOSITORY':cli.publication.REPOSITORY,
-                'GITHUB_REPOSITORY_ID':cli.publication.REPOSITORY_ID}), patch.object(cli.urllib.request,'build_opener') as opener,\
-                patch.object(cli.time,'sleep') as sleep, patch('sys.stderr',new_callable=io.StringIO) as output:
-            opener.return_value.open.side_effect = [token_response, exc]
-            with self.assertRaisesRegex(RuntimeError, 'HTTP 401'):
+    def test_legacy_transport_is_disabled_even_in_the_expected_repository(self):
+        repo = {'GITHUB_REPOSITORY': cli.publication.REPOSITORY,
+                'GITHUB_REPOSITORY_ID': cli.publication.REPOSITORY_ID}
+        with patch.dict(os.environ, repo, clear=True), patch.object(cli.urllib.request, 'build_opener') as opener:
+            with self.assertRaisesRegex(ValueError, 'diagnostic only'):
                 cli.transfer(b'{}', 'https://crucible.invalid', 'application/json')
-            self.assertNotIn(secret, output.getvalue())
-            self.assertIn('unverified_claim_checks', output.getvalue())
-            self.assertEqual(opener.return_value.open.call_count, 2)
-            sleep.assert_not_called()
+            opener.assert_not_called()
 
     def test_forks_or_recreated_repository_fail_before_api_or_oidc_access(self):
         environments = ({}, {'GITHUB_REPOSITORY':'another-owner/public-copy', 'GITHUB_REPOSITORY_ID':cli.publication.REPOSITORY_ID},

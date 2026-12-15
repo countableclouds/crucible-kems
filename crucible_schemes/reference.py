@@ -229,7 +229,8 @@ def producer_inputs():
     # Presentation-only changes can reuse raw measurements. Changes to collectors,
     # validators, orchestration or recipes conservatively require new evidence.
     excluded = {"cli.py", "dashboard.py", "projection.py", "comparison.py", "reference_reports.py"}
-    paths = [p for folder in ("crucible_schemes", "evaluation/kemkit", "instruments", "profiles")
+    paths = [p for folder in ("crucible_schemes", "evaluation/kemkit", "instruments", "profiles",
+                               "implementations", "upstream")
              for p in (ROOT / folder).rglob("*") if p.is_file()
              and p.suffix in (".py", ".c", ".h", ".json") and "__pycache__" not in p.parts
              and not (p.parent == ROOT/"crucible_schemes" and p.name in excluded)]
