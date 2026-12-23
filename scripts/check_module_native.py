@@ -11,7 +11,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "upstream"), str(ROOT / "scripts")]
-from crucible_schemes import catalogue as c
+from crucible_schemes import catalogue as c, implementations
 from crucible import module_compressed_v4_core as ref
 from check_dh_native import Input, Buffer, Parameter, Config, inp, buf, value, sha
 
@@ -21,12 +21,18 @@ def main():
     p.add_argument("--dependency", type=Path, required=True)
     p.add_argument("--oqs-dependency", type=Path, required=True)
     p.add_argument("--output", type=Path, required=True)
+    p.add_argument("--implementation", choices=("reference-v1", "compact-transform-v1"),
+                   default="reference-v1")
     args = p.parse_args()
+    if not __debug__:
+        raise ValueError("Enable Python assertions for conformance checks")
     args.output.mkdir(parents=True, exist_ok=False)
     dep, oqs = c.read(args.dependency), c.read(args.oqs_dependency)
     if sha(dep["library"]) != dep["library_sha256"] or sha(oqs["library"]) != oqs["library_sha256"]:
         raise ValueError("Dependency changed")
-    source = ROOT / "implementations/module_research_adapter.c"
+    definition = c.construction("ml-kem", "compressed-research-v4")
+    descriptor = implementations.select(definition, args.implementation)
+    source = c.local_file(ROOT, descriptor["backend"]["adapter"])
     bridge = args.output / "oqs_bridge.c"
     bridge.write_text('''#include <oqs/oqs.h>
 int published_keygen(unsigned char *pk, unsigned char *sk, const unsigned char *seed) {
@@ -52,7 +58,7 @@ int published_encaps(unsigned char *ct, unsigned char *ss, const unsigned char *
     lib.published_keygen.argtypes = [ptr, ptr, ptr]
     lib.published_encaps.argtypes = [ptr, ptr, ptr, ptr]
     results = []
-    for config in c.construction("ml-kem", "compressed-research-v4")["configurations"]:
+    for config in definition["configurations"]:
         n = config["parameters"]["n"]
         params = ref.Parameters(n, 2, 3)
         sizes = config["sizes"]
@@ -110,6 +116,7 @@ int published_encaps(unsigned char *ct, unsigned char *ss, const unsigned char *
         finally:
             lib.ce_close(state)
     record = {"format": "crucible-differential-conformance-v1", "construction": "ml-kem/compressed-research-v4",
+              "implementation": {"id": args.implementation, "sha256": c.digest(descriptor)},
               "adapter_sha256": sha(source), "checker_sha256": sha(__file__), "reference_sha256": sha(ref.__file__),
               "openssl_library_sha256": dep["library_sha256"], "oqs_library_sha256": oqs["library_sha256"],
               "binary_sha256": sha(binary), "bridge_sha256": sha(bridge), "command": command, "results": results,

@@ -6,6 +6,11 @@
       "id": "reference-v1",
       "manifest": "implementations/reference-v1.json",
       "sha256": "c1dbc2de55d46b6a6f8caf7d6f3b5a67a3dc9e4742ab568532bf27b543917543"
+    },
+    {
+      "id": "compact-transform-v1",
+      "manifest": "implementations/compact-transform-v1.json",
+      "sha256": "756ae26b4c1663d73184d1a4eae8a8d4dbc89c50ec0e3e2abea5e0c2ad4f7d61"
     }
   ]
 }
