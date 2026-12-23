@@ -5,6 +5,7 @@ import random
 from pathlib import Path
 import shlex
 import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -15,6 +16,40 @@ TRANSCRIPT = "5cf5170fbdf6b5d83593265d2722cd4670639566f3144a867e5512a3582b72e8"
 
 
 class MR39Tests(unittest.TestCase):
+    def test_candidate_codec(self):
+        self.check_candidate([])
+
+    @unittest.skipUnless(sys.platform.startswith("linux"), "Linux sanitizer build")
+    def test_sanitized_candidate_codec(self):
+        self.check_candidate(["-O1", "-g", "-fsanitize=address,undefined",
+                              "-fno-sanitize-recover=all", "-fno-omit-frame-pointer"])
+
+    def check_candidate(self, extra_flags):
+        from crucible_schemes import implementations
+
+        d = catalogue.construction("mr39", "mr39-ladder-v1")
+        self.assertEqual(implementations.select(d)["id"], "native-v1")
+        implementations.select(d, "byte-codec-v1")
+        flags = subprocess.check_output(["pkg-config", "--cflags", "--libs", "libcrypto"], text=True)
+        with tempfile.TemporaryDirectory() as directory:
+            binary = Path(directory) / "codec"
+            subprocess.run([os.getenv("CC", "cc"), "-std=c11", "-O2", "-Wall", "-Wextra", "-Werror", *extra_flags,
+                            "-I", ROOT / "crucible_schemes/native_v3", "-I", ROOT / "implementations",
+                            ROOT / "implementations/mr39_gabidulin.c", ROOT / "tests/fixtures/mr39/byte_codec.c",
+                            *shlex.split(flags), "-o", binary], check=True, timeout=90)
+            result = subprocess.check_output([binary], text=True, timeout=90)
+            self.assertEqual(result.strip(), "26880 widths, 8192 field values")
+            package = Path(directory) / "candidate"
+            materialize.prepare(d, d["configurations"][0], package, implementation="byte-codec-v1")
+            check = Path(directory) / "transcript"
+            subprocess.run([os.getenv("CC", "cc"), "-std=c11", "-O2", "-Wall", "-Wextra", "-Werror",
+                            *extra_flags, "-DRAND_bytes=mr39_test_random",
+                            "-I", ROOT / "crucible_schemes/native_v3", "-I", package,
+                            package / "adapter.c", package / "mr39_gabidulin.c",
+                            ROOT / "tests/fixtures/mr39/conformance.c", *shlex.split(flags),
+                            "-o", check], check=True, timeout=90)
+            self.assertEqual(subprocess.check_output([check], text=True, timeout=90).strip(), TRANSCRIPT)
+
     def test_revision_four_transcript(self):
         with tempfile.TemporaryDirectory() as directory:
             tmp = Path(directory)

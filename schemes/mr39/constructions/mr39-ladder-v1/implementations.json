@@ -6,6 +6,11 @@
       "id": "native-v1",
       "manifest": "implementations/native-v1.json",
       "sha256": "2f8cc9976db9f31c8a3fecdeccc3a4cf9abaae92e94e2aceb6a9d6b4a7f03cce"
+    },
+    {
+      "id": "byte-codec-v1",
+      "manifest": "implementations/byte-codec-v1.json",
+      "sha256": "bae2592bad283b75bf9ab52d9ebecfefee9c9c3f7e1c63acd52dc92f34daa304"
     }
   ]
 }
