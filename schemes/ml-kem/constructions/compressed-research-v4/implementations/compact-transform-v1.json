@@ -15,7 +15,7 @@
   "source_inventory": [
     {
       "path": "implementations/module_compact_adapter.c",
-      "sha256": "d1a51bf6d8ef058f4a573c9ba39ba2492ccd83443df1931f3feaa86e64a3078c"
+      "sha256": "593abce4cac3c80283ab222c3d92495a0e5b055656695de8490ba2f42fdf8ee6"
     }
   ],
   "specification_sha256": "f8f5ebb36de31435bd98beb3f51c523694f8bdbb63eee169a35cde6aab641eba"

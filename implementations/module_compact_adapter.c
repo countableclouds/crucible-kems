@@ -87,6 +87,13 @@ end:
     EVP_MD_CTX_free(ctx); return ok;
 }
 
+/* The caller supplies 0 <= x < 2Q. Subtract at most one modulus.
+ * Keep the product reductions below unchanged. */
+static inline F reduce_once(uint32_t x) {
+    uint32_t mask = 0U - (uint32_t)(x >= Q);
+    return (F)(x - (mask & Q));
+}
+
 /* All transform inputs and factors lie in [0,Q). The largest
  * intermediate here is (2Q-1)(Q-1), which fits in uint32_t. */
 static void ntt(Module *s, F *a, int inverse) {
@@ -97,12 +104,12 @@ static void ntt(Module *s, F *a, int inverse) {
             for (int j = start; j < start + len; ++j) {
                 uint32_t first = a[j], second = a[j + len];
                 if (inverse) {
-                    a[j] = (F)((first + second) % Q);
+                    a[j] = reduce_once(first + second);
                     a[j + len] = (F)(((second + Q - first) * zeta) % Q);
                 } else {
                     uint32_t term = (second * zeta) % Q;
-                    a[j] = (F)((first + term) % Q);
-                    a[j + len] = (F)((first + Q - term) % Q);
+                    a[j] = reduce_once(first + term);
+                    a[j + len] = reduce_once(first + Q - term);
                 }
             }
         }

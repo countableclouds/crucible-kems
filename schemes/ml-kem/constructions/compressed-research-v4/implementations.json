@@ -10,7 +10,7 @@
     {
       "id": "compact-transform-v1",
       "manifest": "implementations/compact-transform-v1.json",
-      "sha256": "0ca2ba994179ec41f67395437b18bf5f49024b08c6832c8ec2a601b3ddce188b"
+      "sha256": "756ae26b4c1663d73184d1a4eae8a8d4dbc89c50ec0e3e2abea5e0c2ad4f7d61"
     }
   ]
 }

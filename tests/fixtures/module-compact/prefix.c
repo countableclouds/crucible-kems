@@ -30,6 +30,8 @@ static int fake_final(EVP_MD_CTX *ctx, unsigned char *output, size_t len) {
 #undef EVP_DigestFinalXOF
 
 int main(void) {
+    for (uint32_t x = 0; x < 2*Q; ++x)
+        if (reduce_once(x) != x % Q) return 5;
     for (unsigned n = 8; n <= 256; n *= 2) {
         char text[4];
         snprintf(text, sizeof(text), "%u", n);
