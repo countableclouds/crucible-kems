@@ -1,0 +1,22 @@
+{
+  "backend": {
+    "adapter": "implementations/module_compact_adapter.c",
+    "dependency": "Pinned OpenSSL libcrypto built by scripts/build_openssl.py",
+    "kind": "module-research",
+    "label": "Portable C with public OpenSSL method handles and bounded-width transforms",
+    "source_module": "crucible.lattice_module_v4",
+    "status": "native-adapter"
+  },
+  "configurations": null,
+  "format": "crucible-implementation-v1",
+  "id": "compact-transform-v1",
+  "release": "compressed-research-v4",
+  "scheme": "ml-kem",
+  "source_inventory": [
+    {
+      "path": "implementations/module_compact_adapter.c",
+      "sha256": "d1a51bf6d8ef058f4a573c9ba39ba2492ccd83443df1931f3feaa86e64a3078c"
+    }
+  ],
+  "specification_sha256": "f8f5ebb36de31435bd98beb3f51c523694f8bdbb63eee169a35cde6aab641eba"
+}
